@@ -5760,7 +5760,7 @@ with tab6:
             if st.button("➕ Add Another Progress Review Note", key="btn_add_fu_review", **_w_kw(True)):
                 st.session_state["followup_review_count"] = fu_count + 1
                 st.rerun()
-   sel_notes = st.text_input("Pharmacist Counselling On", value="", key="txt_pharma_counsel_notes", placeholder="e.g. Inhaler technique, insulin injection site rotation, Warfarin compliance")
+                sel_notes = st.text_input("Pharmacist Counselling On", value="", key="txt_pharma_counsel_notes", placeholder="e.g. Inhaler technique, insulin injection site rotation, Warfarin compliance")
 
     
 
