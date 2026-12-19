@@ -5910,23 +5910,32 @@ with tab6:
                     and med_name.lower() in final_regimen.lower()
                     and len(final_regimen.split()) >= 3
                 )
+                
+                if restart_approved and final_regimen:
 
-                if restart_approved and valid_regimen:
+                    confirmed_discharge_meds.append({
+                        "original": original,
+                        "regimen": final_regimen,
+                        "decision": "Restart on discharge",
+                        "reason": reason
+                    })
 
                     st.success(
-                        f"Confirmed restart: {final_regimen}"
+                        f"Confirmed restart: {original} "
+                        f"→ {final_regimen}"
                     )
 
                 else:
 
                     pending_discharge_meds.append(original)
 
-                    if restart_approved and not valid_regimen:
+                    if restart_approved and not final_regimen:
+
                         st.error(
-                            "Incomplete discharge prescription. "
-                            "Enter the medication name, dose, route "
-                            "and frequency before confirmation."
+                            "Enter the discharge dose and frequency "
+                            "before confirming restart."
                         )
+
 
 
             elif restart_decision == "Pending decision":
@@ -6025,10 +6034,19 @@ with tab6:
 
             for med in confirmed_discharge_meds:
 
-                st.markdown(
-                    f"• **{med['regimen']}** "
-                    f"[{med['decision']}]"
-                )
+                if med.get("decision") == "Restart on discharge":
+
+                    st.markdown(
+                        f"• **{med['original']}** "
+                        f"→ Restart at **{med['regimen']}**"
+                    )
+
+                else:
+
+                    st.markdown(
+                        f"• **{med['regimen']}** "
+                        f"[{med['decision']}]"
+                    )
 
         else:
 
