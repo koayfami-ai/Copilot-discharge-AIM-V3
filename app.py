@@ -5794,10 +5794,9 @@ with tab6:
         st.markdown(
             "#### A. Currently Continued Ward Medications")
 
-        for i, (med_name, med_status, med_reason) in enumerate(
-            ward_home_meds): 
-                import hashlib
-                medkey = hashlib.sha256( str(med_name).encode("utf-8")).hexdigest()[:12]
+        for i, (med_name, med_status, med_reason) in enumerate(ward_home_meds): 
+            import hashlib
+            medkey = hashlib.sha256( str(med_name).encode("utf-8")).hexdigest()[:12]
 
             st.markdown(f"**{med_name}**")
 
@@ -5832,13 +5831,11 @@ with tab6:
                 ).strip()
 
             if decision.startswith("Continue"):
-
                 approved = st.checkbox(
                     "Final discharge prescription confirmed",
                     key=f"predis_ward_approved_{medkey}"
                 )
                 if approved and discharge_regimen:
-
                     confirmed_discharge_meds.append({
                         "original": med_name,
                         "regimen": discharge_regimen,
@@ -5859,7 +5856,6 @@ with tab6:
                         )
 
             elif decision == "Pending decision":
-
                 pending_discharge_meds.append(med_name)
 
             st.markdown("---")
@@ -5869,11 +5865,10 @@ with tab6:
         # ==========================================
 
         st.markdown("#### B. KIV Restart on Discharge")
-        for i, (original, proposed, old_approved, reason) in enumerate(
-            kiv_home_meds):
-                import hashlib
-                medkey = hashlib.sha256(
-                str(original).encode("utf-8")
+
+        for i, (original, proposed, old_approved, reason) in enumerate(kiv_home_meds):
+            import hashlib
+            medkey = hashlib.sha256(str(original).encode("utf-8")
             ).hexdigest()[:12]
 
             st.markdown(f"**Original: {original}**")
@@ -6004,9 +5999,7 @@ with tab6:
         else:
 
             st.info(
-                "No newly initiated discharge medications selected."
-            )
-
+                "No newly initiated discharge medications selected.")
 
         # ==========================================
         # SAVE CONFIRMED DISCHARGE DATA
