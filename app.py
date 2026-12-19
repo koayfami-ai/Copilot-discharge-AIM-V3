@@ -5902,14 +5902,16 @@ with tab6:
                     key=f"predis_kiv_approved_{medkey}"
                 )
 
-                if restart_approved and final_regimen:
+                # Require medication name and a complete regimen
+                med_name = original.split(" ")[0].strip()
 
-                    confirmed_discharge_meds.append({
-                        "original": original,
-                        "regimen": final_regimen,
-                        "decision": "Restart on discharge",
-                        "reason": reason
-                    })
+                valid_regimen = (
+                    bool(final_regimen)
+                    and med_name.lower() in final_regimen.lower()
+                    and len(final_regimen.split()) >= 3
+                )
+
+                if restart_approved and valid_regimen:
 
                     st.success(
                         f"Confirmed restart: {final_regimen}"
@@ -5919,10 +5921,13 @@ with tab6:
 
                     pending_discharge_meds.append(original)
 
-                    if restart_approved and not final_regimen:
+                    if restart_approved and not valid_regimen:
                         st.error(
-                            "Enter the full discharge regimen."
+                            "Incomplete discharge prescription. "
+                            "Enter the medication name, dose, route "
+                            "and frequency before confirmation."
                         )
+
 
             elif restart_decision == "Pending decision":
 
