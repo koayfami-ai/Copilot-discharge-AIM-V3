@@ -4203,16 +4203,20 @@ with tab5:
 
 with tab6:
     calc_crcl, calc_egfr_ckdepi = _get_patient_renal_function(st.session_state)
-    st.header("6. Ward Clinical Progress, Bedside Haemodynamics & Daily Round Notes")
-    st.caption("⚡ **Navigate through the 5 structured Ward Progress sub-tabs below:**")
 
-    tab_w1, tab_w2, tab_w3, tab_w4, tab_w5 = st.tabs([
-        "📌 Section A: Primary Clinical Assessment & Vitals",
-        "🩺 POCUS & Bedside Ultrasound Assessment",
-        "🖼️ Section C: Radiology, Fluids & Inotropes",
-        "⚙️ Section D: Ward Care, Dialysis & Procedures",
-        "📅 Section E: Daily Round Notes & Progressions"
+    st.header("6. Ward Clinical Progress & Daily Rounds")
+
+    st.caption("Navigate through the 6 structured Ward Progress sub-tabs below:")
+
+    tab_w1, tab_w2, tab_w3, tab_w4, tab_w5, tab_w6 = st.tabs([
+        "A. Clinical Assessment",
+        "B. POCUS & Haemodynamics",
+        "C. Procedures & Dialysis",
+        "D. Ward General Care",
+        "E. Ward Progress & Predischarge Plan",
+        "F. Medication Confirmation & Final Discharge"
     ])
+
 
     with tab_w1:
         st.subheader("📌 Section 1: Ward Admission First Review (Daily Round)")
@@ -5621,29 +5625,164 @@ with tab6:
             txt_plan_tertiary_clinic = st.text_input("Specify Tertiary Clinic Name (e.g. Cardio / Nephro / Resp Clinic)", value="", key="txt_plan_tertiary_clinic")
         chk_prep_summary = st.checkbox("Prepare Discharge Summary", value=True, key="chk_prep_summary")
         chk_pharma_counsel = st.checkbox("Pharmacist Counselling Required", value=True, key="chk_pharma_counsel")
-        txt_pharma_counsel_notes = st.text_input("Pharmacist Counselling On", value="", key="txt_pharma_counsel_notes", placeholder="e.g. Inhaler technique, insulin injection site rotation, Warfarin compliance")
-# ==========================================
+        txt_pharma_coun
+       
+        st.markdown("---")
+
+        st.subheader("📅 Section 13: Daily Ward Round Progression & Management Plan")
+
+        st.caption(
+            "⚡ Record daily ward round notes with individual dates. "
+            "Download individual daily notes below OR compile them "
+            "collectively into the final summary!"
+        )
+
+        def _render_day_block(day_label, date_key, text_key, prefix_key):
+
+            dt_val = st.date_input(
+                f"{day_label} Date",
+                value=None,
+                format="DD/MM/YYYY",
+                key=date_key
+            )
+
+            date_str = dt_val.strftime("%d/%m/%Y") if dt_val else ""
+
+            col_b1, col_b2, col_b3 = st.columns([1.2, 1, 1.2])
+
+            with col_b1:
+                st.button(
+                    f"⚡ Copy Live Status into {day_label} Note",
+                    key=f"btn_copy_live_{prefix_key}",
+                    on_click=_on_click_copy_live,
+                    args=(text_key,),
+                    **_w_kw(True)
+                )
+
+            with col_b2:
+                st.button(
+                    "📋 Blank Template",
+                    key=f"btn_tpl_{prefix_key}",
+                    on_click=_on_click_blank_template,
+                    args=(text_key,),
+                    **_w_kw(True)
+                )
+
+            with col_b3:
+                note_content = st.session_state.get(text_key, "")
+
+                patient_rn_val = (
+                    st.session_state.get("rn_mrn", "Patient")
+                    or "Patient"
+                )
+
+                safe_label = (
+                    day_label.replace(" ", "_")
+                    .replace("(", "")
+                    .replace(")", "")
+                    .replace("#", "")
+                )
+
+                st.download_button(
+                    f"💾 Download {day_label} Note (.txt)",
+                    data=note_content.encode("utf-8") if note_content else b"",
+                    file_name=f"AIM_Ward_Note_{safe_label}_{patient_rn_val}.txt",
+                    mime="text/plain",
+                    key=f"btn_dl_{prefix_key}",
+                    **_w_kw(True)
+                )
+
+            txt_val = st.text_area(
+                f"{day_label} Progress & Management Plan Notes",
+                key=text_key,
+                height=260,
+                placeholder=(
+                    f"Enter {day_label} clinical progress, "
+                    "hemodynamics, vitals, POCUS, treatments, "
+                    "and management plan..."
+                )
+            )
+
+            if txt_val and txt_val.strip():
+
+                st.caption(
+                    f"📋 **1-Tap Copyable Note Box for {day_label}** "
+                    "(Use the copy button at top-right of box below):"
+                )
+
+                st.code(txt_val, language="text")
+
+            return date_str, txt_val
+
+    # Ward First Review
+    
+        col_wr1, col_wr2 = st.columns(2)
+        with col_wr1:
+            str_wr_first, txt_wr_first = _render_day_block("Ward First Review (Admission Round)", "dt_wr_first_block", "txt_wr_first", "wr_first")
+
+        with col_wr2:
+            str_wr_predis, txt_wr_predis = _render_day_block("Predischarge Day Review", "dt_wr_predis", "txt_wr_predis", "wr_predis")
+
+        combined_all_notes = []
+        if st.session_state.get("txt_wr_first", "").strip():
+            combined_all_notes.append("=== WARD FIRST REVIEW (ADMISSION ROUND) ===\n" + st.session_state.get("txt_wr_first", "").strip())
+        
+        fu_cnt_dl = st.session_state.get("followup_review_count", 1)
+        for i_fu in range(fu_cnt_dl):
+            note_t = st.session_state.get(f"txt_wr_followup_{i_fu}", "").strip()
+            if note_t:
+                combined_all_notes.append(f"=== PROGRESS REVIEW #{i_fu+1} ===\n" + note_t)
+        if st.session_state.get("txt_wr_predis", "").strip():
+            combined_all_notes.append("=== PREDISCHARGE DAY REVIEW ===\n" + st.session_state.get("txt_wr_predis", "").strip())
+            
+        full_combined_text = ("\n\n" + "="*80 + "\n\n").join(combined_all_notes) if combined_all_notes else "Nil ward round notes entered."
+
+        st.markdown("---")
+            
+        st.markdown("### 📦 Download Combined All Daily Ward Round Notes")
+        st.caption("⚡ One-click button to download Ward First Review + All Progress Reviews + Predischarge Review in a single text file:")
+        st.download_button(label="💾 Download Combined All Daily Notes (.txt)",
+                           data=full_combined_text.encode('utf-8'),
+                           file_name=f"AIM_All_Ward_Round_Notes_{st.session_state.get('rn_mrn', 'Patient')}.txt",
+                           mime="text/plain", 
+                           key="btn_dl_all_combined_notes", **_w_kw(True))
+
+        st.markdown("---")
+        st.subheader("🔄 Dynamic Follow-up Ward Reviews")
+        fu_count = st.session_state.get("followup_review_count", 1)
+        for i_fu in range(fu_count):
+            st.markdown(f"#### 📅 Progress Review #{i_fu+1}")
+            _render_day_block(f"Progress Review #{i_fu+1}", f"dt_wr_followup_{i_fu}", f"txt_wr_followup_{i_fu}", f"wr_fu_{i_fu}")
+            
+        col_add_fu, _ = st.columns([1, 1])
+        with col_add_fu:
+            if st.button("➕ Add Another Progress Review Note", key="btn_add_fu_review", **_w_kw(True)):
+                st.session_state["followup_review_count"] = fu_count + 1
+                st.rerun()
+   sel_notes = st.text_input("Pharmacist Counselling On", value="", key="txt_pharma_counsel_notes", placeholder="e.g. Inhaler technique, insulin injection site rotation, Warfarin compliance")
+
+    
+
+        # ==========================================
         # PREDISCHARGE MEDICATION RECONCILIATION
         # ==========================================
-
+    
+    with tab_w6:
+        
         st.markdown("### 💊 Predischarge Medication Confirmation")
 
         st.caption(
             "Review home and ward medications. "
-            "Confirm the final discharge regimen separately."
-        )
+            "Confirm the final discharge regimen separately.")
 
         rec_dis = st.session_state.get(
-            "home_med_reconciliation"
-        ) or {}
+            "home_med_reconciliation") or {}
 
         ward_home_meds = rec_dis.get(
-            "continued_home_meds", []
-        )
+            "continued_home_meds", [])
 
         kiv_home_meds = rec_dis.get(
-            "kiv_discharge_meds", []
-        )
+            "kiv_discharge_meds", [])
 
         confirmed_discharge_meds = []
         pending_discharge_meds = []
@@ -5653,26 +5792,21 @@ with tab6:
         # ==========================================
 
         st.markdown(
-            "#### A. Currently Continued Ward Medications"
-        )
+            "#### A. Currently Continued Ward Medications")
 
         for i, (med_name, med_status, med_reason) in enumerate(
-            ward_home_meds
-        ):
+            ward_home_meds): 
+                import hashlib
+                medkey = hashlib.sha256( str(med_name).encode("utf-8")).hexdigest()[:12]
 
             st.markdown(f"**{med_name}**")
 
-            decision = st.selectbox(
-                "Discharge Decision",
-                [
-                    "Pending decision",
-                    "Continue at current ward dose",
-                    "Continue at different discharge dose",
-                    "Withhold on discharge",
-                    "Discontinue on discharge"
-                ],
-                key=f"predis_ward_decision_{i}"
-            )
+            decision = st.selectbox("Discharge Decision",
+                                    ["Pending decision",
+                                     "Continue at current ward dose",
+                                     "Continue at different discharge dose",
+                                     "Withhold on discharge", 
+                                     "Discontinue on discharge"], key=f"predis_ward_decision_{medkey}")
 
             discharge_regimen = ""
 
@@ -5703,15 +5837,13 @@ with tab6:
                     "Final discharge prescription confirmed",
                     key=f"predis_ward_approved_{medkey}"
                 )
-
                 if approved and discharge_regimen:
 
                     confirmed_discharge_meds.append({
                         "original": med_name,
                         "regimen": discharge_regimen,
                         "decision": decision,
-                        "reason": med_reason
-                    })
+                        "reason": med_reason})
 
                     st.success(
                         f"Confirmed: {discharge_regimen}"
@@ -5736,19 +5868,13 @@ with tab6:
         # B. KIV RESTART HOME MEDICATIONS
         # ==========================================
 
-        st.markdown(
-            "#### B. KIV Restart on Discharge"
-        )
-
+        st.markdown("#### B. KIV Restart on Discharge")
         for i, (original, proposed, old_approved, reason) in enumerate(
-            kiv_home_meds
-        ):
-            import hashlib
-
-            medkey = hashlib.sha256(
+            kiv_home_meds):
+                import hashlib
+                medkey = hashlib.sha256(
                 str(original).encode("utf-8")
             ).hexdigest()[:12]
-
 
             st.markdown(f"**Original: {original}**")
 
@@ -5917,140 +6043,7 @@ with tab6:
                 "Some medications require a discharge decision "
                 "or completed prescription details."
             )
-
-       
-        st.markdown("---")
-
-        st.subheader("📅 Section 13: Daily Ward Round Progression & Management Plan")
-
-        st.caption(
-            "⚡ Record daily ward round notes with individual dates. "
-            "Download individual daily notes below OR compile them "
-            "collectively into the final summary!"
-        )
-
-        def _render_day_block(day_label, date_key, text_key, prefix_key):
-
-            dt_val = st.date_input(
-                f"{day_label} Date",
-                value=None,
-                format="DD/MM/YYYY",
-                key=date_key
-            )
-
-            date_str = dt_val.strftime("%d/%m/%Y") if dt_val else ""
-
-            col_b1, col_b2, col_b3 = st.columns([1.2, 1, 1.2])
-
-            with col_b1:
-                st.button(
-                    f"⚡ Copy Live Status into {day_label} Note",
-                    key=f"btn_copy_live_{prefix_key}",
-                    on_click=_on_click_copy_live,
-                    args=(text_key,),
-                    **_w_kw(True)
-                )
-
-            with col_b2:
-                st.button(
-                    "📋 Blank Template",
-                    key=f"btn_tpl_{prefix_key}",
-                    on_click=_on_click_blank_template,
-                    args=(text_key,),
-                    **_w_kw(True)
-                )
-
-            with col_b3:
-                note_content = st.session_state.get(text_key, "")
-
-                patient_rn_val = (
-                    st.session_state.get("rn_mrn", "Patient")
-                    or "Patient"
-                )
-
-                safe_label = (
-                    day_label.replace(" ", "_")
-                    .replace("(", "")
-                    .replace(")", "")
-                    .replace("#", "")
-                )
-
-                st.download_button(
-                    f"💾 Download {day_label} Note (.txt)",
-                    data=note_content.encode("utf-8") if note_content else b"",
-                    file_name=f"AIM_Ward_Note_{safe_label}_{patient_rn_val}.txt",
-                    mime="text/plain",
-                    key=f"btn_dl_{prefix_key}",
-                    **_w_kw(True)
-                )
-
-            txt_val = st.text_area(
-                f"{day_label} Progress & Management Plan Notes",
-                key=text_key,
-                height=260,
-                placeholder=(
-                    f"Enter {day_label} clinical progress, "
-                    "hemodynamics, vitals, POCUS, treatments, "
-                    "and management plan..."
-                )
-            )
-
-            if txt_val and txt_val.strip():
-
-                st.caption(
-                    f"📋 **1-Tap Copyable Note Box for {day_label}** "
-                    "(Use the copy button at top-right of box below):"
-                )
-
-                st.code(txt_val, language="text")
-
-            return date_str, txt_val
-
-    # Ward First Review
-    
-        col_wr1, col_wr2 = st.columns(2)
-        with col_wr1:
-            str_wr_first, txt_wr_first = _render_day_block("Ward First Review (Admission Round)", "dt_wr_first_block", "txt_wr_first", "wr_first")
-
-        with col_wr2:
-            str_wr_predis, txt_wr_predis = _render_day_block("Predischarge Day Review", "dt_wr_predis", "txt_wr_predis", "wr_predis")
-
-        combined_all_notes = []
-        if st.session_state.get("txt_wr_first", "").strip():
-            combined_all_notes.append("=== WARD FIRST REVIEW (ADMISSION ROUND) ===\n" + st.session_state.get("txt_wr_first", "").strip())
-        
-        fu_cnt_dl = st.session_state.get("followup_review_count", 1)
-        for i_fu in range(fu_cnt_dl):
-            note_t = st.session_state.get(f"txt_wr_followup_{i_fu}", "").strip()
-            if note_t:
-                combined_all_notes.append(f"=== PROGRESS REVIEW #{i_fu+1} ===\n" + note_t)
-        if st.session_state.get("txt_wr_predis", "").strip():
-            combined_all_notes.append("=== PREDISCHARGE DAY REVIEW ===\n" + st.session_state.get("txt_wr_predis", "").strip())
-            
-        full_combined_text = ("\n\n" + "="*80 + "\n\n").join(combined_all_notes) if combined_all_notes else "Nil ward round notes entered."
-
-        st.markdown("---")
-            
-        st.markdown("### 📦 Download Combined All Daily Ward Round Notes")
-        st.caption("⚡ One-click button to download Ward First Review + All Progress Reviews + Predischarge Review in a single text file:")
-        st.download_button(label="💾 Download Combined All Daily Notes (.txt)",
-                           data=full_combined_text.encode('utf-8'),
-                           file_name=f"AIM_All_Ward_Round_Notes_{st.session_state.get('rn_mrn', 'Patient')}.txt",
-                           mime="text/plain", 
-                           key="btn_dl_all_combined_notes", **_w_kw(True))
-
-        st.markdown("---")
-        st.subheader("🔄 Dynamic Follow-up Ward Reviews")
-        fu_count = st.session_state.get("followup_review_count", 1)
-        for i_fu in range(fu_count):
-            st.markdown(f"#### 📅 Progress Review #{i_fu+1}")
-            _render_day_block(f"Progress Review #{i_fu+1}", f"dt_wr_followup_{i_fu}", f"txt_wr_followup_{i_fu}", f"wr_fu_{i_fu}")
-            
-        col_add_fu, _ = st.columns([1, 1])
-        with col_add_fu:
-            if st.button("➕ Add Another Progress Review Note", key="btn_add_fu_review", **_w_kw(True)):
-                st.session_state["followup_review_count"] = fu_count + 1
-                st.rerun()
+             
 
 with tab7:
     st.header("7. Discharge Medication Regimen & Prescriptions")
