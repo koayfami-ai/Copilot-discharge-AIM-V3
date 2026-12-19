@@ -6448,6 +6448,16 @@ with tab7:
     live_dexa_regimen_summary = rec_data['dexa_regimen_summary']
     live_ste_custom_summary = rec_data.get('ste_custom_summary', '')
 
+    # ==========================================
+    # FINAL CONFIRMED DISCHARGE MEDICATIONS
+    # ==========================================
+
+    confirmed_med_preview = (
+        _get_confirmed_discharge_meds_summary(
+            st.session_state
+        )
+    )
+
     live_med_preview = "1. Master Pre-Admission / Home Medication Reconciliation List:\n"
     if live_home_meds_list:
         for hline in live_home_meds_list:
@@ -6505,6 +6515,12 @@ with tab7:
             live_med_preview += f"• {name} — [{stat}]{r_str}\n"
     else:
         live_med_preview += "• Nil pre-admission home medications withheld or discontinued.\n"
+
+    live_med_preview = (
+        confirmed_med_preview
+        + "\n\n"
+        + live_med_preview
+    )
 
     st.session_state["txt_live_med_preview"] = live_med_preview
     st.text_area("📋 Live Medication Reconciliation Summary Box (Copyable Preview)", value=live_med_preview, height=260, key="txt_live_med_preview")
