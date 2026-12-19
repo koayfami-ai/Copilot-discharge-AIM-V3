@@ -5625,7 +5625,8 @@ with tab6:
             txt_plan_tertiary_clinic = st.text_input("Specify Tertiary Clinic Name (e.g. Cardio / Nephro / Resp Clinic)", value="", key="txt_plan_tertiary_clinic")
         chk_prep_summary = st.checkbox("Prepare Discharge Summary", value=True, key="chk_prep_summary")
         chk_pharma_counsel = st.checkbox("Pharmacist Counselling Required", value=True, key="chk_pharma_counsel")
-        txt_pharma_coun
+        txt_pharma_counsel_notes = st.text_input("Pharmacist Counselling On", value="", key="txt_pharma_counsel_notes", placeholder="e.g. Inhaler technique, insulin injection site rotation, Warfarin compliance")
+
        
         st.markdown("---")
 
