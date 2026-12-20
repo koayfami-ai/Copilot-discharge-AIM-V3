@@ -5833,9 +5833,9 @@ with tab6:
                 spiro_freq = st.selectbox("Freq", ["OD", "BD", "PRN"], key="sel_spiro_freq")
             val_spiro = f"{spiro_dose} {spiro_freq}"
 
-           # 6. Frusemide
-           m_fruse = st.checkbox("Frusemide", value=True, key="chk_m_fruse")
-           val_fruse = ""
+            # 6. Frusemide
+            m_fruse = st.checkbox("Frusemide", value=True, key="chk_m_fruse")
+            val_fruse = ""
             if m_fruse:
                 c1, c2 = st.columns(2)
             with c1:
