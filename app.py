@@ -5836,7 +5836,7 @@ with tab6:
            # 6. Frusemide
            m_fruse = st.checkbox("Frusemide", value=True, key="chk_m_fruse")
            val_fruse = ""
-           if m_fruse:
+            if m_fruse:
                 c1, c2 = st.columns(2)
             with c1:
                 fruse_dose = st.selectbox("Dose", ["40 mg", "20 mg", "60 mg", "80 mg"], key="sel_fruse_dose")
