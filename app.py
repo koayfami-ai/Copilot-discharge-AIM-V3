@@ -6072,7 +6072,7 @@ with tab6:
             def _render_p_step(step_n, default_d_idx, default_f_idx):
                 f = st.selectbox(f"Step {step_n} Freq", pred_freqs, index=default_f_idx, key=f"sel_p_f{step_n}")
                 if f != "OFF":d = st.selectbox(f"Step {step_n} Dose", pred_doses, index=default_d_idx, key=f"sel_p_d{step_n}")
-                    dur = st.selectbox(f"Step {step_n} Duration", pred_durs, index=1, key=f"sel_p_dur{step_n}")prefix = "Step 1: " if step_n == 1 else f"Step {step_n}: Then "
+                dur = st.selectbox(f"Step {step_n} Duration", pred_durs, index=1, key=f"sel_p_dur{step_n}")prefix = "Step 1: " if step_n == 1 else f"Step {step_n}: Then "
                 pred_steps_list.append(f"  - {prefix}Prednisolone {d} {f} for {dur}")
                 else:
                     st.caption(f"Step {step_n}: OFF")
