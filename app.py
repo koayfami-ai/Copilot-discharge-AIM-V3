@@ -5798,62 +5798,62 @@ with tab6:
             val_caco3 = ""
             if m_caco3:
                 c1, c2 = st.columns(2)
-            with c1:
-                caco_dose = st.selectbox("Dose", ["500 mg", "1 g", "1.5 g", "2 g"], key="sel_caco_dose")
-            with c2:
-                caco_freq = st.selectbox("Freq", ["BD", "OD", "TDS", "PRN"], key="sel_caco_freq")
-            val_caco3 = f"{caco_dose} {caco_freq}"
+                with c1:
+                    caco_dose = st.selectbox("Dose", ["500 mg", "1 g", "1.5 g", "2 g"], key="sel_caco_dose")
+                with c2:
+                    caco_freq = st.selectbox("Freq", ["BD", "OD", "TDS", "PRN"], key="sel_caco_freq")
+                val_caco3 = f"{caco_dose} {caco_freq}"
                 
             # 3. Rocaltriol / Calcitriol
             m_rocal = st.checkbox("Rocaltriol / Calcitriol", value=False, key="chk_m_rocal")
             val_rocal = ""
             if m_rocal:
                 c1, c2 = st.columns(2)
-            with c1:
-                rocal_dose = st.selectbox("Dose", ["0.25 mcg", "0.5 mcg", "0.75 mcg", "1 mcg"], key="sel_rocal_dose")
-            with c2:
-                rocal_freq = st.selectbox("Freq", ["OD", "BD", "PRN"], key="sel_rocal_freq")
-            val_rocal = f"{rocal_dose} {rocal_freq}"
+                with c1:
+                    rocal_dose = st.selectbox("Dose", ["0.25 mcg", "0.5 mcg", "0.75 mcg", "1 mcg"], key="sel_rocal_dose")
+                with c2:
+                    rocal_freq = st.selectbox("Freq", ["OD", "BD", "PRN"], key="sel_rocal_freq")
+                val_rocal = f"{rocal_dose} {rocal_freq}"
         
             # 4. SGLT2i
             m_sglt2 = st.checkbox("Dapagliflozin / Empagliflozin", value=True, key="chk_m_sglt2")
             val_sglt2 = ""
             if m_sglt2:
                 sglt2_choice = st.selectbox("Regimen", ["Dapagliflozin 10mg OD (Fixed)", "Empagliflozin 10mg OD", "Empagliflozin 25mg OD"], key="sel_sglt2_choice")
-            val_sglt2 = sglt2_choice
+                val_sglt2 = sglt2_choice
 
             # 5. Spironolactone
             m_spiro = st.checkbox("Spironolactone", value=False, key="chk_m_spiro")
             val_spiro = ""
             if m_spiro:
                 c1, c2 = st.columns(2)
-            with c1:
-                spiro_dose = st.selectbox("Dose", ["25 mg", "12.5 mg", "37.5 mg", "50 mg"], key="sel_spiro_dose")
-            with c2:
-                spiro_freq = st.selectbox("Freq", ["OD", "BD", "PRN"], key="sel_spiro_freq")
-            val_spiro = f"{spiro_dose} {spiro_freq}"
+                with c1:
+                    spiro_dose = st.selectbox("Dose", ["25 mg", "12.5 mg", "37.5 mg", "50 mg"], key="sel_spiro_dose")
+                with c2:
+                    spiro_freq = st.selectbox("Freq", ["OD", "BD", "PRN"], key="sel_spiro_freq")
+                val_spiro = f"{spiro_dose} {spiro_freq}"
 
             # 6. Frusemide
             m_fruse = st.checkbox("Frusemide", value=True, key="chk_m_fruse")
             val_fruse = ""
             if m_fruse:
                 c1, c2 = st.columns(2)
-            with c1:
-                fruse_dose = st.selectbox("Dose", ["40 mg", "20 mg", "60 mg", "80 mg"], key="sel_fruse_dose")
-            with c2:
-                fruse_freq = st.selectbox("Freq", ["OD", "BD", "TDS", "QID", "PRN"], key="sel_fruse_freq")
-            val_fruse = f"{fruse_dose} {fruse_freq}"
+                with c1:
+                    fruse_dose = st.selectbox("Dose", ["40 mg", "20 mg", "60 mg", "80 mg"], key="sel_fruse_dose")
+                with c2:
+                    fruse_freq = st.selectbox("Freq", ["OD", "BD", "TDS", "QID", "PRN"], key="sel_fruse_freq")
+                val_fruse = f"{fruse_dose} {fruse_freq}"
 
             # 7. Amlodipine
             m_amlo = st.checkbox("Amlodipine", value=False, key="chk_m_amlo")
             val_amlo = ""
             if m_amlo:
                 c1, c2 = st.columns(2)
-            with c1:
-                amlo_dose = st.selectbox("Dose", ["5 mg", "10 mg"], key="sel_amlo_dose")
-            with c2:
-                amlo_freq = st.selectbox("Freq", ["OD", "BD", "PRN"], key="sel_amlo_freq")
-            val_amlo = f"{amlo_dose} {amlo_freq}"
+                with c1:
+                    amlo_dose = st.selectbox("Dose", ["5 mg", "10 mg"], key="sel_amlo_dose")
+                with c2:
+                    amlo_freq = st.selectbox("Freq", ["OD", "BD", "PRN"], key="sel_amlo_freq")
+                val_amlo = f"{amlo_dose} {amlo_freq}"
 
             # 8. Aspirin / Glyprin
             m_glyprin = st.checkbox("Aspirin / Glyprin", value=True, key="chk_m_glyprin")
@@ -5866,22 +5866,22 @@ with tab6:
             val_atorva = ""
             if m_atorva:
                 c1, c2 = st.columns(2)
-            with c1:
-                atorva_dose = st.selectbox("Dose", ["40 mg", "80 mg"], key="sel_atorva_dose")
-            with c2:
-                atorva_freq = st.selectbox("Freq", ["ON (Night)", "OD", "PRN"], key="sel_atorva_freq")
-            val_atorva = f"{atorva_dose} {atorva_freq}"
+                with c1:
+                    atorva_dose = st.selectbox("Dose", ["40 mg", "80 mg"], key="sel_atorva_dose")
+                with c2:
+                    atorva_freq = st.selectbox("Freq", ["ON (Night)", "OD", "PRN"], key="sel_atorva_freq")
+                val_atorva = f"{atorva_dose} {atorva_freq}"
         
             # 10. Bisoprolol
             m_biso = st.checkbox("Bisoprolol", value=False, key="chk_m_biso")
             val_biso = ""
             if m_biso:
                 c1, c2 = st.columns(2)
-            with c1:
-                biso_dose = st.selectbox("Dose", ["1.25 mg", "2.5 mg", "3.75 mg", "5 mg"], key="sel_biso_dose")
-            with c2:
-                biso_freq = st.selectbox("Freq", ["OD", "BD", "PRN"], key="sel_biso_freq")
-            val_biso = f"{biso_dose} {biso_freq}"
+                with c1:
+                    biso_dose = st.selectbox("Dose", ["1.25 mg", "2.5 mg", "3.75 mg", "5 mg"], key="sel_biso_dose")
+                with c2:
+                    biso_freq = st.selectbox("Freq", ["OD", "BD", "PRN"], key="sel_biso_freq")
+                val_biso = f"{biso_dose} {biso_freq}"
             
         with col_m2:
             # 11. Perindopril
@@ -5889,169 +5889,169 @@ with tab6:
             val_perin = ""
             if m_perin:
                 c1, c2 = st.columns(2)
-            with c1:
-                perin_dose = st.selectbox("Dose", ["2 mg", "4 mg", "6 mg", "8 mg"], key="sel_perin_dose")
-            with c2:
-                perin_freq = st.selectbox("Freq", ["OD", "BD", "PRN"], key="sel_perin_freq")
-            val_perin = f"{perin_dose} {perin_freq}"
+                with c1:
+                    perin_dose = st.selectbox("Dose", ["2 mg", "4 mg", "6 mg", "8 mg"], key="sel_perin_dose")
+                with c2:
+                    perin_freq = st.selectbox("Freq", ["OD", "BD", "PRN"], key="sel_perin_freq")
+                val_perin = f"{perin_dose} {perin_freq}"
 
             # 12. ARNI (Sacubitril / Valsartan)
             m_arni = st.checkbox("Entresto (Sacubitril / Valsartan)", value=False, key="chk_m_arni")
             val_arni = ""
             if m_arni:
                 c1, c2 = st.columns(2)
-            with c1:
-                arni_dose = st.selectbox("Dose", ["25 mg", "50 mg", "100 mg", "150 mg", "200 mg"], key="sel_arni_dose")
-            with c2:
-                arni_freq = st.selectbox("Freq", ["BD", "OD", "PRN"], key="sel_arni_freq")
-            val_arni = f"{arni_dose} {arni_freq}"
+                with c1:
+                    arni_dose = st.selectbox("Dose", ["25 mg", "50 mg", "100 mg", "150 mg", "200 mg"], key="sel_arni_dose")
+                with c2:
+                    arni_freq = st.selectbox("Freq", ["BD", "OD", "PRN"], key="sel_arni_freq")
+                val_arni = f"{arni_dose} {arni_freq}"
 
             # 13. Metformin (IR & XR)
             m_metformin = st.checkbox("Metformin", value=False, key="chk_m_metformin")
             val_metformin = ""
             if m_metformin:
                 c1, c2, c3 = st.columns([1.5, 1, 1])
-            with c1:
-                met_form = st.selectbox("Form", ["Metformin IR", "Metformin XR"], key="sel_met_form")
-            with c2:
-                met_dose = st.selectbox("Dose", ["500 mg", "1 g"], key="sel_met_dose")
-            with c3:
-                met_freq = st.selectbox("Freq", ["BD", "OD", "TDS", "PRN"], key="sel_met_freq")
-            val_metformin = f"{met_form} {met_dose} {met_freq}"
+                with c1:
+                    met_form = st.selectbox("Form", ["Metformin IR", "Metformin XR"], key="sel_met_form")
+                with c2:
+                    met_dose = st.selectbox("Dose", ["500 mg", "1 g"], key="sel_met_dose")
+                with c3:
+                    met_freq = st.selectbox("Freq", ["BD", "OD", "TDS", "PRN"], key="sel_met_freq")
+                val_metformin = f"{met_form} {met_dose} {met_freq}"
 
             # 14. Gliclazide (Standard & MR)
             m_gliclazide = st.checkbox("Gliclazide", value=False, key="chk_m_gliclazide")
             val_gliclazide = ""
             if m_gliclazide:
                 c1, c2, c3 = st.columns([1.5, 1, 1])
-            with c1:
-                glic_form = st.selectbox("Form", ["Gliclazide Standard", "Gliclazide MR"], key="sel_glic_form")
-            with c2:
-                if glic_form == "Gliclazide MR":
-                    glic_dose = st.selectbox("Dose", ["30 mg", "60 mg", "90 mg", "120 mg"], key="sel_glic_dose_mr")
+                with c1:
+                    glic_form = st.selectbox("Form", ["Gliclazide Standard", "Gliclazide MR"], key="sel_glic_form")
+                with c2:
+                    if glic_form == "Gliclazide MR":
+                        glic_dose = st.selectbox("Dose", ["30 mg", "60 mg", "90 mg", "120 mg"], key="sel_glic_dose_mr")
                 else:
                     glic_dose = st.selectbox("Dose", ["40 mg", "80 mg", "120 mg", "160 mg"], key="sel_glic_dose_std")
-            with c3:
-                glic_freq = st.selectbox("Freq", ["OD", "BD", "PRN"], key="sel_glic_freq")
-            val_gliclazide = f"{glic_form} {glic_dose} {glic_freq}"
+                with c3:
+                    glic_freq = st.selectbox("Freq", ["OD", "BD", "PRN"], key="sel_glic_freq")
+                val_gliclazide = f"{glic_form} {glic_dose} {glic_freq}"
                 
             # 15. Subcutaneous Insulin Regimens
             m_insulin = st.checkbox("SC Insulin Regimens", value=False, key="chk_m_insulin")
             val_insulin = ""
             if m_insulin:
                 st.caption("Configure Prescribed Discharge Subcutaneous Insulin (Supports Dual / Basal-Bolus combination):")
-            ins_types_options = ["SC Actrapid", "SC NovoRapid", "SC Insulatard", "SC Mixtard", "SC Glargine / Lantus", "SC Humalog", "SC Levemir"]
-            ins_freq_options = ["TDS", "BD", "ON", "OD", "QID"]
+                ins_types_options = ["SC Actrapid", "SC NovoRapid", "SC Insulatard", "SC Mixtard", "SC Glargine / Lantus", "SC Humalog", "SC Levemir"]
+                ins_freq_options = ["TDS", "BD", "ON", "OD", "QID"]
             
-            c1, c2, c3 = st.columns([1.5, 1, 1])
-            with c1:
-                ins_t1 = st.selectbox("Insulin #1 Type", ins_types_options, index=0, key="sel_ins_t1")
-            with c2:
-                ins_d1 = st.text_input("Dose #1", value="", key="txt_ins_d1")
-            with c3:
-                ins_f1 = st.selectbox("Freq #1", ins_freq_options, index=0, key="sel_ins_f1")
+                c1, c2, c3 = st.columns([1.5, 1, 1])
+                with c1:
+                    ins_t1 = st.selectbox("Insulin #1 Type", ins_types_options, index=0, key="sel_ins_t1")
+                with c2:
+                    ins_d1 = st.text_input("Dose #1", value="", key="txt_ins_d1")
+                with c3:
+                    ins_f1 = st.selectbox("Freq #1", ins_freq_options, index=0, key="sel_ins_f1")
                 
-            c4, c5, c6 = st.columns([1.5, 1, 1])
-            with c4:
-                ins_t2 = st.selectbox("Insulin #2 (Optional)", ["None"] + ins_types_options, index=3, key="sel_ins_t2")
-            with c5:
-                ins_d2 = st.text_input("Dose #2", value="", key="txt_ins_d2")
-            with c6:
-                ins_f2 = st.selectbox("Freq #2", ins_freq_options, index=2, key="sel_ins_f2")
+                c4, c5, c6 = st.columns([1.5, 1, 1])
+                with c4:
+                    ins_t2 = st.selectbox("Insulin #2 (Optional)", ["None"] + ins_types_options, index=3, key="sel_ins_t2")
+                with c5:
+                    ins_d2 = st.text_input("Dose #2", value="", key="txt_ins_d2")
+                with c6:
+                    ins_f2 = st.selectbox("Freq #2", ins_freq_options, index=2, key="sel_ins_f2")
                 
-            val_insulin = f"{ins_t1} {ins_d1} {ins_f1}"
-            if ins_t2 and ins_t2 != "None" and ins_d2.strip():
-                val_insulin += f" + {ins_t2} {ins_d2} {ins_f2}"
+                val_insulin = f"{ins_t1} {ins_d1} {ins_f1}"
+                if ins_t2 and ins_t2 != "None" and ins_d2.strip():
+                    val_insulin += f" + {ins_t2} {ins_d2} {ins_f2}"
 
             # 16. Prazosin
             m_prazosin = st.checkbox("Prazosin", value=False, key="chk_m_prazosin")
             val_prazosin = ""
             if m_prazosin:
                 c1, c2 = st.columns(2)
-            with c1:
-                prazo_dose = st.selectbox("Dose", ["0.5 mg", "1 mg", "1.5 mg", "2 mg"], key="sel_prazo_dose")
-            with c2:
-                prazo_freq = st.selectbox("Freq", ["TDS", "QID", "BD", "PRN"], key="sel_prazo_freq")
-            val_prazosin = f"{prazo_dose} {prazo_freq}"
+                with c1:
+                    prazo_dose = st.selectbox("Dose", ["0.5 mg", "1 mg", "1.5 mg", "2 mg"], key="sel_prazo_dose")
+                with c2:
+                    prazo_freq = st.selectbox("Freq", ["TDS", "QID", "BD", "PRN"], key="sel_prazo_freq")
+                val_prazosin = f"{prazo_dose} {prazo_freq}"
 
             # 17. Zincofer
             m_zincofer = st.checkbox("Zincofer", value=False, key="chk_m_zincofer")
             val_zincofer = ""
             if m_zincofer:
                 c1, c2 = st.columns(2)
-            with c1:
-                zinc_dose = st.selectbox("Dose", ["1 tablet", "2 tablets"], key="sel_zinc_dose")
-            with c2:
-                zinc_freq = st.selectbox("Freq", ["OD", "BD", "PRN"], key="sel_zinc_freq")
-            val_zincofer = f"{zinc_dose} {zinc_freq}"
+                with c1:
+                    zinc_dose = st.selectbox("Dose", ["1 tablet", "2 tablets"], key="sel_zinc_dose")
+                with c2:
+                    zinc_freq = st.selectbox("Freq", ["OD", "BD", "PRN"], key="sel_zinc_freq")
+                val_zincofer = f"{zinc_dose} {zinc_freq}"
 
             # 18. Vit B12 / Folate / Multivitamins
             m_vit = st.checkbox("Vit B12 / Folate / Multivitamins", value=False, key="chk_m_vit")
             val_vit = ""
             if m_vit:
                 c1, c2 = st.columns(2)
-            with c1:
-                vit_dose = st.selectbox("Dose", ["1 tablet", "2 tablets"], key="sel_vit_dose")
-            with c2:
-                vit_freq = st.selectbox("Freq", ["OD", "BD", "PRN"], key="sel_vit_freq")
-            val_vit = f"{vit_dose} {vit_freq}"
+                with c1:
+                    vit_dose = st.selectbox("Dose", ["1 tablet", "2 tablets"], key="sel_vit_dose")
+                with c2:
+                    vit_freq = st.selectbox("Freq", ["OD", "BD", "PRN"], key="sel_vit_freq")
+                val_vit = f"{vit_dose} {vit_freq}"
 
             # 19. Syp Morphine
             m_morphine = st.checkbox("Syp Morphine", value=False, key="chk_m_morphine")
             val_morphine = ""
             if m_morphine:
                 c1, c2 = st.columns(2)
-            with c1:
-                morph_dose = st.text_input("Dosage (e.g. 5mg / 2.5ml)", value="", key="txt_morph_dose")
-            with c2:
-                morph_freq = st.selectbox("Freq", ["4-hourly", "PRN", "OD", "BD", "TDS", "QID"], key="sel_morph_freq")
-            val_morphine = f"{morph_dose} {morph_freq}"
+                with c1:
+                   morph_dose = st.text_input("Dosage (e.g. 5mg / 2.5ml)", value="", key="txt_morph_dose")
+                with c2:
+                   morph_freq = st.selectbox("Freq", ["4-hourly", "PRN", "OD", "BD", "TDS", "QID"], key="sel_morph_freq")
+                val_morphine = f"{morph_dose} {morph_freq}"
 
             # 20. Paracetamol ( m_pcm = st.checkbox("Paracetamol (PCM)", value=False, key="chk_m_pcm")
             val_pcm = ""
             if m_pcm:
                 c1, c2 = st.columns(2)
-            with c1:
-                pcm_dose = st.selectbox("Dose", ["1 g (2 tablets)", "500 mg (1 tablet)"], key="sel_pcm_dose")
-            with c2:
-                pcm_freq = st.selectbox("Freq", ["QID PRN", "TDS PRN", "QID", "TDS", "PRN"], key="sel_pcm_freq")
-            val_pcm = f"{pcm_dose} {pcm_freq}"
+                with c1:
+                    pcm_dose = st.selectbox("Dose", ["1 g (2 tablets)", "500 mg (1 tablet)"], key="sel_pcm_dose")
+                with c2:
+                    pcm_freq = st.selectbox("Freq", ["QID PRN", "TDS PRN", "QID", "TDS", "PRN"], key="sel_pcm_freq")
+                val_pcm = f"{pcm_dose} {pcm_freq}"
 
             # 21. MDI Salbutamol
             m_salb_mdi = st.checkbox("MDI Salbutamol 100mcg", value=False, key="chk_m_salb_mdi")
             val_salb_mdi = ""
             if m_salb_mdi:
                 c1, c2 = st.columns(2)
-            with c1: salb_d = st.selectbox("Dose", ["2 puffs", "1 puff"], key="sel_salb_mdi_dose")
-            with c2: salb_f = st.selectbox("Freq", ["PRN", "QID", "TDS", "BD"], key="sel_salb_mdi_freq")
-            val_salb_mdi = f"{salb_d} {salb_f}"
+                with c1: salb_d = st.selectbox("Dose", ["2 puffs", "1 puff"], key="sel_salb_mdi_dose")
+                with c2: salb_f = st.selectbox("Freq", ["PRN", "QID", "TDS", "BD"], key="sel_salb_mdi_freq")
+                val_salb_mdi = f"{salb_d} {salb_f}"
 
             # 22. MDI Berodual
             m_berodual = st.checkbox("MDI Berodual (Fenoterol / Ipratropium)", value=False, key="chk_m_berodual")
             val_berodual = ""
             if m_berodual:
                 c1, c2 = st.columns(2)
-            with c1: bero_d = st.selectbox("Dose", ["2 puffs", "1 puff"], key="sel_berodual_dose")
-            with c2: bero_f = st.selectbox("Freq", ["PRN", "QID", "TDS", "BD"], key="sel_berodual_freq")
-            val_berodual = f"{bero_d} {bero_f}"
+                with c1: bero_d = st.selectbox("Dose", ["2 puffs", "1 puff"], key="sel_berodual_dose")
+                with c2: bero_f = st.selectbox("Freq", ["PRN", "QID", "TDS", "BD"], key="sel_berodual_freq")
+                val_berodual = f"{bero_d} {bero_f}"
 
             # 23. Respimat Spiriva
             m_spiriva = st.checkbox("Respimat Spiriva (Tiotropium 2.5mcg)", value=False, key="chk_m_spiriva")
             val_spiriva = ""
             if m_spiriva:
                 c1, c2 = st.columns(2)
-            with c1: spir_d = st.selectbox("Dose", ["2 puffs", "1 puff"], key="sel_spiriva_dose")
-            with c2: spir_f = st.selectbox("Freq", ["OD"], key="sel_spiriva_freq")
-            val_spiriva = f"{spir_d} {spir_f}"
+                with c1: spir_d = st.selectbox("Dose", ["2 puffs", "1 puff"], key="sel_spiriva_dose")
+                with c2: spir_f = st.selectbox("Freq", ["OD"], key="sel_spiriva_freq")
+                val_spiriva = f"{spir_d} {spir_f}"
 
             # 24. Spiolto Respimat
             m_spiolto = st.checkbox("Spiolto Respimat (Tiotropium / Olodaterol)", value=False, key="chk_m_spiolto")
             val_spiolto = ""
             if m_spiolto:
                 c1, c2 = st.columns(2)
-            with c1: spiol_d = st.selectbox("Dose", ["2 puffs", "1 puff"], key="sel_spiolto_dose")
-            with c2: spiol_f = st.selectbox("Freq", ["OD"], key="sel_spiolto_freq")
-            val_spiolto = f"{spiol_d} {spiol_f}"
+                with c1: spiol_d = st.selectbox("Dose", ["2 puffs", "1 puff"], key="sel_spiolto_dose")
+                with c2: spiol_f = st.selectbox("Freq", ["OD"], key="sel_spiolto_freq")
+                val_spiolto = f"{spiol_d} {spiol_f}"
 
         med_custom = st.text_area("Additional Discharge Medications", value="", key="txt_med_custom")
 
