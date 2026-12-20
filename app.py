@@ -6007,7 +6007,8 @@ with tab6:
                    morph_freq = st.selectbox("Freq", ["4-hourly", "PRN", "OD", "BD", "TDS", "QID"], key="sel_morph_freq")
                 val_morphine = f"{morph_dose} {morph_freq}"
 
-            # 20. Paracetamol ( m_pcm = st.checkbox("Paracetamol (PCM)", value=False, key="chk_m_pcm")
+            # 20. Paracetamol 
+            m_pcm = st.checkbox("Paracetamol (PCM)", value=False, key="chk_m_pcm")
             val_pcm = ""
             if m_pcm:
                 c1, c2 = st.columns(2)
