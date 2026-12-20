@@ -5892,10 +5892,12 @@ with tab6:
             if restart_decision == "Restart on discharge":
 
                 final_regimen = st.text_input(
-                    "Final Discharge Medication & Regimen",
+                    "Final Discharge Dose / Regimen",
+                    value=str(proposed or "").strip(),
                     key=f"predis_kiv_regimen_{medkey}",
-                    placeholder="Enter medication, dose, route and frequency"
+                    placeholder="Edit dose, route and frequency if different"
                 ).strip()
+
 
                 restart_approved = st.checkbox(
                     "Restart and final prescription confirmed",
