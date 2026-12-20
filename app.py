@@ -7033,119 +7033,73 @@ with tab8:
             
             summary_text += ("[ 5. MANAGEMENT PLAN & DISCHARGE REGIMEN ]\n")
 
-            summary_text += (
+            # ==========================================
+        # FINAL CONFIRMED DISCHARGE MEDICATIONS
+        # ==========================================
+
+        summary_text += (
             _get_confirmed_discharge_meds_summary(ss)
             + "\n\n"
         )
 
-        summary_text += (
-            f"• Inpatient / Active Medications: "
-            f"{inpatient_regimen_text or 'NIL'}\n\n")
-
-        summary_text += "Group A: Active / Continued / Restarted Pre-Admission (Home) Medications:\n"
-        if continued_home_meds:
-            for name, stat, reason in continued_home_meds:
-                r_str = f" (Reason/Notes: {reason})" if reason else ""
-                summary_text += f"• {name} — [{stat}]{r_str}\n"
-        else:
-            summary_text += "• NIL / None\n"
-
-        summary_text += "\nGroup B: Newly Initiated Discharge Medications:\n"
-        med_idx = 1
-        if m_panto: summary_text += f"{med_idx}. Pantoprazole: {val_panto}\n"; med_idx += 1
-        if m_caco3: summary_text += f"{med_idx}. Calcium Carbonate: {val_caco3}\n"; med_idx += 1
-        if m_rocal: summary_text += f"{med_idx}. Rocaltrol: {val_rocal}\n"; med_idx += 1
-        if m_sglt2: summary_text += f"{med_idx}. SGLT2i: {val_sglt2}\n"; med_idx += 1
-        if m_spiro: summary_text += f"{med_idx}. Spironolactone: {val_spiro}\n"; med_idx += 1
-        if m_fruse: summary_text += f"{med_idx}. Frusemide: {val_fruse}\n"; med_idx += 1
-        if m_amlo: summary_text += f"{med_idx}. Amlodipine: {val_amlo}\n"; med_idx += 1
-        if m_glyprin: summary_text += f"{med_idx}. Glyprin / Aspirin: {val_glyprin}\n"; med_idx += 1
-        if m_atorva: summary_text += f"{med_idx}. Atorvastatin: {val_atorva}\n"; med_idx += 1
-        if m_biso: summary_text += f"{med_idx}. Bisoprolol: {val_biso}\n"; med_idx += 1
-        if m_perin: summary_text += f"{med_idx}. Perindopril: {val_perin}\n"; med_idx += 1
-        if m_arni: summary_text += f"{med_idx}. ARNI: {val_arni}\n"; med_idx += 1
-        if m_metformin: summary_text += f"{med_idx}. Metformin: {val_metformin}\n"; med_idx += 1
-        if m_gliclazide: summary_text += f"{med_idx}. Gliclazide: {val_gliclazide}\n"; med_idx += 1
-        if m_insulin: summary_text += f"{med_idx}. Insulin: {val_insulin}\n"; med_idx += 1
-        if m_prazosin: summary_text += f"{med_idx}. Prazosin: {val_prazosin}\n"; med_idx += 1
-        if m_salb_mdi: summary_text += f"{med_idx}. MDI Salbutamol 100mcg: {val_salb_mdi}\n"; med_idx += 1
-        if m_berodual: summary_text += f"{med_idx}. MDI Berodual: {val_berodual}\n"; med_idx += 1
-        if m_spiriva: summary_text += f"{med_idx}. Respimat Spiriva: {val_spiriva}\n"; med_idx += 1
-        if m_spiolto: summary_text += f"{med_idx}. Spiolto Respimat: {val_spiolto}\n"; med_idx += 1
-        if m_zincofer: summary_text += f"{med_idx}. Zincofer: {val_zincofer}\n"; med_idx += 1
-        if m_vit: summary_text += f"{med_idx}. Vitamins: {val_vit}\n"; med_idx += 1
-        if m_morphine: summary_text += f"{med_idx}. Syp Morphine: {val_morphine}\n"; med_idx += 1
-        if m_pcm: summary_text += f"{med_idx}. Paracetamol: {val_pcm}\n"; med_idx += 1
-        if med_custom: summary_text += f"• Additional Discharge Meds: {med_custom}\n"
-        if med_idx == 1 and not med_custom: summary_text += "• NIL selected\n"
-
-        if pred_regimen_summary:
-            summary_text += f"\n{pred_regimen_summary}\n"
-        if dexa_regimen_summary:
-            summary_text += f"\n{dexa_regimen_summary}\n"
-        if ste_custom_summary:
-            summary_text += f"• Other Steroid Regime: {ste_custom}\n"
-# ==========================================
-        # KIV RESTART ON DISCHARGE
+        # ==========================================
+        # MEDICATION CHANGES DURING ADMISSION
         # ==========================================
 
+        summary_text += (
+            "MEDICATION CHANGES DURING ADMISSION:\n"
+        )
+
         rec = ss.get("home_med_reconciliation") or {}
-        kiv_meds = rec.get("kiv_discharge_meds", [])
 
-        summary_text += "\nGroup C: KIV Restart on Discharge:\n"
+        withheld_meds = rec.get("withheld_home_meds", [])
+        confirmed_meds = ss.get("confirmed_discharge_meds", []) or []
 
-        if kiv_meds:
+        restarted_names = {
+            str(med.get("original", "")).strip().lower()
+            for med in confirmed_meds
+            if med.get("decision") == "Restart on discharge"}
 
-            for original, proposed, approved, reason in kiv_meds:
+        changes_found = False
 
-                proposed = str(proposed or "").strip()
-                original = str(original or "").strip()
-                reason = str(reason or "").strip()
+        for name, status, reason in withheld_meds:
+
+            name_key = str(name).strip().lower()
+
+            if name_key in restarted_names:
+                continue
+
+            summary_text += (
+                f"• {name} — {status}"
+                f"{f' | Reason: {reason}' if reason else ''}\n"
+            )
+
+            changes_found = True
+
+        for med in confirmed_meds:
+
+            if med.get("decision") == "Restart on discharge":
 
                 summary_text += (
-                    f"• Original Home Medication: {original}\n"
+                    f"• Restarted: {med.get('original', '')}"
+                    f" → {med.get('regimen', '')}\n"
                 )
 
-                if approved and proposed:
+                changes_found = True
 
-                    summary_text += (
-                        f"  Proposed Discharge Regimen: {proposed}\n"
-                        "  Restart approval recorded: Yes\n"
-                        "  Final prescription verification required\n"
-                    )
+            elif med.get("decision") == "Continue at different discharge dose":
 
-                elif approved and not proposed:
+                summary_text += (
+                    f"• Dose adjusted: {med.get('original', '')}"
+                    f" → {med.get('regimen', '')}\n"
+                )
 
-                    summary_text += (
-                        "  Restart approval recorded: Yes\n"
-                        "  Discharge regimen: NOT RECORDED\n"
-                        "  INCOMPLETE: Do not include in final prescription\n"
-                    )
+                changes_found = True
 
-                else:
+        if not changes_found:
+            summary_text += "• No medication changes recorded.\n"
 
-                    summary_text += (
-                        f"  Proposed Discharge Regimen: "
-                        f"{proposed or 'Not recorded'}\n"
-                        "  Restart approval recorded: No\n"
-                        "  Restart pending clinical decision\n"
-                    )
-
-                if reason:
-                    summary_text += (
-                        f"  Reason/Notes: {reason}\n"
-                    )
-
-        else:
-            summary_text += "• NIL\n"
-
-        summary_text += "\nPre-Admission Medications Withheld / Discontinued:\n"
-        if withheld_home_meds:
-            for name, stat, reason in withheld_home_meds:
-                r_str = f" (Reason/Notes: {reason})" if reason else ""
-                summary_text += f"• {name} — [{stat}]{r_str}\n"
-        else:
-            summary_text += "• NIL / None\n"
+        summary_text += "\n"
 
         summary_text += (
             "\n[ 6. TO COME AGAIN (TCA) / FOLLOW-UP PLAN & REFER BACK CRITERIA ]\n"
