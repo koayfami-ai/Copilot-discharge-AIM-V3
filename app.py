@@ -5929,8 +5929,8 @@ with tab6:
                 with c2:
                     if glic_form == "Gliclazide MR":
                         glic_dose = st.selectbox("Dose", ["30 mg", "60 mg", "90 mg", "120 mg"], key="sel_glic_dose_mr")
-                else:
-                    glic_dose = st.selectbox("Dose", ["40 mg", "80 mg", "120 mg", "160 mg"], key="sel_glic_dose_std")
+                    else:
+                        glic_dose = st.selectbox("Dose", ["40 mg", "80 mg", "120 mg", "160 mg"], key="sel_glic_dose_std")
                 with c3:
                     glic_freq = st.selectbox("Freq", ["OD", "BD", "PRN"], key="sel_glic_freq")
                 val_gliclazide = f"{glic_form} {glic_dose} {glic_freq}"
