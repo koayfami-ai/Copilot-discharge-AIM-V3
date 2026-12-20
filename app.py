@@ -7023,10 +7023,15 @@ with tab8:
                 for spec, dt, org, abx in cs_table_entries:
                     summary_text += f"{spec:<22} | {dt:<8} | {org:<25} | {abx:<25}\n"
                 summary_text += "\n"
+        
         else:
-            summary_text += "[ 4. KEY DIAGNOSTIC & LABORATORY TRENDS ]\n• NIL / Not Applicable (No laboratory trend data recorded)\n\n"
-
-            summary_text += "[ 5. MANAGEMENT PLAN & DISCHARGE REGIMEN ]\n"
+            summary_text += (
+                "[ 4. KEY DIAGNOSTIC & LABORATORY TRENDS ]\n"
+                "• NIL / Not Applicable "
+                "(No laboratory trend data recorded)\n\n"
+            )
+            
+            summary_text += ("[ 5. MANAGEMENT PLAN & DISCHARGE REGIMEN ]\n")
 
             summary_text += (
             _get_confirmed_discharge_meds_summary(ss)
