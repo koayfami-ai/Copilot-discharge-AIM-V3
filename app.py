@@ -6332,14 +6332,6 @@ with tab6:
                     key=f"predis_kiv_approved_{medkey}"
                 )
 
-                # Require medication name and a complete regimen
-                med_name = original.split(" ")[0].strip()
-
-                valid_regimen = (
-                    bool(final_regimen)
-                    and med_name.lower() in final_regimen.lower()
-                    and len(final_regimen.split()) >= 3
-                )
                 
                 if restart_approved and final_regimen:
 
