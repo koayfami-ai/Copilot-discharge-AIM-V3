@@ -7649,76 +7649,129 @@ with tab8:
                 t_cs.rows[r_idx].cells[3].text = abx
         
 
-        # Section 5: Meds
-        add_sec_heading("[ 5. MANAGEMENT PLAN & DISCHARGE REGIMEN ]")
+      # ==========================================
+        # SECTION 5: FINAL DISCHARGE MEDICATIONS
+        # ==========================================
+
+        add_sec_heading(
+            "[ 5. MANAGEMENT PLAN & DISCHARGE REGIMEN ]"
+        )
+
+        confirmed_meds = st.session_state.get(
+            "confirmed_discharge_meds", []
+        ) or []
+
+        rec = st.session_state.get(
+            "home_med_reconciliation", {}
+        ) or {}
+
+        withheld_meds = rec.get(
+            "withheld_home_meds", []
+        )
 
         # ==========================================
-        # FINAL CONFIRMED DISCHARGE MEDICATIONS
+        # A. FINAL CONFIRMED DISCHARGE MEDICATIONS
         # ==========================================
 
         p_confirmed = doc.add_paragraph()
 
-        confirmed_text = (
+        p_confirmed.add_run(
             _get_confirmed_discharge_meds_summary(
                 st.session_state
             )
         )
 
-        p_confirmed.add_run(confirmed_text)
+        # ==========================================
+        # B. MEDICATION CHANGES DURING ADMISSION
+        # ==========================================
 
-        p_meds = doc.add_paragraph()
+        p_changes = doc.add_paragraph()
 
-        p_meds.add_run(
-            f"• Inpatient / Active Medications: "
-            f"{inpatient_regimen_text if inpatient_regimen_text else 'NIL'}\n\n"
-        )
-        p_meds.add_run("Group A: Active / Continued / Restarted Pre-Admission (Home) Medications:\n").bold = True
+        p_changes.add_run(
+            "MEDICATION CHANGES DURING ADMISSION:\n"
+        ).bold = True
 
-        if continued_home_meds:
-            for name, stat, reason in continued_home_meds:
-                r_str = f" (Reason/Notes: {reason})" if reason else ""
-                p_meds.add_run(f"• {name} — [{stat}]{r_str}\n")
-        else:
-            p_meds.add_run("• Nil pre-admission home medications continued or restarted.\n")
+        restarted_names = {
+            str(m.get("original", "")).strip().lower()
+            for m in confirmed_meds
+            if m.get("decision") == "Restart on discharge"
+        }
 
-        p_meds.add_run("\nGroup B: Newly Initiated Discharge Medications:\n").bold = True
-        m_count = 1
-        if m_panto: p_meds.add_run(f"{m_count}. Pantoprazole: {val_panto}\n"); m_count += 1
-        if m_caco3: p_meds.add_run(f"{m_count}. Calcium Carbonate: {val_caco3}\n"); m_count += 1
-        if m_rocal: p_meds.add_run(f"{m_count}. Rocaltrol: {val_rocal}\n"); m_count += 1
-        if m_sglt2: p_meds.add_run(f"{m_count}. SGLT2i: {val_sglt2}\n"); m_count += 1
-        if m_spiro: p_meds.add_run(f"{m_count}. Spironolactone: {val_spiro}\n"); m_count += 1
-        if m_fruse: p_meds.add_run(f"{m_count}. Frusemide: {val_fruse}\n"); m_count += 1
-        if m_amlo: p_meds.add_run(f"{m_count}. Amlodipine: {val_amlo}\n"); m_count += 1
-        if m_glyprin: p_meds.add_run(f"{m_count}. Glyprin / Aspirin: {val_glyprin}\n"); m_count += 1
-        if m_atorva: p_meds.add_run(f"{m_count}. Atorvastatin: {val_atorva}\n"); m_count += 1
-        if m_biso: p_meds.add_run(f"{m_count}. Bisoprolol: {val_biso}\n"); m_count += 1
-        if m_perin: p_meds.add_run(f"{m_count}. Perindopril: {val_perin}\n"); m_count += 1
-        if m_arni: p_meds.add_run(f"{m_count}. ARNI: {val_arni}\n"); m_count += 1
-        if m_metformin: p_meds.add_run(f"{m_count}. Metformin: {val_metformin}\n"); m_count += 1
-        if m_gliclazide: p_meds.add_run(f"{m_count}. Gliclazide: {val_gliclazide}\n"); m_count += 1
-        if m_insulin: p_meds.add_run(f"{m_count}. Insulin: {val_insulin}\n"); m_count += 1
-        if m_prazosin: p_meds.add_run(f"{m_count}. Prazosin: {val_prazosin}\n"); m_count += 1
-        if m_zincofer: p_meds.add_run(f"{m_count}. Zincofer: {val_zincofer}\n"); m_count += 1
-        if m_vit: p_meds.add_run(f"{m_count}. Vitamins: {val_vit}\n"); m_count += 1
-        if m_morphine: p_meds.add_run(f"{m_count}. Syp Morphine: {val_morphine}\n"); m_count += 1
-        if m_pcm: p_meds.add_run(f"{m_count}. Paracetamol: {val_pcm}\n"); m_count += 1
-        if med_custom: p_meds.add_run(f"• Additional Discharge Meds: {med_custom}\n")
+        changes_found = False
+
+        for name, status, reason in withheld_meds:
+
+            if str(name).strip().lower() in restarted_names:
+                continue
+
+            p_changes.add_run(
+                f"• {name} — {status}"
+                f"{f' | Reason: {reason}' if reason else ''}\n"
+            )
+
+            changes_found = True
+
+        for med in confirmed_meds:
+
+            original = med.get("original", "")
+            regimen = med.get("regimen", "")
+            decision = med.get("decision", "")
+            reason = med.get("reason", "")
+
+            if decision == "Restart on discharge":
+
+                p_changes.add_run(
+                    f"• Restarted: {original}"
+                    f" → {regimen}"
+                    f"{f' | Reason: {reason}' if reason else ''}\n"
+                )
+
+                changes_found = True
+
+            elif decision == "Continue at different discharge dose":
+
+                p_changes.add_run(
+                    f"• Dose adjusted: {original}"
+                    f" → {regimen}"
+                    f"{f' | Reason: {reason}' if reason else ''}\n"
+                )
+
+                changes_found = True
+
+        if not changes_found:
+
+            p_changes.add_run(
+                "• No medication changes recorded.\n"
+            )
+
+        # ==========================================
+        # C. OTHER PRESCRIPTION ITEMS FOR REVIEW
+        # ==========================================
+
+        p_other = doc.add_paragraph()
+
+        other_items = []
 
         if chk_p_reg and pred_regimen_summary:
-            p_meds.add_run(f"\n{pred_regimen_summary}\n").bold = True
-        if chk_d_reg and dexa_regimen_summary:
-            p_meds.add_run(f"\n{dexa_regimen_summary}\n").bold = True
-        if chk_ste_custom and ste_custom:
-            p_meds.add_run(f"\n• Other Steroid Regime: {ste_custom}\n").bold = True
+            other_items.append(pred_regimen_summary)
 
-        p_meds.add_run("\nPre-Admission Medications Withheld / Discontinued:\n").bold = True
-        if withheld_home_meds:
-            for name, stat, reason in withheld_home_meds:
-                r_str = f" (Reason: {reason})" if reason else ""
-                p_meds.add_run(f"• {name} — [{stat}]{r_str}\n")
-        else:
-            p_meds.add_run("• Nil pre-admission home medications withheld or discontinued.\n")
+        if chk_d_reg and dexa_regimen_summary:
+            other_items.append(dexa_regimen_summary)
+
+        if chk_ste_custom and ste_custom:
+            other_items.append(
+                f"Other Steroid Regimen: {ste_custom}"
+            )
+
+        if other_items:
+
+            p_other.add_run(
+                "ADDITIONAL REGIMENS REQUIRING FINAL "
+                "PRESCRIPTION VERIFICATION:\n"
+            ).bold = True
+
+            for item in other_items:
+                p_other.add_run(f"• {item}\n")
 
         # Section 6
         add_sec_heading("[ 6. TO COME AGAIN (TCA) / FOLLOW-UP PLAN & REFER BACK CRITERIA ]")
