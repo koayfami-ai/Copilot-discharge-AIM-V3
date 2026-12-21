@@ -4478,13 +4478,13 @@ with tab6:
         if sel_pocus_heart_status == "Done":
             txt_pocus_heart = st.text_area("Cardiac POCUS Findings (LV EF%, RV size/strain, Pericardial fluid, Valves)", value="", key="txt_pocus_heart", placeholder="e.g. Visually moderately impaired LV EF ~35%, normal RV size, no pericardial effusion")
             sel_vti_status = st.selectbox("VTI / PLR Challenge Assessment Status", ["Not Done", "Done"], key="sel_vti_status")
-        if sel_vti_status == "Done":
-            col_plr1, col_plr2, col_plr3 = st.columns(3)
-            with col_plr1:
+            if sel_pocus_heart_status == "Done" and st.session_state.get("sel_vti_status", "Not Done") == "Done":
+                col_plr1, col_plr2, col_plr3 = st.columns(3)
+                with col_plr1:
                 num_vti_pre = st.number_input("VTI Pre-PLR / Challenge (cm)", min_value=0.0, max_value=50.0, value=0.0, step=0.5, key="num_vti_pre")
                 num_sv_pre = st.number_input("Stroke Volume Pre (mL)", min_value=0.0, max_value=200.0, value=0.0, step=1.0, key="num_sv_pre")
                 num_co_pre = st.number_input("Cardiac Output Pre (L/min)", min_value=0.0, max_value=20.0, value=0.0, step=0.1, key="num_co_pre")
-            with col_plr2:
+                with col_plr2:
                 num_vti_post = st.number_input("VTI Post-PLR / Challenge (cm)", min_value=0.0, max_value=50.0, value=0.0, step=0.5, key="num_vti_post")
                 num_sv_post = st.number_input("Stroke Volume Post (mL)", min_value=0.0, max_value=200.0, value=0.0, step=1.0, key="num_sv_post")
                 num_co_post = st.number_input("Cardiac Output Post (L/min)", min_value=0.0, max_value=20.0, value=0.0, step=0.1, key="num_co_post")
@@ -4493,17 +4493,18 @@ with tab6:
                 sv_chg_pct = round(((num_sv_post - num_sv_pre) / num_sv_pre) * 100.0, 1) if num_sv_pre > 0 else 0.0
                 co_chg_pct = round(((num_co_post - num_co_pre) / num_co_pre) * 100.0, 1) if num_co_pre > 0 else 0.0
                             
-            with col_plr3:
-                st.metric("Δ VTI % Post-PLR", f"{vti_chg_pct}%", delta="Fluid Responsive (>10-15%)" if vti_chg_pct >= 10.0 else "Non-Responsive (<10%)")
+                with col_plr3:
+                    st.metric("Δ VTI % Post-PLR", f"{vti_chg_pct}%", delta="Fluid Responsive (>10-15%)" if vti_chg_pct >= 10.0 else "Non-Responsive (<10%)")
+            
             st.caption(f"Δ SV: {sv_chg_pct}% | Δ CO: {co_chg_pct}% post-PLR")
             txt_plr_comment = st.text_input("Fluid Responsiveness / Tolerance Comment", value="", key="txt_plr_comment", placeholder="e.g. Fluid Responsive (ΔVTI 16.7%), Fluid Tolerant")
 
-            st.markdown("### 🧠 Clinical & Ultrasound Interpretations")
-            txt_interp_fluid_hemo_status = st.text_area("Fluid & Hemodynamic Status", value="", key="txt_interp_fluid_hemo_status", placeholder="e.g. Hypervolemic with venous congestion (VExUS Grade 2), fluid responsive on PLR challenge")
-            txt_overall_interpretation = st.text_area("Overall Clinical Interpretation & Master Impression", value="", key="txt_overall_interpretation", placeholder="e.g. Acute Decompensated Heart Failure secondary to NSTEMI with AKI Stage 2")
-            txt_sec5_others = st.text_input("Section 5 POCUS Remarks / Additional Scan Notes", value="", key="txt_sec5_others", placeholder="e.g. Other organ POCUS, pleural effusion tap notes, serial VExUS comparison...")
+        st.markdown("### 🧠 Clinical & Ultrasound Interpretations")
+        txt_interp_fluid_hemo_status = st.text_area("Fluid & Hemodynamic Status", value="", key="txt_interp_fluid_hemo_status", placeholder="e.g. Hypervolemic with venous congestion (VExUS Grade 2), fluid responsive on PLR challenge")
+        txt_overall_interpretation = st.text_area("Overall Clinical Interpretation & Master Impression", value="", key="txt_overall_interpretation", placeholder="e.g. Acute Decompensated Heart Failure secondary to NSTEMI with AKI Stage 2")
+        txt_sec5_others = st.text_input("Section 5 POCUS Remarks / Additional Scan Notes", value="", key="txt_sec5_others", placeholder="e.g. Other organ POCUS, pleural effusion tap notes, serial VExUS comparison...")
 
-            st.markdown("---")
+        st.markdown("---")
     
     with tab_w3:
         st.subheader("🖼️ Section 6: Radiological Investigations")
