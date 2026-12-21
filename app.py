@@ -8192,16 +8192,39 @@ with tab8:
             story.append(t_cs_pdf)
             story.append(Spacer(1, 4))
 
-        # Section 5
-        story.append(Paragraph("[ 5. MANAGEMENT PLAN & DISCHARGE REGIMEN ]", h_style))
         # ==========================================
-        # FINAL CONFIRMED DISCHARGE MEDICATIONS
+        # SECTION 5: MANAGEMENT & DISCHARGE MEDICATIONS
         # ==========================================
 
         from xml.sax.saxutils import escape
 
-        confirmed_text = _get_confirmed_discharge_meds_summary(
-            st.session_state
+        story.append(
+            Paragraph(
+                "[ 5. MANAGEMENT PLAN & DISCHARGE REGIMEN ]",
+                h_style
+            )
+        )
+
+        confirmed_meds = st.session_state.get(
+            "confirmed_discharge_meds", []
+        ) or []
+
+        rec = st.session_state.get(
+            "home_med_reconciliation", {}
+        ) or {}
+
+        withheld_meds = rec.get(
+            "withheld_home_meds", []
+        )
+
+        # ==========================================
+        # A. FINAL CONFIRMED DISCHARGE MEDICATIONS
+        # ==========================================
+
+        confirmed_text = (
+            _get_confirmed_discharge_meds_summary(
+                st.session_state
+            )
         )
 
         confirmed_pdf_text = "<br/>".join(
@@ -8218,59 +8241,144 @@ with tab8:
 
         story.append(Spacer(1, 6))
 
-        m_pdf_text = f"• <b>Inpatient / Active Meds:</b> {inpatient_regimen_text if inpatient_regimen_text else 'NIL'}<br/><br/>"
+        # ==========================================
+        # B. MEDICATION CHANGES DURING ADMISSION
+        # ==========================================
 
-        m_pdf_text += "<b>Group A: Active / Continued / Restarted Pre-Admission (Home) Medications:</b><br/>"
+        story.append(
+            Paragraph(
+                "<b>MEDICATION CHANGES DURING ADMISSION:</b>",
+                body_style
+            )
+        )
 
-        if continued_home_meds:
-            for name, stat, reason in continued_home_meds:
-                r_str = f" (Reason: {reason})" if reason else ""
-                m_pdf_text += f"• {name} — [{stat}]{r_str}<br/>"
+        restarted_names = {
+            str(m.get("original", "")).strip().lower()
+            for m in confirmed_meds
+            if m.get("decision") == "Restart on discharge"
+        }
+
+        change_lines = []
+
+        for name, status, reason in withheld_meds:
+
+            if str(name).strip().lower() in restarted_names:
+                continue
+
+            line = f"{name} - {status}"
+
+            if reason:
+                line += f" | Reason: {reason}"
+
+            change_lines.append(line)
+
+        for med in confirmed_meds:
+
+            original = str(
+                med.get("original") or ""
+            ).strip()
+
+            regimen = str(
+                med.get("regimen") or ""
+            ).strip()
+
+            decision = str(
+                med.get("decision") or ""
+            ).strip()
+
+            reason = str(
+                med.get("reason") or ""
+            ).strip()
+
+            if decision == "Restart on discharge":
+
+                line = (
+                    f"Restarted: {original} "
+                    f"to {regimen}"
+                )
+
+            elif decision == "Continue at different discharge dose":
+
+                line = (
+                    f"Dose adjusted: {original} "
+                    f"to {regimen}"
+                )
+
+            else:
+                continue
+
+            if reason:
+                line += f" | Reason: {reason}"
+
+            change_lines.append(line)
+
+        if change_lines:
+
+            for line in change_lines:
+
+                story.append(
+                    Paragraph(
+                        "• " + escape(line),
+                        body_style
+                    )
+                )
+
         else:
-            m_pdf_text += "• Nil pre-admission home medications continued or restarted.<br/>"
 
-        m_pdf_text += "<br/><b>Group B: Newly Initiated Discharge Medications:</b><br/>"
-        med_lines = []
-        m_count = 1
-        if m_panto: med_lines.append(f"{m_count}. Pantoprazole: {val_panto}"); m_count += 1
-        if m_caco3: med_lines.append(f"{m_count}. Calcium Carbonate: {val_caco3}"); m_count += 1
-        if m_rocal: med_lines.append(f"{m_count}. Rocaltrol: {val_rocal}"); m_count += 1
-        if m_sglt2: med_lines.append(f"{m_count}. SGLT2i: {val_sglt2}"); m_count += 1
-        if m_spiro: med_lines.append(f"{m_count}. Spironolactone: {val_spiro}"); m_count += 1
-        if m_fruse: med_lines.append(f"{m_count}. Frusemide: {val_fruse}"); m_count += 1
-        if m_amlo: med_lines.append(f"{m_count}. Amlodipine: {val_amlo}"); m_count += 1
-        if m_glyprin: med_lines.append(f"{m_count}. Glyprin / Aspirin: {val_glyprin}"); m_count += 1
-        if m_atorva: med_lines.append(f"{m_count}. Atorvastatin: {val_atorva}"); m_count += 1
-        if m_biso: med_lines.append(f"{m_count}. Bisoprolol: {val_biso}"); m_count += 1
-        if m_perin: med_lines.append(f"{m_count}. Perindopril: {val_perin}"); m_count += 1
-        if m_arni: med_lines.append(f"{m_count}. ARNI: {val_arni}"); m_count += 1
-        if m_metformin: med_lines.append(f"{m_count}. Metformin: {val_metformin}"); m_count += 1
-        if m_gliclazide: med_lines.append(f"{m_count}. Gliclazide: {val_gliclazide}"); m_count += 1
-        if m_insulin: med_lines.append(f"{m_count}. Insulin: {val_insulin}"); m_count += 1
-        if m_prazosin: med_lines.append(f"{m_count}. Prazosin: {val_prazosin}"); m_count += 1
-        if m_zincofer: med_lines.append(f"{m_count}. Zincofer: {val_zincofer}"); m_count += 1
-        if m_vit: med_lines.append(f"{m_count}. Vitamins: {val_vit}"); m_count += 1
-        if m_morphine: med_lines.append(f"{m_count}. Syp Morphine: {val_morphine}"); m_count += 1
-        if m_pcm: med_lines.append(f"{m_count}. Paracetamol: {val_pcm}"); m_count += 1
-        if med_custom: med_lines.append(f"Additional Meds: {med_custom}")
+            story.append(
+                Paragraph(
+                    "• No medication changes recorded.",
+                    body_style
+                )
+            )
 
-        m_pdf_text += "<br/>".join(med_lines)
+        story.append(Spacer(1, 6))
+
+        # ==========================================
+        # C. ADDITIONAL STEROID REGIMENS FOR REVIEW
+        # ==========================================
+
+        additional_regimens = []
+
         if chk_p_reg and pred_regimen_summary:
-            m_pdf_text += f"<br/><br/><b>{pred_regimen_summary.replace(chr(10), '<br/>')}</b>"
+            additional_regimens.append(
+                pred_regimen_summary
+            )
+
         if chk_d_reg and dexa_regimen_summary:
-            m_pdf_text += f"<br/><br/><b>{dexa_regimen_summary.replace(chr(10), '<br/>')}</b>"
+            additional_regimens.append(
+                dexa_regimen_summary
+            )
+
         if chk_ste_custom and ste_custom:
-            m_pdf_text += f"<br/><br/><b>• Other Steroid Regime: {ste_custom.replace(chr(10), '<br/>')}</b>"
+            additional_regimens.append(
+                f"Other Steroid Regimen: {ste_custom}"
+            )
 
-        m_pdf_text += "<br/><br/><b>Pre-Admission Medications Withheld / Discontinued:</b><br/>"
-        if withheld_home_meds:
-            for name, stat, reason in withheld_home_meds:
-                r_str = f" (Reason: {reason})" if reason else ""
-                m_pdf_text += f"• {name} — [{stat}]{r_str}<br/>"
-        else:
-            m_pdf_text += "• Nil pre-admission home medications withheld or discontinued.<br/>"
+        if additional_regimens:
 
-        story.append(Paragraph(m_pdf_text, body_style))
+            story.append(
+                Paragraph(
+                    "<b>ADDITIONAL REGIMENS REQUIRING "
+                    "FINAL PRESCRIPTION VERIFICATION:</b>",
+                    body_style
+                )
+            )
+
+            for regimen in additional_regimens:
+
+                safe_regimen = "<br/>".join(
+                    escape(line)
+                    for line in str(regimen).splitlines()
+                )
+
+                story.append(
+                    Paragraph(
+                        "• " + safe_regimen,
+                        body_style
+                    )
+                )
+
         story.append(Spacer(1, 4))
 
         # Section 6
