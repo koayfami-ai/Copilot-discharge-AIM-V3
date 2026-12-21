@@ -2990,25 +2990,84 @@ with tab4:
     lab_inputs[p] = (p, u, v1, v2, v3, v4, v5)
 
     st.markdown("---")
+
     st.markdown("#### 🔬 Other Investigations & Custom Lab Parameters (Other Ix)")
-    st.caption("Type any additional investigation name and unit below (e.g. Serum Amylase U/L, HbA1c %, TSH, Blood Culture) to track serial values across the 5 date columns:")
+
+    st.caption(
+        "Enter up to 5 custom investigations, "
+        "each with 5 serial laboratory results."
+    )
 
     for c_i in range(1, 6):
-        c_label_col, c_vals_col = st.columns([1.5, 3.5])
-    with c_label_col:
-        k_lbl = f"txt_custom_ix_lbl_{c_i}"
-        c_ix_lbl = st.text_input(f"Other Ix #{c_i} Name & Unit", value=st.session_state.get(k_lbl, ""), key=k_lbl, placeholder=f"e.g. Serum Amylase (U/L)")
-    with c_vals_col:
-        c1, c2, c3, c4, c5 = st.columns(5)
-        cv1 = c1.text_input(f"Custom Ix #{c_i} Col 1", value=st.session_state.get(f"txt_custom_ix_v1_{c_i}", ""), key=f"txt_custom_ix_v1_{c_i}", label_visibility="collapsed", placeholder=date_adm_str)
-        cv2 = c2.text_input(f"Custom Ix #{c_i} Col 2", value=st.session_state.get(f"txt_custom_ix_v2_{c_i}", ""), key=f"txt_custom_ix_v2_{c_i}", label_visibility="collapsed", placeholder=date_mid1_str)
-        cv3 = c3.text_input(f"Custom Ix #{c_i} Col 3", value=st.session_state.get(f"txt_custom_ix_v3_{c_i}", ""), key=f"txt_custom_ix_v3_{c_i}", label_visibility="collapsed", placeholder=date_mid2_str)
-        cv4 = c4.text_input(f"Custom Ix #{c_i} Col 4", value=st.session_state.get(f"txt_custom_ix_v4_{c_i}", ""), key=f"txt_custom_ix_v4_{c_i}", label_visibility="collapsed", placeholder=date_mid3_str)
-        cv5 = c5.text_input(f"Custom Ix #{c_i} Col 5", value=st.session_state.get(f"txt_custom_ix_v5_{c_i}", ""), key=f"txt_custom_ix_v5_{c_i}", label_visibility="collapsed", placeholder=date_dis_str)
 
-        p_title = c_ix_lbl.strip() if c_ix_lbl.strip() else f"Other Ix #{c_i}"
-        if cv1 or cv2 or cv3 or cv4 or cv5:
-            lab_inputs[p_title] = (p_title, "Custom", cv1, cv2, cv3, cv4, cv5)
+        c_label_col, c_vals_col = st.columns([1.5, 3.5])
+
+        with c_label_col:
+
+            k_lbl = f"txt_custom_ix_lbl_{c_i}"
+
+            c_ix_lbl = st.text_input(
+                f"Other Ix #{c_i} Name & Unit",
+                key=k_lbl,
+                placeholder="e.g. Serum Amylase (U/L)"
+            )
+
+        with c_vals_col:
+
+            c1, c2, c3, c4, c5 = st.columns(5)
+
+            cv1 = c1.text_input(
+                f"Custom Ix #{c_i} Col 1",
+                key=f"txt_custom_ix_v1_{c_i}",
+                label_visibility="collapsed",
+                placeholder=date_adm_str
+            )
+
+            cv2 = c2.text_input(
+                f"Custom Ix #{c_i} Col 2",
+                key=f"txt_custom_ix_v2_{c_i}",
+                label_visibility="collapsed",
+                placeholder=date_mid1_str
+            )
+
+            cv3 = c3.text_input(
+                f"Custom Ix #{c_i} Col 3",
+                key=f"txt_custom_ix_v3_{c_i}",
+                label_visibility="collapsed",
+                placeholder=date_mid2_str
+            )
+
+            cv4 = c4.text_input(
+                f"Custom Ix #{c_i} Col 4",
+                key=f"txt_custom_ix_v4_{c_i}",
+                label_visibility="collapsed",
+                placeholder=date_mid3_str
+            )
+
+            cv5 = c5.text_input(
+                f"Custom Ix #{c_i} Col 5",
+                key=f"txt_custom_ix_v5_{c_i}",
+                label_visibility="collapsed",
+                placeholder=date_dis_str
+            )
+
+        p_title = (
+            c_ix_lbl.strip()
+            if c_ix_lbl.strip()
+            else f"Other Ix #{c_i}"
+        )
+
+        if c_ix_lbl.strip() or any([cv1, cv2, cv3, cv4, cv5]):
+
+            lab_inputs[p_title] = (
+                p_title,
+                "Custom",
+                cv1,
+                cv2,
+                cv3,
+                cv4,
+                cv5
+            )
 
     st.markdown("---")
     st.subheader("🧫 Culture & Sensitivity (C&S) & Antibiotics Trend Table")
