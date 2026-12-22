@@ -7010,8 +7010,8 @@ with tab8:
             f"1) Target Discharge Date: {plan_dis_date if plan_dis_date else 'KIV stability'}\n"
             f"2) Continued Follow-Up: {plan_dis_fup}\n"
             "3) Prepare Discharge Summary\n"
-            "4) Pharmacist Counselling\n\n"
-        )
+            "4) Pharmacist Counselling\n\n")
+        
     elif "4. Clinical Consultation" in sel_summary_format:
         summary_text = (
             "================================================================================\n"
