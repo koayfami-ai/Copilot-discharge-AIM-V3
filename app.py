@@ -4334,6 +4334,7 @@ with tab6:
         # Auto Calculations
         calc_map = round(num_dbp_mmHg + (num_sbp_mmHg - num_dbp_mmHg) / 3.0, 1) if num_sbp_mmHg > 0 else 0.0
         calc_shock_index = round(num_hr_bpm / num_sbp_mmHg, 2) if num_sbp_mmHg > 0 else 0.0
+        calc_dsi = (round(num_hr_bpm / num_dbp_mmHg, 2) if num_hr_bpm > 0 and num_dbp_mmHg > 0 else None)
         calc_pf_ratio = round(num_pao2_mmHg / (num_fio2_pct / 100.0), 1) if num_fio2_pct > 0 else 0.0
         calc_sf_ratio = round((num_spo2_pct / num_fio2_pct) * 100.0, 1) if num_fio2_pct > 0 else 0.0
         calc_rox_index = round((num_spo2_pct / num_fio2_pct) / (num_rr_min if num_rr_min > 0 else 1.0), 2) if num_fio2_pct > 0 else 0.0
@@ -4345,12 +4346,73 @@ with tab6:
         with c_m1:
             st.metric("Calculated MAP", f"{calc_map} mmHg", delta="Target Met" if (calc_map >= num_target_map and num_target_map > 0) else ("Below Target" if num_target_map > 0 else "Normal"))
             st.metric("Shock Index (HR/SBP)", f"{calc_shock_index}", delta="Elevated (> 0.9)" if calc_shock_index > 0.9 else "Normal (< 0.9)")
+            st.metric("Diastolic Shock Index (HR/DBP)", f"{calc_dsi:.2f}" if calc_dsi is not None else "Not recorded")
+
         with c_m2:
             st.metric("P/F Ratio (PaO2/FiO2)", f"{calc_pf_ratio}", delta="PaO2/FiO2 Index")
             st.metric("ROX Index (SpO2/FiO2/RR)", f"{calc_rox_index}", delta="Low Risk (> 4.88)" if calc_rox_index >= 4.88 else "High HFNC Failure (< 3.85)")
         with c_m3:
             st.metric("A-a Gradient", f"{calc_aa_gradient} mmHg")
             st.caption("💡 *Patient CrCl & eGFR are calculated in the Antibiotic Renal Dosing section (Tab 5).*")
+
+        # ==========================================
+        # SERIAL HFNC ROX MONITORING
+        # ==========================================
+
+        st.markdown("#### Serial ROX Monitoring (HFNC Only)")
+
+        chk_hfnc_rox = st.checkbox(
+            "Patient receiving HFNC - record serial ROX",
+            key="chk_hfnc_rox")
+
+        if chk_hfnc_rox:
+
+            st.caption(
+                "Enter actual observations at 2, 6 and 12 hours "
+                "after HFNC initiation."
+            )
+
+            for hour in [2, 6, 12]:
+
+                st.markdown(f"**ROX at {hour} hours**")
+
+                c1, c2, c3 = st.columns(3)
+
+                with c1:
+                    spo2 = st.number_input(
+                        f"SpO2 (%) at {hour}h",
+                        min_value=0,
+                        max_value=100,
+                        value=0,
+                        key=f"rox_spo2_{hour}"
+                    )
+
+                with c2:
+                    fio2 = st.number_input(
+                        f"FiO2 (%) at {hour}h",
+                        min_value=0,
+                        max_value=100,
+                        value=0,
+                        key=f"rox_fio2_{hour}"
+                    )
+
+                with c3:
+                    rr = st.number_input(
+                        f"RR (/min) at {hour}h",
+                        min_value=0,
+                        max_value=80,
+                        value=0,
+                        key=f"rox_rr_{hour}")
+
+                if spo2 > 0 and fio2 > 0 and rr > 0: rox = round(
+                        (spo2 / (fio2 / 100.0)) / rr, 2)
+
+                    st.metric(
+                        f"ROX at {hour}h",
+                        f"{rox:.2f}")
+                else:
+                    st.info(
+                        f"ROX {hour}h: Awaiting complete observations.")
 
         st.markdown("---")
 
