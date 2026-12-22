@@ -8011,11 +8011,51 @@ with tab8:
             story.append(Paragraph(t_title, title_style))
             story.append(Spacer(1, 4))
 
+            # ==========================================
+            # FIRST WARD REVIEW PATIENT & CLINICAL TEAM
+            # ==========================================
+
+            aim_consultant = (
+                st.session_state.get("txt_vmo_name_tab7")
+                or st.session_state.get("txt_vmo_name")
+                or "Dr Carmen Koay Gaik Bee"
+            )
+
             demo_rows = [
-                [Paragraph(f"<b>Patient Name:</b> {patient_name}", table_text), Paragraph(f"<b>RN / MRN:</b> {rn_mrn}", table_text)],
-                [Paragraph(f"<b>Ward / Bed:</b> {ward_bed}", table_text), Paragraph(f"<b>Review Date:</b> {rev_dt_val}", table_text)],
-                [Paragraph(f"<b>Attending MO:</b> {mo_name1}", table_text), Paragraph(f"<b>Specialist In-Charge:</b> {vmo_name or 'Dr Carmen Koay Gaik Bee'}", table_text)]
+                [
+                    Paragraph(f"<b>Patient Name:</b> {patient_name or 'NIL'}", table_text),
+                    Paragraph(f"<b>RN / MRN:</b> {rn_mrn or 'NIL'}", table_text)
+                ],
+                [
+                    Paragraph(f"<b>IC / Passport:</b> {ic_passport or 'NIL'}", table_text),
+                    Paragraph(f"<b>Age / Sex:</b> {age_sex or 'NIL'}", table_text)
+                ],
+                [
+                    Paragraph(f"<b>Admission Date:</b> {adm_date or 'NIL'}", table_text),
+                    Paragraph(f"<b>Review Date:</b> {rev_dt_val}", table_text)
+                ],
+                [
+                    Paragraph(f"<b>Ward / Bed:</b> {ward_bed or 'NIL'}", table_text),
+                    Paragraph(f"<b>AIM Consultant:</b> {aim_consultant}", table_text)
+                ],
+                [
+                    Paragraph(
+                        f"<b>MO / Specialist In-Charge:</b> "
+                        f"{st.session_state.get('txt_mo2_name', '') or 'NIL'}",
+                        table_text
+                    ),
+                    Paragraph(
+                        f"<b>First Attending MO:</b> "
+                        f"{st.session_state.get('txt_first_attending_mo', '') or 'NIL'}",
+                        table_text
+                    )
+                ],
+                [
+                    Paragraph(f"<b>Other Subspecialties:</b> {subspec_team or 'NIL'}", table_text),
+                    Paragraph(f"<b>Attending Team:</b> {attending_dr or 'NIL'}", table_text)
+                ]
             ]
+
             t_demo = Table(demo_rows, colWidths=[265, 265])
             t_demo.setStyle(TableStyle([
                 ('BACKGROUND', (0,0), (-1,-1), colors.HexColor('#F8F9FA')),
