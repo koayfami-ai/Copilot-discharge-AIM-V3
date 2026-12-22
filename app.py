@@ -4280,6 +4280,11 @@ with tab6:
         st.subheader("📌 Section 1: Ward Admission First Review (Daily Round)")
         dt_wr_first = st.date_input("Review Date", value=None, format="DD/MM/YYYY", key="dt_wr_first")
         review_date_str = dt_wr_first.strftime("%d/%m/%Y") if dt_wr_first else ""
+        
+        first_attending_mo = st.text_input(
+            "First Ward Review Attending MO",
+            key="txt_first_attending_mo"
+        )
 
         st.markdown("#### 1. General Condition & Physical Examination (O/E)")
         txt_examination = st.text_area("Physical Examination Findings (O/E)", value="", key="txt_examination", placeholder="e.g. Alert, pink, non-jaundiced. Chest: Bilateral coarse crepitive rhonchi at bases. CVS: S1 S2 dual, no murmur. Abdomen: Soft, non-tender, no hepatosplenomegaly. Legs: Mild bilateral pitting edema.")
