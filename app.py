@@ -7445,14 +7445,41 @@ with tab8:
             run_t.font.color.rgb = RGBColor(0x1B, 0x36, 0x5D)
             p_title.alignment = WD_ALIGN_PARAGRAPH.CENTER
 
-            t1 = doc.add_table(rows=3, cols=2)
-            t1.style = 'Table Grid'
+            # ==========================================
+            # FIRST / FOLLOW-UP WARD REVIEW METADATA
+            # ==========================================
+
+            t1 = doc.add_table(rows=6, cols=2)
+            t1.style = "Table Grid"
             t1.alignment = WD_TABLE_ALIGNMENT.CENTER
+
             row_data = [
-                (f"Patient Name: {patient_name or 'NIL'}", f"RN / MRN: {rn_mrn or 'NIL'}"),
-                (f"Ward / Bed: {ward_bed or 'NIL'}", f"Review Date: {rev_dt_val}"),
-                (f"Attending MO: {mo_name1 or 'NIL'}", f"Specialist In-Charge: {vmo_name or 'Dr Carmen Koay Gaik Bee'}")
+                (
+                    f"Patient Name: {patient_name or 'NIL'}",
+                    f"RN / MRN: {rn_mrn or 'NIL'}"
+                ),
+                (
+                    f"IC / Passport: {ic_passport or 'NIL'}",
+                    f"Age / Sex: {age_sex or 'NIL'}"
+                ),
+                (
+                    f"Admission Date: {adm_date or 'NIL'}",
+                    f"Review Date: {rev_dt_val}"
+                ),
+                (
+                    f"Ward / Bed: {ward_bed or 'NIL'}",
+                    "AIM Consultant: Dr Carmen Koay Gaik Bee"
+                ),
+                (
+                    f"MO / Specialist In-Charge: {vmo_name or 'NIL'}",
+                    f"First Attending MO: {mo_name1 or 'NIL'}"
+                ),
+                (
+                    f"Other Subspecialties Involved: {subspec_team or 'NIL'}",
+                    f"Attending Team: {attending_dr or 'NIL'}"
+                )
             ]
+
             for idx, (c1, c2) in enumerate(row_data):
                 t1.rows[idx].cells[0].text = c1
                 t1.rows[idx].cells[1].text = c2
