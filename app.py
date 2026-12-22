@@ -1257,6 +1257,7 @@ def _get_export_context(ss):
     s_ards = ss.get('chk_s_ards', False)
     ards_severity = ss.get('sel_ards_sev', '')
     s_rv_dys = ss.get('chk_s_rv_dys', False)
+    if ss.get("chk_s_acs"): sec_list.append("Secondary Acute Coronary Syndrome")
     s_arrhythmia = ss.get('chk_s_arrhythmia', False)
     arrhythmia_detail = ss.get('txt_arrhythmia_detail', '')
     s_stroke = ss.get('chk_s_stroke', False)
@@ -1867,6 +1868,43 @@ def _get_numbered_problem_list_text(ss):
         pri_list.append(f"Seizures ({s_t}){f': {s_det}' if s_det else ''}" if s_t else "Seizures")
     other_pri = ss.get('txt_other_primary', '').strip()
     if other_pri: pri_list.append(f"Others: {other_pri}")
+# ==========================================
+    # PRIMARY: SYNCOPE
+    # ==========================================
+
+    chk_p_syncope = st.checkbox(
+        "Syncope",
+        key="chk_p_syncope"
+    )
+
+    if chk_p_syncope:
+        txt_p_syncope_remarks = st.text_area(
+            "Syncope Remarks / Suspected Cause",
+            key="txt_p_syncope_remarks",
+            placeholder="e.g. Suspected cardiac cause, seizure, TIA"
+        )
+
+    # ==========================================
+    # PRIMARY: ACUTE BILIARY SEPSIS
+    # ==========================================
+
+    chk_p_biliary_sepsis = st.checkbox(
+        "Acute Biliary Sepsis",
+        key="chk_p_biliary_sepsis"
+    )
+
+    if chk_p_biliary_sepsis:
+        mult_p_biliary_subtype = st.multiselect(
+            "Biliary / Pancreatic Diagnosis",[
+                "Cholecystitis",
+                "Cholangitis",
+                "Pancreatitis"], key="mult_p_biliary_subtype" 
+        )
+        
+        txt_p_biliary_remarks = st.text_area(
+            "Biliary Sepsis Remarks",
+            key="txt_p_biliary_remarks")
+
 
     sec_list = []
     if ss.get('chk_s_aki'):
@@ -1885,7 +1923,8 @@ def _get_numbered_problem_list_text(ss):
     if ss.get('chk_s_pe_sec'):
         pe_d = ss.get('txt_s_pe_detail', '').strip()
         sec_list.append(f"Pulmonary Embolism (Secondary){f': {pe_d}' if pe_d else ''}")
-
+    if ss.get("chk_s_acs"):
+        sec_list.append("Secondary Acute Coronary Syndrome")
     if ss.get('chk_c_hf'):
         hf_st = ss.get('sel_hf_stage', '')
         hf_sub = ss.get('sel_hf_subtype', '')
@@ -1912,22 +1951,19 @@ def _get_numbered_problem_list_text(ss):
     other_sec = ss.get('txt_other_secondary', '').strip() or ss.get('txt_other_comorb', '').strip()
     if other_sec: sec_list.append(f"Others / Comorbidities: {other_sec}")
 
-    out_lines = []
-    out_lines.append("Primary / Acute Discharge Diagnoses:")
-    if pri_list:
-        for idx, item in enumerate(pri_list, start=1):
-            out_lines.append(f"  {idx}. {item}")
-    else:
-        out_lines.append("  1. Nil active acute primary diagnoses selected")
+    # ==========================================
+    # CONTINUOUS NUMBERED PROBLEM LIST
+    # ==========================================
 
-    out_lines.append("\nSecondary Problems & Comorbidities:")
-    if sec_list:
-        for idx, item in enumerate(sec_list, start=1):
-            out_lines.append(f"  {idx}. {item}")
-    else:
-        out_lines.append("  1. Nil secondary comorbidities selected")
+    all_problems = pri_list + sec_list
 
-    return "\n".join(out_lines)
+    if not all_problems:
+        return "1. No diagnoses selected"
+
+    return "\n".join(
+        f"{idx}. {problem}"
+        for idx, problem in enumerate(all_problems, start=1)
+    )
 
 
 def _get_latest_investigations_reviewed_summary(ss):
