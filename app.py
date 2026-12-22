@@ -7478,7 +7478,7 @@ with tab8:
                     "AIM Consultant: Dr Carmen Koay Gaik Bee"
                 ),
                 (
-                    f"MO / Specialist In-Charge: {st.session_state.get('txt_mo2_name', '') or 'NIL'}"
+                    f"MO / Specialist In-Charge: {st.session_state.get('txt_mo2_name', '') or 'NIL'}",
                     f"First Attending MO: {st.session_state.get('txt_first_attending_mo', '') or 'NIL'}"
 
                 ),
