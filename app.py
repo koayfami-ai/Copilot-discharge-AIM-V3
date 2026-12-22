@@ -6971,7 +6971,7 @@ with tab8:
             f" {review_title} [{review_date_val}]\n"
             "================================================================================\n\n"
             f"Patient Name: {patient_name or 'NIL'} | RN/MRN: {rn_mrn or 'NIL'} | Ward/Bed: {ward_bed or 'NIL'}\n"
-            f"Attending MO: {mo_name1 or 'NIL'} | Specialist In-Charge: {vmo_name or 'Dr Carmen Koay Gaik Bee'}\n"
+            f"First Attending MO: {st.session_state.get('txt_first_attending_mo', '') or 'NIL'}"| Specialist In-Charge: {vmo_name or 'Dr Carmen Koay Gaik Bee'}\n"
             "--------------------------------------------------------------------------------\n\n"
             "• 1. Problem List & Clinical History:\n"
             f"{num_prob_str}\n\n"
@@ -7476,8 +7476,9 @@ with tab8:
                     "AIM Consultant: Dr Carmen Koay Gaik Bee"
                 ),
                 (
-                    f"MO / Specialist In-Charge: {vmo_name or 'NIL'}",
-                    f"First Attending MO: {mo_name1 or 'NIL'}"
+                    f"MO / Specialist In-Charge: {st.session_state.get('txt_mo2_name', '') or 'NIL'}"
+                    f"First Attending MO: {st.session_state.get('txt_first_attending_mo', '') or 'NIL'}"
+
                 ),
                 (
                     f"Other Subspecialties Involved: {subspec_team or 'NIL'}",
