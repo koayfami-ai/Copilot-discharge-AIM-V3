@@ -4326,7 +4326,7 @@ with tab6:
         txt_ecg_remark = st.text_area("ECG Impression", key="txt_ecg_remark", height=80)
 
                                             
-    st.markdown("---")
+        st.markdown("---")
 
     # ==========================================
         # AUTO HAEMODYNAMIC CALCULATIONS
