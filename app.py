@@ -4406,8 +4406,8 @@ with tab6:
 
                 if spo2 > 0 and fio2 > 0 and rr > 0: rox = round(
                         (spo2 / (fio2 / 100.0)) / rr, 2)
-
-                    st.metric(
+                    
+                st.metric(
                         f"ROX at {hour}h",
                         f"{rox:.2f}")
                 else:
