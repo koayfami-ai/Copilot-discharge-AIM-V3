@@ -7215,22 +7215,71 @@ with tab8:
         if p_pneu: summary_text += f"• Severe Pneumonia ({pneu_type}): {pneu_detail}\n"; has_primary_p = True
         if p_snake: summary_text += f"• Snake Bite with Envenomation: {snake_detail}\n"; has_primary_p = True
         if p_acs: summary_text += f"• Acute Coronary Syndrome ({acs_type}) - TIMI: {acs_timi}\n"; has_primary_p = True
-        if s_acs: summary_text += "• Secondary Acute Coronary Syndrome\n"; has_primary_p = True
         if p_pe: summary_text += f"• Pulmonary Embolism ({pe_category}){f' [Resp Mod: {pe_resp_mod}]' if pe_resp_mod != 'None / Not Applicable' else ''}\n"; has_primary_p = True
         if p_stroke_pri: summary_text += f"• Acute Stroke ({stroke_type}): {stroke_subtype}\n"; has_primary_p = True
         if p_withdrawal: summary_text += f"• Drug Withdrawal ({withdrawal_type})\n"; has_primary_p = True
         if p_seizure: summary_text += f"• Seizures ({seizure_type}){f': {seizure_detail}' if seizure_detail else ''}\n"; has_primary_p = True
+        # ==========================================
+        # ADDITIONAL PRIMARY DIAGNOSES
+        # ==========================================
+
+        if p_syncope:
+            summary_text += (
+                f"• Syncope"
+                f"{f': {syncope_remarks}' if syncope_remarks else ''}\n"
+            )
+            has_primary_p = True
+
+        if p_biliary_sepsis:
+            biliary_types = ", ".join(biliary_subtypes)
+
+            summary_text += (
+                f"• Acute Biliary Sepsis"
+                f"{f' ({biliary_types})' if biliary_types else ''}"
+                f"{f': {biliary_remarks}' if biliary_remarks else ''}\n"
+            )
+            has_primary_p = True
+
+        if p_arrhythmia:
+            summary_text += (
+                f"• Cardiac Arrhythmia"
+                f"{f': {p_arrhythmia_detail}' if p_arrhythmia_detail else ''}\n"
+            )
+            has_primary_p = True
+
         if other_primary: summary_text += f"• Others: {other_primary}\n"; has_primary_p = True
         if not has_primary_p: summary_text += "• NIL selected\n"
 
         summary_text += "\nSecondary Problems & Comorbidities:\n"
         has_sec_p = False
+        if s_acs:
+            summary_text += "• Secondary Acute Coronary Syndrome\n"
+            has_sec_p = True
         if s_aki: summary_text += f"• AKI due to: {aki_cause if aki_cause else 'Hypoperfusion'}\n"; has_sec_p = True
         if s_ards: summary_text += f"• ARDS ({ards_severity if ards_severity else 'Moderate'})\n"; has_sec_p = True
         if s_rv_dys: summary_text += "• Right Ventricular Dysfunction / Failure\n"; has_sec_p = True
-        if s_arrhythmia: summary_text += f"• Cardiac Arrhythmia: {arrhythmia_detail if arrhythmia_detail else 'MAT resolved'}\n"; has_sec_p = True
-        if c_hf: summary_text += f"• Heart Failure: Symptomatic HF [{hf_subtype if hf_subtype else 'HFpEF'}]: {hf_detail if hf_detail else 'Dm htn'}\n"; has_sec_p = True
-        if c_ckd_early: summary_text += f"• CKD: {ckd_stage_sel} ({ckd_baseline if ckd_baseline else '88'})\n"; has_sec_p = True
+        if s_arrhythmia:
+            summary_text += (
+                f"• Cardiac Arrhythmia: "
+                f"{arrhythmia_detail if arrhythmia_detail else 'Details not recorded'}\n"
+            )
+            has_sec_p = True
+
+        if c_hf:
+            summary_text += (
+                f"• Heart Failure: {hf_stage or 'Stage not recorded'}"
+                f"{f' [{hf_subtype}]' if hf_subtype else ''}"
+                f"{f': {hf_detail}' if hf_detail else ''}\n"
+            )
+            has_sec_p = True
+
+        if c_ckd_early:
+            summary_text += (
+                f"• CKD: {ckd_stage_sel or 'Stage not recorded'}"
+                f"{f' (Baseline creatinine: {ckd_baseline})' if ckd_baseline else ''}\n"
+            )
+            has_sec_p = True
+
         if c_dm: summary_text += "• Diabetes Mellitus: Diagnosed\n"; has_sec_p = True
         if c_htn: summary_text += "• Hypertension\n"; has_sec_p = True
         if other_secondary: summary_text += f"• Others: {other_secondary}\n"; has_sec_p = True
@@ -7367,7 +7416,6 @@ with tab8:
         if p_pneu: summary_text += f"• Severe Pneumonia ({pneu_type}): {pneu_detail}\n"; has_primary = True
         if p_snake: summary_text += f"• Snake Bite with Envenomation: {snake_detail}\n"; has_primary = True
         if p_acs: summary_text += f"• Acute Coronary Syndrome ({acs_type}) - TIMI: {acs_timi}\n"; has_primary = True
-        if s_acs: summary_text += "• Secondary Acute Coronary Syndrome\n"; has_primary = True
         if p_pe: summary_text += f"• Pulmonary Embolism ({pe_category}){f' [Resp Mod: {pe_resp_mod}]' if pe_resp_mod != 'None / Not Applicable' else ''}\n"; has_primary = True
         if p_stroke_pri:
             summary_text += f"• Acute Stroke ({stroke_type}): {stroke_subtype}\n"
@@ -7375,11 +7423,42 @@ with tab8:
             has_primary = True
         if p_withdrawal: summary_text += f"• Drug Withdrawal ({withdrawal_type})\n"; has_primary = True
         if p_seizure: summary_text += f"• Seizures ({seizure_type}){f': {seizure_detail}' if seizure_detail else ''}\n"; has_primary = True
+        # ==========================================
+        # ADDITIONAL PRIMARY DIAGNOSES
+        # ==========================================
+
+        if p_syncope:
+            summary_text += (
+                f"• Syncope"
+                f"{f': {syncope_remarks}' if syncope_remarks else ''}\n"
+            )
+            has_primary = True
+
+        if p_biliary_sepsis:
+            biliary_types = ", ".join(biliary_subtypes)
+
+            summary_text += (
+                f"• Acute Biliary Sepsis"
+                f"{f' ({biliary_types})' if biliary_types else ''}"
+                f"{f': {biliary_remarks}' if biliary_remarks else ''}\n"
+            )
+            has_primary = True
+
+        if p_arrhythmia:
+            summary_text += (
+                f"• Cardiac Arrhythmia"
+                f"{f': {p_arrhythmia_detail}' if p_arrhythmia_detail else ''}\n"
+            )
+            has_primary = True
+
         if other_primary: summary_text += f"• Others: {other_primary}\n"; has_primary = True
         if not has_primary: summary_text += "• NIL selected\n"
 
         summary_text += "\nSecondary Problems & Comorbidities:\n"
         has_sec = False
+        if s_acs:
+            summary_text += "• Secondary Acute Coronary Syndrome\n"
+            has_sec = True
         if s_aki: summary_text += f"• AKI due to: {aki_cause if aki_cause else 'Diagnosed'}\n"; has_sec = True
         if s_ards: summary_text += f"• ARDS ({ards_severity if ards_severity else 'Diagnosed'})\n"; has_sec = True
         if s_rv_dys: summary_text += "• Right Ventricular Dysfunction / Failure\n"; has_sec = True
@@ -7800,16 +7879,42 @@ with tab8:
         if p_pneu: p_prob.add_run(f"• Severe Pneumonia ({pneu_type}): {pneu_detail}\n")
         if p_snake: p_prob.add_run(f"• Snake Bite with Envenomation: {snake_detail}\n")
         if p_acs: p_prob.add_run(f"• Acute Coronary Syndrome ({acs_type}) - TIMI: {acs_timi}\n")
-        if s_acs: p_prob.add_run("• Secondary Acute Coronary Syndrome\n")
         if p_pe: p_prob.add_run(f"• Pulmonary Embolism ({pe_category}){f' [Resp Mod: {pe_resp_mod}]' if pe_resp_mod != 'None / Not Applicable' else ''}\n")
         if p_stroke_pri:
             p_prob.add_run(f"• Acute Stroke ({stroke_type}): {stroke_subtype}\n")
             if nihss_score: p_prob.add_run(f"  - NIHSS Score: {nihss_score}\n")
         if p_withdrawal: p_prob.add_run(f"• Drug Withdrawal ({withdrawal_type})\n")
         if p_seizure: p_prob.add_run(f"• Seizures ({seizure_type}){f': {seizure_detail}' if seizure_detail else ''}\n")
+        # ==========================================
+        # ADDITIONAL PRIMARY DIAGNOSES
+        # ==========================================
+
+        if p_syncope:
+            p_prob.add_run(
+                f"• Syncope"
+                f"{f': {syncope_remarks}' if syncope_remarks else ''}\n"
+            )
+
+        if p_biliary_sepsis:
+            biliary_types = ", ".join(biliary_subtypes)
+
+            p_prob.add_run(
+                f"• Acute Biliary Sepsis"
+                f"{f' ({biliary_types})' if biliary_types else ''}"
+                f"{f': {biliary_remarks}' if biliary_remarks else ''}\n"
+            )
+
+        if p_arrhythmia:
+            p_prob.add_run(
+                f"• Cardiac Arrhythmia"
+                f"{f': {p_arrhythmia_detail}' if p_arrhythmia_detail else ''}\n"
+            )
+
         if other_primary: p_prob.add_run(f"• Others: {other_primary}\n")
 
         p_prob.add_run("\nSecondary Problems & Comorbidities:\n").bold = True
+        if s_acs:
+            p_prob.add_run("• Secondary Acute Coronary Syndrome\n")
         if s_aki: p_prob.add_run(f"• AKI due to: {aki_cause if aki_cause else 'Diagnosed'}\n")
         if s_ards: p_prob.add_run(f"• ARDS ({ards_severity if ards_severity else 'Diagnosed'})\n")
         if s_rv_dys: p_prob.add_run("• Right Ventricular Dysfunction / Failure\n")
@@ -8392,17 +8497,49 @@ with tab8:
         if p_pneu: p_items.append(f"• Severe Pneumonia ({pneu_type}): {pneu_detail}")
         if p_snake: p_items.append(f"• Snake Bite with Envenomation: {snake_detail}")
         if p_acs: p_items.append(f"• ACS ({acs_type}) - TIMI: {acs_timi}")
-        if s_acs: p_items.append("• Secondary Acute Coronary Syndrome")
         if p_pe: p_items.append(f"• Pulmonary Embolism ({pe_category}){f' [Resp Mod: {pe_resp_mod}]' if pe_resp_mod != 'None / Not Applicable' else ''}")
         if p_stroke_pri: p_items.append(f"• Acute Stroke ({stroke_type}): {stroke_subtype}{f' (NIHSS: {nihss_score})' if nihss_score else ''}")
         if p_withdrawal: p_items.append(f"• Drug Withdrawal ({withdrawal_type})")
-        if p_seizure: p_items.append(f"• Seizures ({seizure_type}){f': {seizure_detail}' if seizure_detail else ''}")
+        if p_seizure: p_items.append(f"• Seizures ({seizure_type}){f': {seizure_detail}' if seizure_detail 
+        
+        # ==========================================
+        # ADDITIONAL PRIMARY DIAGNOSES
+        # ==========================================
+
+        if p_syncope:
+            text = "Syncope"
+
+            if syncope_remarks:
+                text += f": {syncope_remarks}"
+
+            p_items.append(f"• {text}")
+
+        if p_biliary_sepsis:
+            text = "Acute Biliary Sepsis"
+
+            if biliary_subtypes:
+                text += f" ({', '.join(biliary_subtypes)})"
+
+            if biliary_remarks:
+                text += f": {biliary_remarks}"
+
+            p_items.append(f"• {text}")
+
+        if p_arrhythmia:
+            text = "Cardiac Arrhythmia"
+
+            if p_arrhythmia_detail:
+                text += f": {p_arrhythmia_detail}"
+
+            p_items.append(f"• {text}")
         if other_primary: p_items.append(f"• Others: {other_primary}")
         if not p_items: p_items.append("• Nil acute primary diagnoses selected.")
         prob_text += "<br/>".join(p_items)
 
         prob_text += "<br/><br/><b>Secondary Problems & Comorbidities:</b><br/>"
         s_items = []
+        if s_acs:
+            s_items.append("• Secondary Acute Coronary Syndrome")
         if s_aki: s_items.append(f"• AKI due to: {aki_cause if aki_cause else 'Diagnosed'}")
         if s_ards: s_items.append(f"• ARDS ({ards_severity if ards_severity else 'Diagnosed'})")
         if s_rv_dys: s_items.append("• Right Ventricular Dysfunction / Failure")
