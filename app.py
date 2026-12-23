@@ -1029,6 +1029,13 @@ def _get_export_context(ss):
     p_seizure = ss.get('chk_p_seizure', False)
     seizure_type = ss.get('sel_seizure_type', '')
     seizure_detail = ss.get('txt_seizure_detail', '')
+    p_syncope = ss.get('chk_p_syncope', False)
+    syncope_remarks = ss.get('txt_p_syncope_remarks', '')
+    p_biliary_sepsis = ss.get('chk_p_biliary_sepsis', False)
+    biliary_subtypes = ss.get('mult_p_biliary_subtype', []) or []
+    biliary_remarks = ss.get('txt_p_biliary_remarks', '')
+    p_arrhythmia = ss.get('chk_p_arrhythmia', False)
+    p_arrhythmia_detail = ss.get('txt_p_arrhythmia_detail', '')
     other_primary = ss.get('txt_other_primary', '')
     
     # Secondary Problems
@@ -1249,6 +1256,13 @@ def _get_export_context(ss):
     p_seizure = ss.get('chk_p_seizure', False)
     seizure_type = ss.get('sel_seizure_type', '')
     seizure_detail = ss.get('txt_seizure_detail', '')
+    p_syncope = ss.get('chk_p_syncope', False)
+    syncope_remarks = ss.get('txt_p_syncope_remarks', '')
+    p_biliary_sepsis = ss.get('chk_p_biliary_sepsis', False)
+    biliary_subtypes = ss.get('mult_p_biliary_subtype', []) or []
+    biliary_remarks = ss.get('txt_p_biliary_remarks', '')
+    p_arrhythmia = ss.get('chk_p_arrhythmia', False)
+    p_arrhythmia_detail = ss.get('txt_p_arrhythmia_detail', '')
     other_primary = ss.get('txt_other_primary', '')
     
     # Secondary Problems
@@ -2069,6 +2083,46 @@ def _get_active_problem_list_summary(ss):
         u_str = f"Underlying: {underlying}" if underlying else ""
         if cause: u_str += f" | Trigger: {cause}" if u_str else f"Trigger: {cause}"
         probs.append(f"Decompensated Acute / Chronic Liver Failure ({u_str})" if u_str else "Decompensated Acute / Chronic Liver Failure")
+    # ==========================================
+    # ADDITIONAL PRIMARY DIAGNOSES
+    # ==========================================
+
+    if ss.get("chk_p_syncope"):
+        remarks = str(
+            ss.get("txt_p_syncope_remarks", "") or ""
+        ).strip()
+
+        probs.append(
+            f"Syncope: {remarks}" if remarks else "Syncope"
+        )
+
+    if ss.get("chk_p_biliary_sepsis"):
+        subtypes = ss.get("mult_p_biliary_subtype", []) or []
+        remarks = str(
+            ss.get("txt_p_biliary_remarks", "") or ""
+        ).strip()
+
+        diagnosis = "Acute Biliary Sepsis"
+
+        if subtypes:
+            diagnosis += f" ({', '.join(subtypes)})"
+
+        if remarks:
+            diagnosis += f": {remarks}"
+
+        probs.append(diagnosis)
+
+    if ss.get("chk_p_arrhythmia"):
+        detail = str(
+            ss.get("txt_p_arrhythmia_detail", "") or ""
+        ).strip()
+
+        probs.append(
+            f"Cardiac Arrhythmia: {detail}"
+            if detail
+            else "Cardiac Arrhythmia"
+        )
+
     if ss.get('chk_p_acs'):
         acs_t = ss.get('sel_acs_type', '')
         probs.append(f"Acute Coronary Syndrome ({acs_t})" if acs_t else "Acute Coronary Syndrome (ACS)")
@@ -2080,6 +2134,8 @@ def _get_active_problem_list_summary(ss):
         probs.append(f"Acute Stroke ({st_t})" if st_t else "Acute Stroke")
 
     # Secondary Problems
+    if ss.get("chk_s_acs"):
+        probs.append("Secondary Acute Coronary Syndrome")
     if ss.get('chk_s_aki'):
         cause = ss.get('txt_aki_cause', '').strip()
         probs.append(f"Acute Kidney Injury (Etiology: {cause})" if cause else "Acute Kidney Injury (AKI)")
@@ -2559,8 +2615,65 @@ with tab2:
         if p_alf:
             alf_cause = st.text_input("Etiology / Triggering Cause", value="", key="txt_alf_cause", placeholder="e.g. SBP, GI Bleed, Alcohol binge, Drug-induced")
             alf_underlying = st.selectbox("Underlying Liver Condition", ["Liver cirrhosis / chronic liver failure due to Alcohol", "Hepatitis B / C Viral Cirrhosis", "NASH / MASLD", "Autoimmune Hepatitis / PBC", "Metabolic / Hemochromatosis / Wilson's", "Drug-Induced Liver Injury (DILI)", "Non-cirrhotic / Acute Liver Failure", "Others"], key="sel_alf_underlying")
+# ==========================================
+        # PRIMARY: SYNCOPE
+        # ==========================================
+
+        p_syncope = st.checkbox(
+            "Syncope",
+            key="chk_p_syncope"
+        )
+
+        if p_syncope:
+            st.text_area(
+                "Syncope Remarks / Suspected Cause",
+                key="txt_p_syncope_remarks",
+                placeholder="e.g. Suspected cardiac cause, seizure, TIA"
+            )
+
+        # ==========================================
+        # PRIMARY: ACUTE BILIARY SEPSIS
+        # ==========================================
+
+        p_biliary_sepsis = st.checkbox(
+            "Acute Biliary Sepsis",
+            key="chk_p_biliary_sepsis"
+        )
+
+        if p_biliary_sepsis:
+
+            st.multiselect(
+                "Biliary / Pancreatic Diagnoses",
+                [
+                    "Cholecystitis",
+                    "Cholangitis",
+                    "Pancreatitis"
+                ],
+                key="mult_p_biliary_subtype"
+            )
+
+            st.text_area(
+                "Biliary Sepsis Remarks",
+                key="txt_p_biliary_remarks"
+            )
 
     with col_p2:
+        # ==========================================
+        # PRIMARY CARDIAC ARRHYTHMIA
+        # ==========================================
+
+        p_arrhythmia = st.checkbox(
+            "Primary Cardiac Arrhythmia",
+            key="chk_p_arrhythmia"
+        )
+
+        if p_arrhythmia:
+            st.text_input(
+                "Primary Arrhythmia Type / Details",
+                key="txt_p_arrhythmia_detail",
+                placeholder="e.g. AF with RVR, SVT, complete heart block"
+            )
+
         p_acs = st.checkbox("Acute Coronary Syndrome (ACS)", key="chk_p_acs")
         acs_type = ""
         acs_timi = ""
@@ -2621,6 +2734,11 @@ with tab2:
         s_rv_dys = st.checkbox("Right Ventricular Dysfunction / Failure", key="chk_s_rv_dys")
 
     with col_s2:
+        s_acs = st.checkbox(
+            "Secondary Acute Coronary Syndrome",
+            key="chk_s_acs"
+        )
+
         s_arrhythmia = st.checkbox("Cardiac Arrhythmia", key="chk_s_arrhythmia")
         arrhythmia_detail = ""
         if s_arrhythmia:
