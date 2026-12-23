@@ -1863,7 +1863,7 @@ def _get_numbered_problem_list_text(ss):
         acs_t = ss.get('sel_acs_type', '')
         acs_timi = ss.get('txt_acs_timi', '')
         pri_list.append(f"Acute Coronary Syndrome ({acs_t}){f' - TIMI/Echo: {acs_timi}' if acs_timi else ''}")
-    if ss.get('chk_s_acs'): pri_list.append("Secondary Acute Coronary Syndrome")
+    
     if ss.get('chk_p_pe'):
         pe_cat = ss.get('sel_pe_cat_2026', '')
         pri_list.append(f"Pulmonary Embolism ({pe_cat})" if pe_cat else "Pulmonary Embolism")
@@ -1879,44 +1879,33 @@ def _get_numbered_problem_list_text(ss):
         s_t = ss.get('sel_seizure_type', '')
         s_det = ss.get('txt_seizure_detail', '').strip()
         pri_list.append(f"Seizures ({s_t}){f': {s_det}' if s_det else ''}" if s_t else "Seizures")
+    if ss.get("chk_p_syncope"):
+        remarks = str(
+            ss.get("txt_p_syncope_remarks", "") or ""
+        ).strip()
+
+        pri_list.append(
+            f"Syncope: {remarks}" if remarks else "Syncope"
+        )
+    if ss.get("chk_p_biliary_sepsis"):
+
+        subtypes = ss.get("mult_p_biliary_subtype", []) or []
+        remarks = str(
+            ss.get("txt_p_biliary_remarks", "") or ""
+        ).strip()
+
+        diagnosis = "Acute Biliary Sepsis"
+
+        if subtypes:
+            diagnosis += f" ({', '.join(subtypes)})"
+
+        if remarks:
+            diagnosis += f": {remarks}"
+
+        pri_list.append(diagnosis)
+
     other_pri = ss.get('txt_other_primary', '').strip()
     if other_pri: pri_list.append(f"Others: {other_pri}")
-# ==========================================
-    # PRIMARY: SYNCOPE
-    # ==========================================
-
-    chk_p_syncope = st.checkbox(
-        "Syncope",
-        key="chk_p_syncope"
-    )
-
-    if chk_p_syncope:
-        txt_p_syncope_remarks = st.text_area(
-            "Syncope Remarks / Suspected Cause",
-            key="txt_p_syncope_remarks",
-            placeholder="e.g. Suspected cardiac cause, seizure, TIA"
-        )
-
-    # ==========================================
-    # PRIMARY: ACUTE BILIARY SEPSIS
-    # ==========================================
-
-    chk_p_biliary_sepsis = st.checkbox(
-        "Acute Biliary Sepsis",
-        key="chk_p_biliary_sepsis"
-    )
-
-    if chk_p_biliary_sepsis:
-        mult_p_biliary_subtype = st.multiselect(
-            "Biliary / Pancreatic Diagnosis",[
-                "Cholecystitis",
-                "Cholangitis",
-                "Pancreatitis"], key="mult_p_biliary_subtype" 
-        )
-        
-        txt_p_biliary_remarks = st.text_area(
-            "Biliary Sepsis Remarks",
-            key="txt_p_biliary_remarks")
 
 
     sec_list = []
@@ -1961,7 +1950,7 @@ def _get_numbered_problem_list_text(ss):
         dm_d = ss.get('txt_dm_detail', '').strip()
         sec_list.append(f"Diabetes Mellitus (DM): {dm_d if dm_d else 'Diagnosed'}")
     if ss.get('chk_c_htn'): sec_list.append("Hypertension (HTN)")
-    other_sec = ss.get('txt_other_secondary', '').strip() or ss.get('txt_other_comorb', '').strip()
+        other_sec = ss.get('txt_other_secondary', '').strip() or ss.get('txt_other_comorb', '').strip()
     if other_sec: sec_list.append(f"Others / Comorbidities: {other_sec}")
 
     # ==========================================
