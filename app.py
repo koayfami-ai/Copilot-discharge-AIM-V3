@@ -1016,7 +1016,6 @@ def _get_export_context(ss):
     p_acs = ss.get('chk_p_acs', False)
     acs_type = ss.get('sel_acs_type', '')
     acs_timi = ss.get('txt_acs_timi', '')
-    s_acs = ss.get('chk_s_acs', False)
     p_pe = ss.get('chk_p_pe', False)
     pe_category = ss.get('sel_pe_cat_2026', '')
     pe_resp_mod = ss.get('sel_pe_resp_mod_2026', '')
@@ -1039,6 +1038,7 @@ def _get_export_context(ss):
     other_primary = ss.get('txt_other_primary', '')
     
     # Secondary Problems
+    s_acs = ss.get('chk_s_acs', False)
     s_aki = ss.get('chk_s_aki', False)
     aki_cause = ss.get('txt_aki_cause', '')
     s_ards = ss.get('chk_s_ards', False)
@@ -1243,7 +1243,6 @@ def _get_export_context(ss):
     p_acs = ss.get('chk_p_acs', False)
     acs_type = ss.get('sel_acs_type', '')
     acs_timi = ss.get('txt_acs_timi', '')
-    s_acs = ss.get('chk_s_acs', False)
     p_pe = ss.get('chk_p_pe', False)
     pe_category = ss.get('sel_pe_cat_2026', '')
     pe_resp_mod = ss.get('sel_pe_resp_mod_2026', '')
@@ -1266,12 +1265,12 @@ def _get_export_context(ss):
     other_primary = ss.get('txt_other_primary', '')
     
     # Secondary Problems
+    s_acs = ss.get('chk_s_acs', False)
     s_aki = ss.get('chk_s_aki', False)
     aki_cause = ss.get('txt_aki_cause', '')
     s_ards = ss.get('chk_s_ards', False)
     ards_severity = ss.get('sel_ards_sev', '')
     s_rv_dys = ss.get('chk_s_rv_dys', False)
-    if ss.get("chk_s_acs"): sec_list.append("Secondary Acute Coronary Syndrome")
     s_arrhythmia = ss.get('chk_s_arrhythmia', False)
     arrhythmia_detail = ss.get('txt_arrhythmia_detail', '')
     s_stroke = ss.get('chk_s_stroke', False)
