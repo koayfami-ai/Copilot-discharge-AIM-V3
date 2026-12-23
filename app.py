@@ -8500,7 +8500,7 @@ with tab8:
         if p_pe: p_items.append(f"• Pulmonary Embolism ({pe_category}){f' [Resp Mod: {pe_resp_mod}]' if pe_resp_mod != 'None / Not Applicable' else ''}")
         if p_stroke_pri: p_items.append(f"• Acute Stroke ({stroke_type}): {stroke_subtype}{f' (NIHSS: {nihss_score})' if nihss_score else ''}")
         if p_withdrawal: p_items.append(f"• Drug Withdrawal ({withdrawal_type})")
-        if p_seizure: p_items.append(f"• Seizures ({seizure_type}){f': {seizure_detail}' if seizure_detail 
+        if p_seizure: p_items.append(f"• Seizures ({seizure_type}){f': {seizure_detail}' if seizure_detail else''}")
         
         # ==========================================
         # ADDITIONAL PRIMARY DIAGNOSES
