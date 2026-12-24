@@ -4419,10 +4419,35 @@ with tab6:
 
 
     with tab_w1:
-        st.subheader("📌 Section 1: Ward Admission First Review (Daily Round)")
+
+        st.subheader("📌 Ward Clinical Assessment & Review")
+
+        sel_ward_review_type = st.radio(
+            "Select Ward Review Type",
+            [
+                "First Ward Review",
+                "Follow-Up Ward Review"
+            ],
+            horizontal=True,
+            key="sel_ward_review_type"
+        )
+
         dt_wr_first = st.date_input("Review Date", value=None, format="DD/MM/YYYY", key="dt_wr_first")
         review_date_str = dt_wr_first.strftime("%d/%m/%Y") if dt_wr_first else ""
-        
+        if sel_ward_review_type == "First Ward Review":
+
+            st.info(
+                "First Ward Review selected. "
+                "Record the initial ward assessment."
+            )
+
+        else:
+
+            st.info(
+                "Follow-Up Ward Review selected. "
+                "Update the patient's current clinical status."
+            )
+
         first_attending_mo = st.text_input(
             "First Ward Review Attending MO",
             key="txt_first_attending_mo"
@@ -4640,6 +4665,72 @@ with tab6:
                     )
 
         st.markdown("---")
+
+    # ==========================================
+        # SAVE FIRST WARD REVIEW SNAPSHOT
+        # ==========================================
+
+        st.markdown("### 💾 Save Ward Review")
+
+        if sel_ward_review_type == "First Ward Review":
+
+            if st.button(
+                "Save First Ward Review Snapshot",
+                key="btn_save_first_ward_review"
+            ):
+
+                first_review_snapshot = {
+                    "review_date": (
+                        dt_wr_first.strftime("%d/%m/%Y")
+                        if dt_wr_first else ""
+                    ),
+                    "attending_mo": st.session_state.get(
+                        "txt_first_attending_mo", ""
+                    ),
+                    "examination": st.session_state.get(
+                        "txt_examination", ""
+                    ),
+                    "gcs": st.session_state.get(
+                        "num_gcs_score", 0
+                    ),
+                    "hr": st.session_state.get(
+                        "num_hr_bpm", 0
+                    ),
+                    "sbp": st.session_state.get(
+                        "num_sbp_mmHg", 0
+                    ),
+                    "dbp": st.session_state.get(
+                        "num_dbp_mmHg", 0
+                    ),
+                    "rr": st.session_state.get(
+                        "num_rr_min", 0
+                    ),
+                    "spo2": st.session_state.get(
+                        "num_spo2_pct", 0
+                    ),
+                    "fio2": st.session_state.get(
+                        "num_fio2_pct", 0
+                    ),
+                    "ecg": st.session_state.get(
+                        "txt_ecg", ""
+                    ),
+                    "ecg_impression": st.session_state.get(
+                        "txt_ecg_remark", ""
+                    ),
+                    "map": calc_map,
+                    "shock_index": calc_shock_index,
+                    "dsi": calc_dsi,
+                    "pf_ratio": calc_pf_ratio,
+                    "rox_index": calc_rox_index
+                }
+
+                st.session_state[
+                    "first_ward_review_snapshot"
+                ] = first_review_snapshot
+
+                st.success(
+                    "First Ward Review snapshot saved successfully."
+                )
 
     with tab_w2:
         st.subheader("🩺 Section 5: POCUS Assessments & Haemodynamic Monitoring")
