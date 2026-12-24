@@ -7400,7 +7400,7 @@ with tab8:
             "--------------------------------------------------------------------------------\n\n"
             "• 1. Problem List & Clinical History:\n"
             f"{num_prob_str}\n\n"
-            f"Clinical History (Hx): {ss.get('txt_history', '').strip() or 'NIL'}\n\n"
+            f"Clinical History (Hx): {hx_str if hx_str else 'NIL'}\n\n"
             "Functional Status & Capacity:\n"
             f"• {func_summary_str}\n\n"
             "• 2. VS, Hemodynamics & General Condition (O/E):\n"
