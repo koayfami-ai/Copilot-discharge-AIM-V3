@@ -7190,14 +7190,24 @@ with tab8:
         dial_str += f" (Mode: {dialysis_mode if dialysis_mode else 'N/A'}, Accum UF: {uf_vol_val} mL, Recovery: {renal_recovery if renal_recovery else 'N/A'})"
 
     sel_summary_format = ss.get("sel_summary_format", "1. AIM Discharge Summary for EHR Hospital")
+    
+    if ("2. First Ward Review" in sel_summary_format
+        or "3. Follow-Up" in sel_summary_format):
 
-    if "2. First Ward Review" in sel_summary_format or "3. Follow-Up" in sel_summary_format:
         is_fu = "3. Follow-Up" in sel_summary_format
-        review_title = "WARD FOLLOW-UP REVIEW" if is_fu else "WARD FIRST REVIEW"
-        review_date_val = str_predis if is_fu else str_first
+
+        review_title = (
+            "ACUTE INTERNAL MEDICINE - FOLLOW-UP WARD REVIEW"
+            if is_fu
+            else "ACUTE INTERNAL MEDICINE - FIRST WARD REVIEW")
+
+        review_date_val = (
+            str_predis if is_fu else str_first)
+
         if not review_date_val:
-            review_date_val = "14/12/2026"
-            
+            review_date_val = "Date not recorded"
+
+    
         num_prob_str = _get_numbered_problem_list_text(st.session_state)
         latest_ix_str = _get_latest_investigations_reviewed_summary(st.session_state)
         labs_p_str, img_p_str = _get_planned_ix_and_img_summary(st.session_state)
@@ -7475,10 +7485,18 @@ with tab8:
             f"Medical Officer: {mo_name1 or 'Dr ong ts'} (VMO: {vmo_name or 'Jaiprassad'})    Signature: _______________ Date: ________\n"
         )
     elif "3. Follow-Up" in sel_summary_format:
-        summary_text = (
+        review_title = (
+            "ACUTE INTERNAL MEDICINE — FOLLOW-UP WARD REVIEW NOTE"
+            if "3. Follow-Up" in sel_summary_format
+            else "ACUTE INTERNAL MEDICINE — PREDISCHARGE WARD REVIEW NOTE")
+        
+       summary_text = (
+           
             "================================================================================\n"
-            " ACUTE INTERNAL MEDICINE — PREDISCHARGE & FOLLOW-UP WARD REVIEW NOTE\n"
+            f" {review_title}\n"
             "================================================================================\n\n"
+
+
             "[ 1. PATIENT DEMOGRAPHICS & WARD METADATA ]\n"
             f"Patient Name: {patient_name or 'NIL'}    RN/MRN: {rn_mrn or 'NIL'}\n"
             f"IC/Passport: {ic_passport or 'NIL'}    Age/Sex: {age_sex or 'NIL'}\n"
@@ -7644,14 +7662,17 @@ with tab8:
                     summary_text += f"{spec:<22} | {dt:<8} | {org:<25} | {abx:<25}\n"
                 summary_text += "\n"
         
-        else:
+            else:
             summary_text += (
                 "[ 4. KEY DIAGNOSTIC & LABORATORY TRENDS ]\n"
                 "• NIL / Not Applicable "
                 "(No laboratory trend data recorded)\n\n"
             )
-            
-            summary_text += ("[ 5. MANAGEMENT PLAN & DISCHARGE REGIMEN ]\n")
+
+        summary_text += (
+            "[ 5. MANAGEMENT PLAN & DISCHARGE REGIMEN ]\n"
+        )
+
 
             # ==========================================
         # FINAL CONFIRMED DISCHARGE MEDICATIONS
