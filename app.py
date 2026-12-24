@@ -7437,6 +7437,20 @@ with tab8:
             "3) Prepare Discharge Summary\n"
             "4) Pharmacist Counselling\n\n"
         ) 
+# ==========================================
+        # SELECTED FOLLOW-UP WARD PROGRESS
+        # ==========================================
+
+        if is_fu:
+            selected_fu_notes = st.session_state.get(
+                "selected_followup_notes", ""
+            )
+
+            if selected_fu_notes.strip():
+                summary_text += (
+                    "\n• 8. SELECTED FOLLOW-UP WARD PROGRESS:\n"
+                    f"{selected_fu_notes.strip()}\n\n"
+                )
 
 # ==========================================
         # PREDISCHARGE FINAL MEDICATION CONFIRMATION
