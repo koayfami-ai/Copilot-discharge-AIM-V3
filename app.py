@@ -7193,18 +7193,29 @@ with tab8:
 
     sel_summary_format = ss.get("sel_summary_format", "1. AIM Discharge Summary for EHR Hospital")
     
-    if ("2. First Ward Review" in sel_summary_format
-        or "3. Follow-Up" in sel_summary_format):
+    # ==========================================
+        # LIVE WARD REVIEW TITLE & DATE
+        # ==========================================
 
-        is_fu = "3. Follow-Up" in sel_summary_format
+        if is_first:
+            review_title = (
+                "ACUTE INTERNAL MEDICINE - FIRST WARD REVIEW"
+            )
+            review_date_val = str_first
 
-        review_title = (
-            "ACUTE INTERNAL MEDICINE - FOLLOW-UP WARD REVIEW"
-            if is_fu
-            else "ACUTE INTERNAL MEDICINE - FIRST WARD REVIEW")
+        elif is_fu:
+            review_title = (
+                "ACUTE INTERNAL MEDICINE - FOLLOW-UP WARD REVIEW"
+            )
+            review_date_val = st.session_state.get(
+                "txt_fup_review_date", ""
+            )
 
-        review_date_val = (
-            str_predis if is_fu else str_first)
+        else:
+            review_title = (
+                "ACUTE INTERNAL MEDICINE - PREDISCHARGE WARD REVIEW"
+            )
+            review_date_val = str_predis
 
         if not review_date_val:
             review_date_val = "Date not recorded"
@@ -7283,6 +7294,20 @@ with tab8:
             "3) Prepare Discharge Summary\n"
             "4) Pharmacist Counselling\n\n"
         ) 
+
+# ==========================================
+        # PREDISCHARGE FINAL MEDICATION CONFIRMATION
+        # ==========================================
+
+        if is_predis:
+            summary_text += (
+                "\n• 8. FINAL CONFIRMED DISCHARGE MEDICATIONS:\n"
+                + _get_confirmed_discharge_meds_summary(
+                    st.session_state
+                )
+                + "\n\n"
+            )
+
     elif "4. Clinical Consultation" in sel_summary_format:
         summary_text = (
             "================================================================================\n"
@@ -8603,6 +8628,40 @@ with tab8:
                 )
 
                 story.append(Spacer(1, 6))
+                
+                # ==========================================
+            # PREDISCHARGE MEDICATION CONFIRMATION
+            # ==========================================
+
+            if is_predis:
+
+                story.append(
+                    Paragraph(
+                        "• 8. FINAL CONFIRMED DISCHARGE MEDICATIONS",
+                        h_style
+                    )
+                )
+
+                from xml.sax.saxutils import escape
+
+                confirmed_text = (
+                    _get_confirmed_discharge_meds_summary(
+                        st.session_state
+                    )
+                )
+
+                confirmed_pdf_text = "<br/>".join(
+                    escape(line)
+                    for line in confirmed_text.splitlines()
+                )
+
+                story.append(
+                    Paragraph(
+                        confirmed_pdf_text,
+                        body_style
+                    )
+                )
+
 
             doc.build(story)
             return buffer.getvalue()
