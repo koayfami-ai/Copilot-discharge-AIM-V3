@@ -7342,9 +7342,17 @@ with tab8:
             review_title = (
                 "ACUTE INTERNAL MEDICINE - FOLLOW-UP WARD REVIEW"
             )
-            review_date_val = st.session_state.get(
-                "txt_fup_review_date", ""
+
+            selected_fu_date = st.session_state.get(
+                "selected_followup_date"
             )
+
+            review_date_val = (
+                selected_fu_date.strftime("%d/%m/%Y")
+                if selected_fu_date
+                else "Date not recorded"
+            )
+
 
         else:
             review_title = (
