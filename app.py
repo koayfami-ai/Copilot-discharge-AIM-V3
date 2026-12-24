@@ -4461,15 +4461,24 @@ with tab6:
 
         else:
 
-            # Read existing Follow-Up date from Tab 6E.
-            # Do not create another widget with the same key.
+            st.markdown("#### Follow-Up Ward Review Date")
 
-            selected_fu_idx = st.session_state.get(
-                "sel_export_followup_index", 0
+            fu_count = st.session_state.get(
+                "followup_review_count", 1
             )
 
-            dt_wr_followup = st.session_state.get(
-                f"dt_wr_followup_{selected_fu_idx}"
+            selected_fu_idx = st.selectbox(
+                "Select Follow-Up Review",
+                list(range(fu_count)),
+                format_func=lambda i: f"Follow-Up Review #{i + 1}",
+                key="sel_tab6a_followup_index"
+            )
+
+            dt_wr_followup = st.date_input(
+                f"Follow-Up Review #{selected_fu_idx + 1} Date",
+                value=None,
+                format="DD/MM/YYYY",
+                key=f"dt_wr_followup_{selected_fu_idx}"
             )
 
             review_date_str = (
@@ -4479,8 +4488,7 @@ with tab6:
 
             st.info(
                 "Follow-Up Ward Review selected. "
-                f"Current saved review date: "
-                f"{review_date_str or 'Not recorded'}"
+                f"Review date: {review_date_str or 'Not recorded'}"
             )
 
 
