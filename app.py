@@ -7666,7 +7666,7 @@ with tab8:
                 summary_text += "\n"
         
             else:
-            summary_text += (
+                summary_text += (
                 "[ 4. KEY DIAGNOSTIC & LABORATORY TRENDS ]\n"
                 "• NIL / Not Applicable "
                 "(No laboratory trend data recorded)\n\n"
