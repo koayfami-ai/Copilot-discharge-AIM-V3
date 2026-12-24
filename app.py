@@ -4672,6 +4672,30 @@ with tab6:
 
         st.markdown("### 💾 Save Ward Review")
 
+        # ==========================================
+        # CHECK SAVED FIRST WARD REVIEW
+        # ==========================================
+
+        saved_review = st.session_state.get(
+            "first_ward_review_snapshot"
+        )
+
+        if saved_review:
+
+            st.success("✅ First Ward Review snapshot is saved!")
+
+            with st.expander(
+                "📋 View Saved First Ward Review",
+                expanded=False
+            ):
+                st.json(saved_review)
+
+        else:
+
+            st.warning(
+                "No First Ward Review snapshot saved yet."
+            )
+
         if sel_ward_review_type == "First Ward Review":
 
             if st.button(
