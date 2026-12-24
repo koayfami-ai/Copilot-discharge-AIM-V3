@@ -4432,9 +4432,38 @@ with tab6:
             key="sel_ward_review_type"
         )
 
-        dt_wr_first = st.date_input("Review Date", value=None, format="DD/MM/YYYY", key="dt_wr_first")
-        review_date_str = dt_wr_first.strftime("%d/%m/%Y") if dt_wr_first else ""
+        # ==========================================
+        # WARD REVIEW DATE SELECTION
+        # ==========================================
+
         if sel_ward_review_type == "First Ward Review":
+
+            dt_wr_first = st.date_input(
+                "First Ward Review Date",
+                value=None,
+                format="DD/MM/YYYY",
+                key="dt_wr_first"
+            )
+
+            review_date_str = (
+                dt_wr_first.strftime("%d/%m/%Y")
+                if dt_wr_first else ""
+            )
+
+        elif sel_ward_review_type == "Follow-Up Ward Review":
+
+            dt_wr_followup = st.date_input(
+                "Follow-Up Ward Review Date",
+                value=None,
+                format="DD/MM/YYYY",
+                key="dt_wr_followup_0"
+            )
+
+            review_date_str = (
+                dt_wr_followup.strftime("%d/%m/%Y")
+                if dt_wr_followup else ""
+            )
+
 
             st.info(
                 "First Ward Review selected. "
