@@ -4422,6 +4422,10 @@ with tab6:
 
         st.subheader("📌 Ward Clinical Assessment & Review")
 
+        # ==========================================
+        # WARD REVIEW TYPE
+        # ==========================================
+
         sel_ward_review_type = st.radio(
             "Select Ward Review Type",
             [
@@ -4433,7 +4437,7 @@ with tab6:
         )
 
         # ==========================================
-        # WARD REVIEW DATE SELECTION
+        # REVIEW DATE
         # ==========================================
 
         if sel_ward_review_type == "First Ward Review":
@@ -4450,21 +4454,6 @@ with tab6:
                 if dt_wr_first else ""
             )
 
-        elif sel_ward_review_type == "Follow-Up Ward Review":
-
-            dt_wr_followup = st.date_input(
-                "Follow-Up Ward Review Date",
-                value=None,
-                format="DD/MM/YYYY",
-                key="dt_wr_followup_0"
-            )
-
-            review_date_str = (
-                dt_wr_followup.strftime("%d/%m/%Y")
-                if dt_wr_followup else ""
-            )
-
-
             st.info(
                 "First Ward Review selected. "
                 "Record the initial ward assessment."
@@ -4472,10 +4461,28 @@ with tab6:
 
         else:
 
+            # Read existing Follow-Up date from Tab 6E.
+            # Do not create another widget with the same key.
+
+            selected_fu_idx = st.session_state.get(
+                "sel_export_followup_index", 0
+            )
+
+            dt_wr_followup = st.session_state.get(
+                f"dt_wr_followup_{selected_fu_idx}"
+            )
+
+            review_date_str = (
+                dt_wr_followup.strftime("%d/%m/%Y")
+                if dt_wr_followup else ""
+            )
+
             st.info(
                 "Follow-Up Ward Review selected. "
-                "Update the patient's current clinical status."
+                f"Current saved review date: "
+                f"{review_date_str or 'Not recorded'}"
             )
+
 
         first_attending_mo = st.text_input(
             "First Ward Review Attending MO",
