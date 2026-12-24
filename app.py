@@ -7085,6 +7085,39 @@ with tab8:
     )
 
     st.caption("⚡ The generated preview, copyable plain text, Word (.docx), and PDF (.pdf) exports below will automatically format according to your selected document style!")
+# ==========================================
+    # SELECT DATED FOLLOW-UP WARD REVIEW
+    # ==========================================
+
+    if "3. Follow-Up" in sel_summary_format:
+
+        fu_count = st.session_state.get(
+            "followup_review_count", 1
+        )
+
+        fu_options = list(range(fu_count))
+
+        selected_fu = st.selectbox(
+            "Select Follow-Up Ward Review to Export",
+            fu_options,
+            format_func=lambda i: (
+                f"Progress Review #{i + 1} "
+                f"({st.session_state.get(f'dt_wr_followup_{i}') or 'Date not recorded'})"
+            ),
+            key="sel_export_followup_index"
+        )
+
+        st.session_state["selected_followup_date"] = (
+            st.session_state.get(
+                f"dt_wr_followup_{selected_fu}"
+            )
+        )
+
+        st.session_state["selected_followup_notes"] = (
+            st.session_state.get(
+                f"txt_wr_followup_{selected_fu}", ""
+            )
+        )
 
     st.subheader("AIM Rapid Review Clinic & Follow-Up Plan")
     aim_clinic_plan = st.text_area("AIM Clinic Appointment & Issues to Review/Plan", value="", key="txt_aim_clinic_plan", placeholder="e.g. Review symptoms, fluid balance, repeat renal profile & electrolytes in 2 weeks")
