@@ -7106,6 +7106,28 @@ with tab8:
             ),
             key="sel_export_followup_index"
         )
+        # ==========================================
+        # TEMPORARY FOLLOW-UP DATE DEBUG
+        # ==========================================
+
+        st.write(
+            "Selected Follow-Up Date:",
+            st.session_state.get(
+                f"dt_wr_followup_{selected_fu}",
+                "Not found"
+            )
+        )
+
+        st.write(
+            "All Follow-Up Dates:",
+            {
+                i: st.session_state.get(
+                    f"dt_wr_followup_{i}"
+                )
+                for i in range(fu_count)
+            }
+        )
+
 
         st.session_state["selected_followup_date"] = (
             st.session_state.get(
