@@ -7926,6 +7926,13 @@ with tab8:
             p5.add_run(f"Selected Repeat Labs: {labs_p_str}\n")
             p5.add_run(f"Selected Repeat Imaging: {img_p_str}\n")
 
+            meds_summary_str = (
+                _get_active_inpatient_meds_summary(
+                    st.session_state
+                )
+                or "No active inpatient medications recorded"
+            )
+
             add_sec_heading("• 7. WARD ROUND MANAGEMENT PLAN")
             p6 = doc.add_paragraph()
             plan_resp_val = ss.get('txt_plan_resp', '').strip() or 'Prop up patient, Chest physiotherapy'
