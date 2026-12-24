@@ -7388,7 +7388,10 @@ with tab8:
         plan_dm_val = ss.get('txt_plan_dm', '').strip() or "None / Not Required"
         plan_abx_val = ss.get('txt_plan_abx', '').strip() or "Cont current ABX regimen"
         plan_std_val = ss.get('txt_plan_standard', '').strip() or 'Chest physio, Deep breathing exercise, Limb physio, Rest in bed, VTE prophylaxis as charted'
-        
+        hx_str = str(
+            ss.get("txt_history", "") or ""
+        ).strip()
+
         summary_text = (
             "================================================================================\n"
             f" {review_title} [{review_date_val}]\n"
@@ -7400,7 +7403,7 @@ with tab8:
             "--------------------------------------------------------------------------------\n\n"
             "• 1. Problem List & Clinical History:\n"
             f"{num_prob_str}\n\n"
-            f"Clinical History (Hx): {hx_str if hx_str else 'NIL'}\n\n"
+            f"Clinical History (Hx): {hx_str or 'NIL'}\n\n"
             "Functional Status & Capacity:\n"
             f"• {func_summary_str}\n\n"
             "• 2. VS, Hemodynamics & General Condition (O/E):\n"
