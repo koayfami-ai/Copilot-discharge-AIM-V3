@@ -7076,12 +7076,14 @@ with tab8:
         [
             "1. AIM Discharge Summary for EHR Hospital",
             "2. First Ward Review Note (Admission Round)",
-            "3. Follow-Up / Predischarge Ward Review Note",
-            "4. Clinical Consultation / Referral Letter",
-            "5. Patient Discharge Summary (Short & Concise)"
+            "3. Follow-Up Ward Review Note",
+            "4. Predischarge Ward Review Note",
+            "5. Clinical Consultation / Referral Letter",
+            "6. Patient Discharge Summary (Short & Concise)"
         ],
         key="sel_summary_format"
     )
+
     st.caption("⚡ The generated preview, copyable plain text, Word (.docx), and PDF (.pdf) exports below will automatically format according to your selected document style!")
 
     st.subheader("AIM Rapid Review Clinic & Follow-Up Plan")
@@ -7484,13 +7486,14 @@ with tab8:
             f"• Refer Back / Emergency Return Criteria: {red_flags or 'If worsening hf symptoms'}\n\n"
             f"Medical Officer: {mo_name1 or 'Dr ong ts'} (VMO: {vmo_name or 'Jaiprassad'})    Signature: _______________ Date: ________\n"
         )
+    
     elif "3. Follow-Up" in sel_summary_format:
         review_title = (
             "ACUTE INTERNAL MEDICINE — FOLLOW-UP WARD REVIEW NOTE"
             if "3. Follow-Up" in sel_summary_format
             else "ACUTE INTERNAL MEDICINE — PREDISCHARGE WARD REVIEW NOTE")
         
-       summary_text = (
+        summary_text = (
            
             "================================================================================\n"
             f" {review_title}\n"
@@ -7796,11 +7799,32 @@ with tab8:
             run.font.size = Pt(11)
             run.font.color.rgb = RGBColor(0x1B, 0x36, 0x5D)
 
-        if "2. First Ward" in fmt_sel or "3. Follow-Up" in fmt_sel:
-            is_fu = "3. Follow-Up" in fmt_sel
-            t_title = "ACUTE INTERNAL MEDICINE — PREDISCHARGE & FOLLOW-UP WARD REVIEW NOTE" if is_fu else "ACUTE INTERNAL MEDICINE — FIRST WARD REVIEW NOTE"
-            rev_dt_val = str_predis if is_fu else str_first
-            if not rev_dt_val: rev_dt_val = "Admission Day"
+        # ==========================================
+        # WARD REVIEW DOCUMENT TYPE
+        # ==========================================
+
+        is_first = "2. First Ward" in fmt_sel
+        is_fu = "3. Follow-Up" in fmt_sel
+        is_predis = "4. Predischarge" in fmt_sel
+
+        if is_first or is_fu or is_predis:
+
+            if is_first:
+                t_title = "ACUTE INTERNAL MEDICINE - FIRST WARD REVIEW NOTE"
+                rev_dt_val = str_first
+
+            elif is_fu:
+                t_title = "ACUTE INTERNAL MEDICINE - FOLLOW-UP WARD REVIEW NOTE"
+                rev_dt_val = st.session_state.get(
+                    "txt_fup_review_date", ""
+                )
+
+            else:
+                t_title = "ACUTE INTERNAL MEDICINE - PREDISCHARGE WARD REVIEW NOTE"
+                rev_dt_val = str_predis
+
+            if not rev_dt_val:
+                rev_dt_val = "Date not recorded"
 
             p_title = doc.add_paragraph()
             run_t = p_title.add_run(t_title)
@@ -7929,7 +7953,8 @@ with tab8:
             # PREDISCHARGE MEDICATION CONFIRMATION
             # ==========================================
 
-            if is_fu:
+            if is_predis:
+
 
                 add_sec_heading(
                     "• 8. PREDISCHARGE MEDICATION CONFIRMATION"
@@ -7948,9 +7973,10 @@ with tab8:
             target = io.BytesIO()
             doc.save(target)
             return target.getvalue()
-        elif "4. Clinical Consultation" in fmt_sel:
+        
+        elif "5. Clinical Consultation" in fmt_sel:
             t_str = "CLINICAL CONSULTATION / REFERRAL LETTER"
-        elif "5. Patient" in fmt_sel:
+        elif "6. Patient" in fmt_sel:
             t_str = "PATIENT DISCHARGE HANDOUT & INFORMATION SUMMARY"
         else:
             t_str = "ACUTE INTERNAL MEDICINE — EHR HOSPITAL DISCHARGE SUMMARY"
