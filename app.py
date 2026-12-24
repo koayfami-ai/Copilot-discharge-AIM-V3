@@ -501,6 +501,61 @@ def _get_confirmed_discharge_meds_summary(ss):
             lines.append(f"- {name}")
 
     return "\n".join(lines)
+
+# ==========================================
+# COMPLETED POCUS SUMMARY HELPER
+# ==========================================
+
+def _get_completed_pocus_summary(ss):
+
+    findings = []
+
+    if ss.get("sel_pocus_heart_status") == "Done":
+        detail = str(ss.get("txt_pocus_heart", "") or "").strip()
+        findings.append(
+            f"Cardiac: {detail or 'Performed; findings not recorded'}"
+        )
+
+    if ss.get("sel_pocus_lung_status") == "Done":
+        detail = str(ss.get("txt_pocus_lung", "") or "").strip()
+        lus = ss.get("num_lus_score")
+
+        text = f"Lung: {detail or 'Performed; findings not recorded'}"
+
+        if lus is not None:
+            text += f" | LUS: {lus}"
+
+        findings.append(text)
+
+    if ss.get("sel_pocus_vessels_status") == "Done":
+        ivc = ss.get("num_ivc_diam")
+        coll = ss.get("sel_ivc_coll", "Not Examined")
+        vexus = ss.get("sel_vexus_grade", "Not Done")
+
+        parts = []
+
+        if ivc is not None:
+            parts.append(f"IVC: {ivc} cm")
+
+        if coll != "Not Examined":
+            parts.append(f"Collapsibility: {coll}")
+
+        if vexus != "Not Done":
+            parts.append(f"VExUS: {vexus}")
+
+        findings.append(
+            "Vascular: "
+            + (", ".join(parts) or "Performed; findings not recorded")
+        )
+
+    if ss.get("sel_dvt_status") == "Done":
+        detail = str(ss.get("txt_dvt_remarks", "") or "").strip()
+        findings.append(
+            f"DVT assessment: {detail or 'Performed; findings not recorded'}"
+        )
+
+    return "\n".join(findings)
+
 def _get_new_discharge_meds(ss):
 
     med_map = [
