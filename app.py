@@ -6213,16 +6213,36 @@ with tab6:
             "collectively into the final summary!"
         )
 
-        def _render_day_block(day_label, date_key, text_key, prefix_key):
+        def _render_day_block(
+            day_label,
+            date_key,
+            text_key,
+            prefix_key,
+            show_date=True):
 
-            dt_val = st.date_input(
-                f"{day_label} Date",
-                value=None,
-                format="DD/MM/YYYY",
-                key=date_key
+
+            if show_date:
+
+                dt_val = st.date_input(
+                    f"{day_label} Date",
+                    value=None,
+                    format="DD/MM/YYYY",
+                    key=date_key
+                )
+
+            else:
+
+                dt_val = st.session_state.get(date_key)
+
+                st.caption(
+                    f"Review Date: "
+                    f"{dt_val.strftime('%d/%m/%Y') if dt_val else 'Not recorded'}"
+                )
+
+            date_str = (
+                dt_val.strftime("%d/%m/%Y")
+                if dt_val else ""
             )
-
-            date_str = dt_val.strftime("%d/%m/%Y") if dt_val else ""
 
             col_b1, col_b2, col_b3 = st.columns([1.2, 1, 1.2])
 
@@ -6328,7 +6348,14 @@ with tab6:
         fu_count = st.session_state.get("followup_review_count", 1)
         for i_fu in range(fu_count):
             st.markdown(f"#### 📅 Progress Review #{i_fu+1}")
-            _render_day_block(f"Progress Review #{i_fu+1}", f"dt_wr_followup_{i_fu}", f"txt_wr_followup_{i_fu}", f"wr_fu_{i_fu}")
+            _render_day_block(
+                f"Progress Review #{i_fu+1}",
+                f"dt_wr_followup_{i_fu}",
+                f"txt_wr_followup_{i_fu}",
+                f"wr_fu_{i_fu}",
+                show_date=False
+            )
+
             
         col_add_fu, _ = st.columns([1, 1])
         with col_add_fu:
