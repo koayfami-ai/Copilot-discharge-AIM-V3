@@ -7192,7 +7192,16 @@ with tab8:
         dial_str += f" (Mode: {dialysis_mode if dialysis_mode else 'N/A'}, Accum UF: {uf_vol_val} mL, Recovery: {renal_recovery if renal_recovery else 'N/A'})"
 
     sel_summary_format = ss.get("sel_summary_format", "1. AIM Discharge Summary for EHR Hospital")
-    
+    # ==========================================
+    # LIVE WARD REVIEW ROUTING
+    # ==========================================
+
+    is_first = "2. First Ward" in sel_summary_format
+    is_fu = "3. Follow-Up" in sel_summary_format
+    is_predis = "4. Predischarge" in sel_summary_format
+
+    if is_first or is_fu or is_predis:
+
     # ==========================================
         # LIVE WARD REVIEW TITLE & DATE
         # ==========================================
