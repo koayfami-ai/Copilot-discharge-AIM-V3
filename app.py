@@ -8087,8 +8087,11 @@ with tab8:
             p1 = doc.add_paragraph()
             num_probs = _get_numbered_problem_list_text(st.session_state)
             p1.add_run(f"{num_probs}\n\n")
-            p1.add_run("Clinical History (Hx):\n").bold = True
-            p1.add_run(f"{st.session_state.get('txt_history', '').strip() or 'NIL'}\n\n")
+            if not is_fu:
+                p1.add_run("Clinical History (Hx):\n").bold = True
+                p1.add_run(
+                    f"{st.session_state.get('txt_history', '').strip() or 'NIL'}\n\n"
+                )
             p1.add_run("Functional Status & Capacity:\n").bold = True
             p1.add_run(f"• {func_summary_str}\n")
 
@@ -8116,10 +8119,48 @@ with tab8:
             p2.add_run(f"GCS: {st.session_state.get('num_gcs_score', 15)}/15 ({st.session_state.get('sel_gcs_loc', 'Active / Alert')}), CRT: {st.session_state.get('num_crt_sec', 0.0)}s, Lactate: {st.session_state.get('num_serum_lactate', 0.0)} mmol/L\n")
             p2.add_run(f"DXT: {st.session_state.get('txt_dxt', '') or 'NIL'} | Ketone: {st.session_state.get('txt_ketone', '') or 'NIL'} | U/O: {st.session_state.get('txt_uo', '') or 'NIL'}\n")
 
-            add_sec_heading("• 3. BEDSIDE POCUS & DIAGNOSTICS")
-            p3 = doc.add_paragraph()
-            p3.add_run(f"Cardiac: {st.session_state.get('txt_pocus_heart', '') or 'EF normal / Examined'} | Lung: LUS {st.session_state.get('num_lus_score', 0)} ({st.session_state.get('txt_pocus_lung', '') or 'A-lines'}) | Vessels: IVC {st.session_state.get('num_ivc_diam', 1.8)}cm ({st.session_state.get('sel_ivc_coll', 'Collapsible >50%')})\n")
-            p3.add_run(f"Interpretation: {st.session_state.get('txt_interp_fluid_hemo_status', '') or 'Euvolemic'} | Master Impression: {st.session_state.get('txt_overall_interpretation', '') or 'NIL'}\n")
+            # ==========================================
+            # COMPLETED POCUS ASSESSMENTS ONLY
+            # ==========================================
+
+            pocus_summary = _get_completed_pocus_summary(
+                st.session_state
+            )
+
+            if pocus_summary:
+
+                add_sec_heading(
+                    "• 3. BEDSIDE POCUS & DIAGNOSTICS"
+                )
+
+                p3 = doc.add_paragraph()
+
+                p3.add_run(
+                    pocus_summary + "\n"
+                )
+
+                interpretation = str(
+                    st.session_state.get(
+                        "txt_interp_fluid_hemo_status", ""
+                    ) or ""
+                ).strip()
+
+                impression = str(
+                    st.session_state.get(
+                        "txt_overall_interpretation", ""
+                    ) or ""
+                ).strip()
+
+                if interpretation:
+                    p3.add_run(
+                        f"Interpretation: {interpretation}\n"
+                    )
+
+                if impression:
+                    p3.add_run(
+                        f"Master Impression: {impression}\n"
+                    )
+
 
             add_sec_heading("• 4. RESUSCITATION DIRECTIVE & CEILING OF CARE")
             p4 = doc.add_paragraph()
@@ -8159,7 +8200,7 @@ with tab8:
             p6.add_run(f"3) Fluid Strategy & Balance: {plan_fluid_val} | IV & Oral Meds: {meds_summary_str}\n")
             p6.add_run(f"4) Glycemic Management: {plan_dm_val}\n")
             p6.add_run(f"5) Antibiotics: {plan_abx_val}\n")
-            p6.add_run(f"6) Standard Supportive Care: {plan_std_val}\n\n")
+            p6.add_run(f"6) Standard Supportive Care: {plan_std_val}\n\n") is
             
             p6.add_run("B. Long Term / Discharge Plan:\n").bold = True
             p6.add_run(f"1) Target Discharge Date: {plan_dis_date if plan_dis_date else 'KIV stability'}\n")
