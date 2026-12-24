@@ -4493,14 +4493,39 @@ with tab6:
 
 
         first_attending_mo = st.text_input(
-            "First Ward Review Attending MO",
+            "Mo Incharged",
             key="txt_first_attending_mo"
         )
 
         st.markdown("#### 1. General Condition & Physical Examination (O/E)")
-        txt_examination = st.text_area("Physical Examination Findings (O/E)", value="", key="txt_examination", placeholder="e.g. Alert, pink, non-jaundiced. Chest: Bilateral coarse crepitive rhonchi at bases. CVS: S1 S2 dual, no murmur. Abdomen: Soft, non-tender, no hepatosplenomegaly. Legs: Mild bilateral pitting edema.")
+        txt_examination = st.text_area("General Condition & Physical Examination)", value="", key="txt_examination", placeholder="e.g. Alert, pink, non-jaundiced. Chest: Bilateral coarse crepitive rhonchi at bases. CVS: S1 S2 dual, no murmur. Abdomen: Soft, non-tender, no hepatosplenomegaly. Legs: Mild bilateral pitting edema.")
 
         st.markdown("#### 2. Vitals, Hemodynamics & Bedside Monitoring")
+        # ==========================================
+        # CARDIAC MONITORING
+        # ==========================================
+
+        st.markdown("**🫀 Cardiac Monitoring**")
+
+        sel_cardiac_monitor = st.selectbox(
+            "Cardiac Monitoring",
+            [
+                "Not Required",
+                "Continuous Cardiac Monitoring",
+                "Intermittent Cardiac Monitoring",
+                "Telemetry Monitoring"
+            ],
+            key="sel_cardiac_monitor"
+        )
+
+        if sel_cardiac_monitor != "Not Required":
+
+            txt_cardiac_monitor_remarks = st.text_input(
+                "Cardiac Monitoring Remarks",
+                key="txt_cardiac_monitor_remarks",
+                placeholder="e.g. Monitor rhythm, heart rate trends and arrhythmia episodes"
+            )
+
         col_v1, col_v2, col_v3 = st.columns(3)
         with col_v1:
             sel_pt_color = st.selectbox("Periphery / Color", ["Pink", "Pale", "Flushed", "Jaundiced", "Cyanosed"], key="sel_pt_color")
