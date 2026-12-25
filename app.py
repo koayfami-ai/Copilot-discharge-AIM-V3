@@ -4658,12 +4658,34 @@ with tab6:
 
         if sel_ward_review_type == "First Ward Review":
 
+            # Restore First Ward Review date from saved snapshot
+            saved_first = st.session_state.get(
+                "first_ward_review_snapshot", {}
+            )
+
+            saved_first_date = saved_first.get("review_date", "")
+
+            if isinstance(saved_first_date, str) and saved_first_date:
+                try:
+                    saved_first_date = datetime.datetime.strptime(
+                        saved_first_date,
+                        "%d/%m/%Y"
+                    ).date()
+                except ValueError:
+                    saved_first_date = None
+
+            if (
+                "dt_wr_first" not in st.session_state
+                or st.session_state["dt_wr_first"] is None
+            ):
+                st.session_state["dt_wr_first"] = saved_first_date
+
             dt_wr_first = st.date_input(
                 "First Ward Review Date",
-                value=None,
                 format="DD/MM/YYYY",
                 key="dt_wr_first"
             )
+
 
             review_date_str = (
                 dt_wr_first.strftime("%d/%m/%Y")
