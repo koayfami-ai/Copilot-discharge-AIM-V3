@@ -6453,13 +6453,24 @@ with tab6:
 
             
         col_add_fu, _ = st.columns([1, 1])
-        with col_add_fu:
-            if st.button("➕ Add Another Progress Review Note", key="btn_add_fu_review", **_w_kw(True)):
-                st.session_state["followup_review_count"] = fu_count + 1
-                st.rerun()
-                sel_notes = st.text_input("Pharmacist Counselling On", value="", key="txt_pharma_counsel_notes", placeholder="e.g. Inhaler technique, insulin injection site rotation, Warfarin compliance")
 
-    with tab_w6:
+        with col_add_fu:
+            if st.button(
+                "➕ Add Another Progress Review Note",
+                key="btn_add_fu_review",
+                **_w_kw(True)
+            ):
+                st.session_state["followup_review_count"] = (
+                    st.session_state.get("followup_review_count", 1) + 1
+                )
+                st.rerun()
+
+with tab_w6:
+        
+        # Initialise Follow-Up Review counter once
+    if "followup_review_count" not in st.session_state:
+        st.session_state["followup_review_count"] = 1
+
 
         # ==========================================
         # PREDISCHARGE MEDICATION RECONCILIATION
