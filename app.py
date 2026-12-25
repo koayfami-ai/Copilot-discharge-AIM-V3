@@ -2459,7 +2459,15 @@ with st.expander("💾 Save / Load Session Draft (Backup & Restore Work)", expan
         with c_std1:
             st.markdown("**Download Standard Draft File (.json)**")
             st.caption("Standard  file that downloads in 1 click and restores in 1 click without any password requirement.")
-            std_draft_bytes = json.dumps(draft_dict, indent=2).encode('utf-8')
+            std_draft_bytes = json.dumps(
+    draft_dict,
+    indent=2,
+    default=lambda obj: (
+        obj.isoformat()
+        if isinstance(obj, (date, datetime))
+        else str(obj))
+            ).encode("utf-8")
+
             st.download_button(
                 label="💾 Download Standard Draft (.json)",
                 data=std_draft_bytes,
