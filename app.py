@@ -7178,6 +7178,17 @@ with tab7:
 
     live_med_preview += "\n3. Group B: Newly Initiated Discharge Medications:\n"
     med_idx_live = 1
+    
+    # Read antiplatelet selections directly from Session State
+    m_plavix = st.session_state.get("chk_m_plavix", False)
+    val_plavix = "75 mg OD (Fixed)" if m_plavix else ""
+
+    m_brilinta = st.session_state.get("chk_m_brilinta", False)
+    val_brilinta = (
+        st.session_state.get("sel_bril_d", "")
+        if m_brilinta else ""
+    )
+
     if m_plavix: live_med_preview += f"{med_idx_live}. Plavix / Clopidogrel: {val_plavix}\n"; med_idx_live += 1
     if m_brilinta: live_med_preview += f"{med_idx_live}. Brilinta / Ticagrelor: {val_brilinta}\n"; med_idx_live += 1
     if m_panto: live_med_preview += f"{med_idx_live}. Pantoprazole: {val_panto}\n"; med_idx_live += 1
