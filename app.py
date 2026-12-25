@@ -4714,6 +4714,8 @@ with tab6:
 
         st.markdown("**🫀 Cardiac Monitoring**")
 
+        st.markdown("**🫀 Cardiac Monitoring**")
+
         sel_cardiac_monitor = st.selectbox(
             "Cardiac Monitoring",
             [
@@ -4722,16 +4724,20 @@ with tab6:
                 "Intermittent Cardiac Monitoring",
                 "Telemetry Monitoring"
             ],
+            index=None,
+            placeholder="Select monitoring type",
             key="sel_cardiac_monitor"
         )
 
-        if sel_cardiac_monitor != "Not Required":
+        txt_cardiac_monitor_remarks = st.text_area(
+            "Cardiac Monitoring Findings / Remarks",
+            key="txt_cardiac_monitor_remarks",
+            placeholder="Document rhythm, arrhythmias, heart rate trends and monitoring findings",
+            height=100
+        )
 
-            txt_cardiac_monitor_remarks = st.text_input(
-                "Cardiac Monitoring Remarks",
-                key="txt_cardiac_monitor_remarks",
-                placeholder="e.g. Monitor rhythm, heart rate trends and arrhythmia episodes"
-            )
+
+        
 
         col_v1, col_v2, col_v3 = st.columns(3)
         with col_v1:
