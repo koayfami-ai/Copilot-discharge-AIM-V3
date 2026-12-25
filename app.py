@@ -4934,6 +4934,71 @@ with tab6:
                 st.success(
                     "First Ward Review snapshot saved successfully."
                 )
+                # ==========================================
+        # SAVE INDIVIDUAL FOLLOW-UP REVIEW SNAPSHOT
+        # ==========================================
+
+        if sel_ward_review_type == "Follow-Up Ward Review":
+
+            if "followup_review_snapshots" not in st.session_state:
+                st.session_state["followup_review_snapshots"] = {}
+
+            if st.button(
+                "💾 Save This Follow-Up Ward Review",
+                key="btn_save_selected_followup_review"
+            ):
+
+                fu_snapshot = {
+                    "review_number": selected_fu_idx + 1,
+                    "review_date": review_date_str,
+                    "attending_mo": st.session_state.get(
+                        "txt_first_attending_mo", ""
+                    ),
+                    "examination": st.session_state.get(
+                        "txt_examination", ""
+                    ),
+                    "gcs": st.session_state.get(
+                        "num_gcs_score", 0
+                    ),
+                    "hr": st.session_state.get(
+                        "num_hr_bpm", 0
+                    ),
+                    "sbp": st.session_state.get(
+                        "num_sbp_mmHg", 0
+                    ),
+                    "dbp": st.session_state.get(
+                        "num_dbp_mmHg", 0
+                    ),
+                    "rr": st.session_state.get(
+                        "num_rr_min", 0
+                    ),
+                    "spo2": st.session_state.get(
+                        "num_spo2_pct", 0
+                    ),
+                    "fio2": st.session_state.get(
+                        "num_fio2_pct", 0
+                    ),
+                    "ecg": st.session_state.get(
+                        "txt_ecg", ""
+                    ),
+                    "ecg_impression": st.session_state.get(
+                        "txt_ecg_remark", ""
+                    ),
+                    "map": calc_map,
+                    "shock_index": calc_shock_index,
+                    "dsi": calc_dsi,
+                    "pf_ratio": calc_pf_ratio,
+                    "rox_index": calc_rox_index
+                }
+
+                st.session_state["followup_review_snapshots"][
+                    selected_fu_idx
+                ] = fu_snapshot
+
+                st.success(
+                    f"Follow-Up Review #{selected_fu_idx + 1} saved successfully."
+                )
+
 
     with tab_w2:
         st.subheader("🩺 Section 5: POCUS Assessments & Haemodynamic Monitoring")
