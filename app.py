@@ -4703,15 +4703,16 @@ with tab6:
 
             saved_dates = st.session_state["saved_followup_dates"]
 
-            # Unique temporary widget key for selected review
+            # Unique temporary widget key for selected 
             widget_key = f"_fu_date_widget_{selected_fu_idx}"
 
-            # Restore previously saved date
-            if widget_key not in st.session_state:
-                st.session_state[widget_key] = saved_dates.get(
-                    selected_fu_idx,
-                    None
-                )
+            # Restore date from saved record
+            saved_date = saved_dates.get(selected_fu_idx)
+
+            # Initialise widget from saved date
+            if (widget_key not in st.session_state or st.session_state[widget_key] is None):
+
+                st.session_state[widget_key] = saved_date
 
             dt_wr_followup = st.date_input(
                 f"Follow-Up Review #{selected_fu_idx + 1} Date",
