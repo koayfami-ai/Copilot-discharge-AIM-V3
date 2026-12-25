@@ -5259,7 +5259,9 @@ with tab6:
 
 
     with tab_w2:
-        st.subheader("🩺 Section 5: POCUS Assessments & Haemodynamic Monitoring")
+        st.subheader(
+            "🩺 Section 5: POCUS, Circulatory & Respiratory Support")
+
 
         st.markdown("#### 1. Lung POCUS (12-Zone Score /36 vs Anterior 8-Zone /24)")
         sel_pocus_lung_status = st.selectbox(
@@ -5411,7 +5413,105 @@ with tab6:
         txt_sec5_others = st.text_input("Section 5 POCUS Remarks / Additional Scan Notes", value="", key="txt_sec5_others", placeholder="e.g. Other organ POCUS, pleural effusion tap notes, serial VExUS comparison...")
 
         st.markdown("---")
-    
+    # ==========================================
+        # CIRCULATORY SUPPORT
+        # ==========================================
+
+        st.subheader("💓 Circulatory Support")
+
+        sel_cvs_action = st.selectbox(
+            "Inotrope / Vasopressor Support Action",
+            [
+                "None",
+                "Initiate",
+                "Increase",
+                "Reduce",
+                "Off"
+            ],
+            index=None,
+            placeholder="Select action",
+            key="sel_cvs_support_action"
+        )
+
+        if sel_cvs_action and sel_cvs_action != "None":
+
+            txt_cvs_agent = st.text_input(
+                "Inotrope / Vasopressor Type",
+                key="txt_cvs_support_agent"
+            )
+
+            c_cvs1, c_cvs2 = st.columns(2)
+
+            with c_cvs1:
+                txt_cvs_pre = st.text_input(
+                    "Pre-adjustment Dose / Support",
+                    key="txt_cvs_support_pre"
+                )
+
+            with c_cvs2:
+                txt_cvs_post = st.text_input(
+                    "Post-adjustment Dose / Support",
+                    key="txt_cvs_support_post"
+                )
+
+            txt_cvs_target = st.text_area(
+                "Target / Aim",
+                key="txt_cvs_support_target"
+            )
+            # ==========================================
+        # RESPIRATORY & OXYGENATION
+        # ==========================================
+
+        st.subheader("🫁 Respiratory & Oxygenation")
+
+        chk_prop_up_45 = st.checkbox(
+            "Prop up patient (45 degrees)",
+            value=False,
+            key="chk_resp_propup_45"
+        )
+
+        sel_oxygen_action = st.selectbox(
+            "Oxygen Support Action",
+            [
+                "Initiate",
+                "Maintain",
+                "Escalate",
+                "De-escalate",
+                "Wean",
+                "Stop"
+            ],
+            index=None,
+            placeholder="Select action",
+            key="sel_resp_oxygen_action"
+        )
+
+        if sel_oxygen_action:
+
+            c_o2a, c_o2b = st.columns(2)
+
+            with c_o2a:
+                txt_o2_previous = st.text_input(
+                    "Previous Oxygen Support / Settings",
+                    key="txt_resp_o2_previous"
+                )
+
+            with c_o2b:
+                txt_o2_new = st.text_input(
+                    "New Oxygen Support / Settings",
+                    key="txt_resp_o2_new"
+                )
+
+            txt_o2_target = st.text_input(
+                "Target SpO₂ / Oxygenation Aim",
+                key="txt_resp_o2_target"
+            )
+
+            txt_o2_remarks = st.text_area(
+                "Oxygen Escalation / Weaning Remarks",
+                key="txt_resp_o2_remarks"
+            )
+
+
     with tab_w3:
         st.subheader("🖼️ Section 6: Radiological Investigations")
         col_rad1, col_rad2 = st.columns(2)
