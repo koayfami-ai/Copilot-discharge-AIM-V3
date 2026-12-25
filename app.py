@@ -4723,7 +4723,19 @@ with tab6:
 
             widget_key = f"_fu_date_widget_{selected_fu_idx}"
 
-            saved_date = saved_dates.get(selected_fu_idx)
+            # Retrieve date using either integer or string key
+            saved_date = saved_dates.get(
+                selected_fu_idx,
+                saved_dates.get(str(selected_fu_idx))
+            )
+
+            # Convert restored JSON date string to Python date
+            if isinstance(saved_date, str):
+                try:
+                    saved_date = datetime.date.fromisoformat(saved_date)
+                except ValueError:
+                    saved_date = None
+
 
             # Restore date before creating widget
             if (
