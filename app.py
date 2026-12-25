@@ -4722,7 +4722,9 @@ with tab6:
             )
 
             # Save independently of widget lifecycle
-            saved_dates[selected_fu_idx] = dt_wr_followup
+            if dt_wr_followup is not None:
+                saved_dates[selected_fu_idx] = dt_wr_followup
+
 
             # Maintain compatibility with existing export code
             st.session_state[
@@ -4753,7 +4755,6 @@ with tab6:
         # CARDIAC MONITORING
         # ==========================================
 
-        st.markdown("**🫀 Cardiac Monitoring**")
 
         st.markdown("**🫀 Cardiac Monitoring**")
 
