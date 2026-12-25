@@ -8067,11 +8067,17 @@ with tab8:
                 t_title = "ACUTE INTERNAL MEDICINE - FIRST WARD REVIEW NOTE"
                 rev_dt_val = str_first
 
-            elif is_fu:
-                t_title = "ACUTE INTERNAL MEDICINE - FOLLOW-UP WARD REVIEW NOTE"
-                rev_dt_val = st.session_state.get(
-                    "txt_fup_review_date", ""
+            selected_fu_date = st.session_state.get(
+                    "selected_followup_date"
                 )
+
+                rev_dt_val = (
+                    selected_fu_date.strftime("%d/%m/%Y")
+                    if selected_fu_date
+                    else "Date not recorded"
+                )
+
+            
 
             else:
                 t_title = "ACUTE INTERNAL MEDICINE - PREDISCHARGE WARD REVIEW NOTE"
@@ -8713,11 +8719,40 @@ with tab8:
         story = []
         fmt_sel = st.session_state.get("sel_summary_format", "1. AIM Discharge Summary")
 
-        if "2. First Ward" in fmt_sel or "3. Follow-Up" in fmt_sel:
-            is_fu = "3. Follow-Up" in fmt_sel
-            t_title = "ACUTE INTERNAL MEDICINE — PREDISCHARGE & FOLLOW-UP WARD REVIEW NOTE" if is_fu else "ACUTE INTERNAL MEDICINE — FIRST WARD REVIEW NOTE"
-            rev_dt_val = str_predis if is_fu else str_first
-            if not rev_dt_val: rev_dt_val = "Admission Day"
+        # ==========================================
+        # PDF WARD REVIEW TYPE & DATE
+        # ==========================================
+
+        is_first = "2. First Ward" in fmt_sel
+        is_fu = "3. Follow-Up" in fmt_sel
+        is_predis = "4. Predischarge" in fmt_sel
+
+        if is_first or is_fu or is_predis:
+
+            if is_first:
+                t_title = "ACUTE INTERNAL MEDICINE - FIRST WARD REVIEW NOTE"
+                rev_dt_val = str_first
+
+            elif is_fu:
+                t_title = "ACUTE INTERNAL MEDICINE - FOLLOW-UP WARD REVIEW NOTE"
+
+                selected_fu_date = st.session_state.get(
+                    "selected_followup_date"
+                )
+
+                rev_dt_val = (
+                    selected_fu_date.strftime("%d/%m/%Y")
+                    if selected_fu_date
+                    else "Date not recorded"
+                )
+
+            else:
+                t_title = "ACUTE INTERNAL MEDICINE - PREDISCHARGE WARD REVIEW NOTE"
+                rev_dt_val = str_predis
+
+            if not rev_dt_val:
+                rev_dt_val = "Date not recorded"
+
 
             story.append(Paragraph(t_title, title_style))
             story.append(Spacer(1, 4))
