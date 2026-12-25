@@ -4470,6 +4470,99 @@ with tab5:
                 inmed_list.append(f"• Oral Prednisolone {o_pred_d} {o_pred_f}")
 
         txt_inmed_custom = st.text_area("Other Inpatient Medications / Infusions Administered", value="", key="txt_inmed_custom", placeholder="e.g. IV Magnesium Sulfate 2g STAT, IV Potassium Chloride 40 mmol infusion, VRIII Insulin")
+# ==========================================
+# INDEPENDENT WARD REVIEW CLINICAL STORAGE
+# ==========================================
+
+WARD_REVIEW_FIELDS = [
+    "txt_first_attending_mo",
+    "txt_examination",
+    "sel_cardiac_monitor",
+    "txt_cardiac_monitor_remarks",
+    "sel_pt_color",
+    "mult_resp_pattern",
+    "sel_pulse_vol",
+    "sel_pulse_rhythm",
+    "sel_gcs_loc",
+    "num_gcs_score",
+    "num_hr_bpm",
+    "num_rr_min",
+    "num_sbp_mmHg",
+    "num_dbp_mmHg",
+    "num_target_map",
+    "num_spo2_pct",
+    "num_fio2_pct",
+    "num_pao2_mmHg",
+    "num_paco2_mmHg",
+    "num_abg_ph",
+    "num_crt_sec",
+    "num_serum_lactate",
+    "txt_dxt",
+    "txt_ketone",
+    "txt_uo",
+    "txt_sec2_others",
+    "txt_ecg",
+    "txt_ecg_remark",
+    "chk_hfnc_rox",
+    "rox_spo2_2",
+    "rox_fio2_2",
+    "rox_rr_2",
+    "rox_spo2_6",
+    "rox_fio2_6",
+    "rox_rr_6",
+    "rox_spo2_12",
+    "rox_fio2_12",
+    "rox_rr_12"
+]
+
+
+def _save_current_ward_review():
+    ss = st.session_state
+
+    review_id = ss.get("_active_ward_review_id")
+
+    if review_id is None:
+        return
+
+    records = ss.setdefault("ward_review_records", {})
+
+    records[review_id] = {
+        key: ss[key]
+        for key in WARD_REVIEW_FIELDS
+        if key in ss
+    }
+
+
+def _switch_ward_review():
+    ss = st.session_state
+
+    # Save the review currently being edited
+    _save_current_ward_review()
+
+    review_type = ss.get(
+        "sel_ward_review_type",
+        "First Ward Review"
+    )
+
+    if review_type == "First Ward Review":
+        new_id = "first"
+    else:
+        idx = ss.get("sel_tab6a_followup_index", 0)
+        new_id = f"followup_{idx}"
+
+    records = ss.setdefault("ward_review_records", {})
+
+    # Clear previous review's clinical widget values
+    for key in WARD_REVIEW_FIELDS:
+        ss.pop(key, None)
+
+    # Restore saved values for selected review
+    saved = records.get(new_id, {})
+
+    for key, value in saved.items():
+        ss[key] = value
+
+    ss["_active_ward_review_id"] = new_id
 
 with tab6:
     calc_crcl, calc_egfr_ckdepi = _get_patient_renal_function(st.session_state)
@@ -4495,6 +4588,8 @@ with tab6:
         # ==========================================
         # WARD REVIEW TYPE
         # ==========================================
+        if "_active_ward_review_id" not in st.session_state:
+            st.session_state["_active_ward_review_id"] = "first"
 
         sel_ward_review_type = st.radio(
             "Select Ward Review Type",
@@ -4503,8 +4598,8 @@ with tab6:
                 "Follow-Up Ward Review"
             ],
             horizontal=True,
-            key="sel_ward_review_type"
-        )
+            key="sel_ward_review_type",
+            on_change=_switch_ward_review)
 
         # ==========================================
         # REVIEW DATE
@@ -4554,8 +4649,10 @@ with tab6:
                 "Select Follow-Up Review",
                 list(range(fu_count)),
                 format_func=lambda i: f"Follow-Up Review #{i + 1}",
-                key="sel_tab6a_followup_index"
+                key="sel_tab6a_followup_index",
+                on_change=_switch_ward_review
             )
+
 
             # ==========================================
             # PERMANENT FOLLOW-UP REVIEW DATE STORAGE
