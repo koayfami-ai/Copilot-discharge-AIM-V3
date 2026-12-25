@@ -4741,13 +4741,50 @@ with tab6:
 
         col_v1, col_v2, col_v3 = st.columns(3)
         with col_v1:
-            sel_pt_color = st.selectbox("Periphery / Color", ["Pink", "Pale", "Flushed", "Jaundiced", "Cyanosed"], key="sel_pt_color")
-            mult_resp_pattern = st.multiselect("Respiratory Pattern (Select all that apply)", ["Labored", "Tachypnoeic", "Kussmaul", "Cheyne-Stokes", "Mouth breathing", "Purse lip", "Abdominal breathing", "Shallow", "Normal / Unlabored"], default=["Normal / Unlabored"], key="mult_resp_pattern")
-            sel_pulse_vol = st.selectbox("Pulse Volume", ["Normal", "Bounding", "Fair", "Feeble", "Not detected"], key="sel_pulse_vol")
-            sel_pulse_rhythm = st.selectbox("Pulse Rhythm", ["Regular", "Regularly Irregular", "Irregularly Irregular"], key="sel_pulse_rhythm")
+            sel_pt_color = st.selectbox(
+                "Periphery / Color",
+                ["Pink", "Pale", "Flushed", "Jaundiced", "Cyanosed"],
+                index=None,
+                placeholder="Select finding",
+                key="sel_pt_color")
+
+            mult_resp_pattern = st.multiselect(
+                "Respiratory Pattern (Select all that apply)",
+                [
+                    "Labored", "Tachypnoeic", "Kussmaul",
+                    "Cheyne-Stokes", "Mouth breathing",
+                    "Purse lip", "Abdominal breathing",
+                    "Shallow", "Normal / Unlabored"
+                ],
+                default=[],
+                key="mult_resp_pattern")
+
+            sel_pulse_vol = st.selectbox(
+                "Pulse Volume",
+                ["Normal", "Bounding", "Fair", "Feeble", "Not detected"],
+                index=None,
+                placeholder="Select finding",
+                key="sel_pulse_vol")
+
+            sel_pulse_rhythm = st.selectbox(
+                "Pulse Rhythm",
+                ["Regular", "Regularly Irregular", "Irregularly Irregular"],
+                index=None,
+                placeholder="Select finding",
+                key="sel_pulse_rhythm")
+
 
         with col_v2:
-            sel_gcs_loc = st.selectbox("Level of Consciousness", ["Active / Alert", "Lethargy", "Stupor", "Agitated", "Drowsy", "Unresponsive"], key="sel_gcs_loc")
+            sel_gcs_loc = st.selectbox(
+                "Level of Consciousness",
+                [
+                    "Active / Alert", "Lethargy", "Stupor",
+                    "Agitated", "Drowsy", "Unresponsive"
+                ],
+                index=None,
+                placeholder="Select finding",
+                key="sel_gcs_loc")
+
             num_gcs_score = st.number_input("GCS Score (3–15)", min_value=0, max_value=15, value=0, step=1, key="num_gcs_score")
             num_hr_bpm = st.number_input("Heart Rate (bpm)", min_value=0, max_value=300, value=0, key="num_hr_bpm")
             num_rr_min = st.number_input("Respiratory Rate (/min)", min_value=0, max_value=80, value=0, key="num_rr_min")
