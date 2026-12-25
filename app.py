@@ -4716,6 +4716,10 @@ with tab6:
             saved_dates = st.session_state.setdefault(
                 "saved_followup_dates", {}
             )
+            st.write("DEBUG saved dates:",{str(k): str(v) 
+                                           for k, v in saved_dates.items()})
+            st.write("DEBUG selected review:", selected_fu_idx)
+
 
             widget_key = f"_fu_date_widget_{selected_fu_idx}"
 
