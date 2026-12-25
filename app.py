@@ -7269,16 +7269,6 @@ with tab8:
             )
         )
 
-        st.write(
-            "All Follow-Up Dates:",
-            {
-                i: st.session_state.get(
-                    f"dt_wr_followup_{i}"
-                )
-                for i in range(fu_count)
-            }
-        )
-
 
         st.session_state["selected_followup_date"] = (
             st.session_state.get(
