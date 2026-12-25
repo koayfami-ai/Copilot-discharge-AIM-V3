@@ -8255,7 +8255,7 @@ with tab8:
             p6.add_run(f"3) Fluid Strategy & Balance: {plan_fluid_val} | IV & Oral Meds: {meds_summary_str}\n")
             p6.add_run(f"4) Glycemic Management: {plan_dm_val}\n")
             p6.add_run(f"5) Antibiotics: {plan_abx_val}\n")
-            p6.add_run(f"6) Standard Supportive Care: {plan_std_val}\n\n") is
+            p6.add_run(f"6) Standard Supportive Care: {plan_std_val}\n\n")
             
             p6.add_run("B. Long Term / Discharge Plan:\n").bold = True
             p6.add_run(f"1) Target Discharge Date: {plan_dis_date if plan_dis_date else 'KIV stability'}\n")
