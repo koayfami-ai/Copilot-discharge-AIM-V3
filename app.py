@@ -4522,6 +4522,19 @@ with tab6:
                 "followup_review_count", 1
             )
 
+            # ==========================================
+            # ADD ANOTHER FOLLOW-UP REVIEW
+            # ==========================================
+
+            if st.button(
+                "➕ Add Another Follow-Up Ward Review",
+                key="btn_add_fu_tab6a"
+            ):
+                st.session_state["followup_review_count"] = (
+                    st.session_state.get("followup_review_count", 1) + 1
+                )
+                st.rerun()
+
             selected_fu_idx = st.selectbox(
                 "Select Follow-Up Review",
                 list(range(fu_count)),
