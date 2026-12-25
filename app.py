@@ -4674,11 +4674,27 @@ with tab6:
                 except ValueError:
                     saved_first_date = None
 
-            if (
-                "dt_wr_first" not in st.session_state
-                or st.session_state["dt_wr_first"] is None
-            ):
-                st.session_state["dt_wr_first"] = saved_first_date
+            # Convert restored date to Python date object
+            current_first_date = st.session_state.get("dt_wr_first")
+
+            if isinstance(current_first_date, str):
+                try:
+                    current_first_date = datetime.date.fromisoformat(
+                        current_first_date
+                    )
+                except ValueError:
+                    try:
+                        current_first_date = datetime.datetime.strptime(
+                            current_first_date,
+                            "%d/%m/%Y"
+                        ).date()
+                    except ValueError:
+                        current_first_date = None
+
+            if current_first_date is None:
+                current_first_date = saved_first_date
+
+            st.session_state["dt_wr_first"] = current_first_date
 
             dt_wr_first = st.date_input(
                 "First Ward Review Date",
