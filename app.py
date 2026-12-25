@@ -2516,9 +2516,12 @@ with st.expander("💾 Save / Load Session Draft (Backup & Restore Work)", expan
                 enc_payload = _encrypt_draft_data(draft_dict, save_draft_pass.strip())
                 enc_json_bytes = json.dumps(enc_payload, indent=2).encode('utf-8')
             else:
-                enc_json_bytes = json.dumps(draft_dict, indent=2).encode('utf-8')
-            
-            st.download_button(
+                
+                enc_json_bytes = json.dumps(draft_dict, indent=2, default=lambda obj: (obj.isoformat() 
+                                                                                       if isinstance(obj, (datetime.date, datetime.datetime))
+                                                                                       else str(obj))
+                                           ).encode("utf-8")
+                st.download_button(
                 label="🔒 Download Encrypted Draft (.json)",
                 data=enc_json_bytes,
                 file_name=f"AIM_Draft_{rn_val if rn_val else 'Patient'}_Encrypted.json",
