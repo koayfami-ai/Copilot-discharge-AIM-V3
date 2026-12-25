@@ -4542,12 +4542,39 @@ with tab6:
                 key="sel_tab6a_followup_index"
             )
 
+            # ==========================================
+            # PERMANENT FOLLOW-UP REVIEW DATE STORAGE
+            # ==========================================
+
+            if "saved_followup_dates" not in st.session_state:
+                st.session_state["saved_followup_dates"] = {}
+
+            saved_dates = st.session_state["saved_followup_dates"]
+
+            # Unique temporary widget key for selected review
+            widget_key = f"_fu_date_widget_{selected_fu_idx}"
+
+            # Restore previously saved date
+            if widget_key not in st.session_state:
+                st.session_state[widget_key] = saved_dates.get(
+                    selected_fu_idx,
+                    None
+                )
+
             dt_wr_followup = st.date_input(
                 f"Follow-Up Review #{selected_fu_idx + 1} Date",
                 value=None,
                 format="DD/MM/YYYY",
-                key=f"dt_wr_followup_{selected_fu_idx}"
+                key=widget_key
             )
+
+            # Save independently of widget lifecycle
+            saved_dates[selected_fu_idx] = dt_wr_followup
+
+            # Maintain compatibility with existing export code
+            st.session_state[
+                f"dt_wr_followup_{selected_fu_idx}"
+            ] = dt_wr_followup
 
             review_date_str = (
                 dt_wr_followup.strftime("%d/%m/%Y")
