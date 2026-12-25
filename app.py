@@ -8849,7 +8849,6 @@ with tab8:
                     )
                 )
 
-            story.append(Paragraph(p3_text, body_style))
             story.append(Spacer(1, 4))
 
             story.append(Paragraph("• 4. RESUSCITATION DIRECTIVE & CEILING OF CARE", h_style))
