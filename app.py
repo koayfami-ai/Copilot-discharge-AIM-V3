@@ -8074,9 +8074,8 @@ with tab8:
             rev_dt_val = (selected_fu_date.strftime("%d/%m/%Y")
                     if selected_fu_date
                     else "Date not recorded")
-
-            
-
+        
+        
             else:
                 t_title = "ACUTE INTERNAL MEDICINE - PREDISCHARGE WARD REVIEW NOTE"
                 rev_dt_val = str_predis
