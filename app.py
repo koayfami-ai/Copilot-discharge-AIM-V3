@@ -7139,6 +7139,15 @@ with tab7:
 
 
     # Live Medication Reconciliation Preview Box
+    # ==========================================
+    # RESTORE MEDICATION VARIABLES FROM SESSION STATE
+    # ==========================================
+
+    globals().update(
+        _get_export_context(st.session_state)
+    )
+
+    
     st.markdown("---")
     st.subheader("📋 Live Medication Reconciliation Preview")
     st.caption("⚡ Live preview of how your home medications & discharge prescriptions will appear in your Discharge Summary & Referral Letter:")
@@ -7176,44 +7185,35 @@ with tab7:
     else:
         live_med_preview += "• Nil pre-admission home medications continued or restarted.\n"
 
-    live_med_preview += "\n3. Group B: Newly Initiated Discharge Medications:\n"
-    med_idx_live = 1
-    
-    # Read antiplatelet selections directly from Session State
-    m_plavix = st.session_state.get("chk_m_plavix", False)
-    val_plavix = "75 mg OD (Fixed)" if m_plavix else ""
+    # ==========================================
+    # GROUP B: NEW DISCHARGE MEDICATIONS
+    # ==========================================
 
-    m_brilinta = st.session_state.get("chk_m_brilinta", False)
-    val_brilinta = (
-        st.session_state.get("sel_bril_d", "")
-        if m_brilinta else ""
+    live_med_preview += (
+        "\n3. Group B: Newly Initiated Discharge Medications:\n"
     )
 
-    if m_plavix: live_med_preview += f"{med_idx_live}. Plavix / Clopidogrel: {val_plavix}\n"; med_idx_live += 1
-    if m_brilinta: live_med_preview += f"{med_idx_live}. Brilinta / Ticagrelor: {val_brilinta}\n"; med_idx_live += 1
-    if m_panto: live_med_preview += f"{med_idx_live}. Pantoprazole: {val_panto}\n"; med_idx_live += 1
-    if m_caco3: live_med_preview += f"{med_idx_live}. Calcium Carbonate: {val_caco3}\n"; med_idx_live += 1
-    if m_rocal: live_med_preview += f"{med_idx_live}. Rocaltrol: {val_rocal}\n"; med_idx_live += 1
-    if m_sglt2: live_med_preview += f"{med_idx_live}. SGLT2i: {val_sglt2}\n"; med_idx_live += 1
-    if m_spiro: live_med_preview += f"{med_idx_live}. Spironolactone: {val_spiro}\n"; med_idx_live += 1
-    if m_fruse: live_med_preview += f"{med_idx_live}. Frusemide: {val_fruse}\n"; med_idx_live += 1
-    if m_amlo: live_med_preview += f"{med_idx_live}. Amlodipine: {val_amlo}\n"; med_idx_live += 1
-    if m_glyprin: live_med_preview += f"{med_idx_live}. Glyprin / Aspirin: {val_glyprin}\n"; med_idx_live += 1
-    if m_atorva: live_med_preview += f"{med_idx_live}. Atorvastatin: {val_atorva}\n"; med_idx_live += 1
-    if m_biso: live_med_preview += f"{med_idx_live}. Bisoprolol: {val_biso}\n"; med_idx_live += 1
-    if m_perin: live_med_preview += f"{med_idx_live}. Perindopril: {val_perin}\n"; med_idx_live += 1
-    if m_arni: live_med_preview += f"{med_idx_live}. ARNI: {val_arni}\n"; med_idx_live += 1
-    if m_metformin: live_med_preview += f"{med_idx_live}. Metformin: {val_metformin}\n"; med_idx_live += 1
-    if m_gliclazide: live_med_preview += f"{med_idx_live}. Gliclazide: {val_gliclazide}\n"; med_idx_live += 1
-    if m_insulin: live_med_preview += f"{med_idx_live}. Insulin: {val_insulin}\n"; med_idx_live += 1
-    if m_prazosin: live_med_preview += f"{med_idx_live}. Prazosin: {val_prazosin}\n"; med_idx_live += 1
-    if m_zincofer: live_med_preview += f"{med_idx_live}. Zincofer: {val_zincofer}\n"; med_idx_live += 1
-    if m_vit: live_med_preview += f"{med_idx_live}. Vitamins: {val_vit}\n"; med_idx_live += 1
-    if m_morphine: live_med_preview += f"{med_idx_live}. Syp Morphine: {val_morphine}\n"; med_idx_live += 1
-    if m_pcm: live_med_preview += f"{med_idx_live}. Paracetamol: {val_pcm}\n"; med_idx_live += 1
-    if med_custom: live_med_preview += f"• Additional Discharge Meds: {med_custom}\n"
-    if med_idx_live == 1 and not med_custom:
-        live_med_preview += "• Nil newly initiated discharge medications.\n"
+    new_meds_live = _get_new_discharge_meds(
+        st.session_state
+    )
+
+    if new_meds_live:
+
+        for med_idx_live, (med_name, proposed_dose) in enumerate(
+            new_meds_live,
+            start=1
+        ):
+
+            live_med_preview += (
+                f"{med_idx_live}. {med_name}: "
+                f"{proposed_dose}\n"
+            )
+
+    else:
+
+        live_med_preview += (
+            "• Nil newly initiated discharge medications.\n"
+        )
 
     if live_pred_regimen_summary:
         live_med_preview += f"\n4. Oral Steroid Tapering Regimen:\n{live_pred_regimen_summary}\n"
