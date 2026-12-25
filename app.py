@@ -7471,6 +7471,9 @@ with tab8:
         hx_str = str(
             ss.get("txt_history", "") or ""
         ).strip()
+        pocus_summary = _get_completed_pocus_summary(
+            st.session_state
+        )
 
         summary_text = (
             "================================================================================\n"
