@@ -8071,11 +8071,9 @@ with tab8:
                     "selected_followup_date"
                 )
 
-                rev_dt_val = (
-                    selected_fu_date.strftime("%d/%m/%Y")
+            rev_dt_val = (selected_fu_date.strftime("%d/%m/%Y")
                     if selected_fu_date
-                    else "Date not recorded"
-                )
+                    else "Date not recorded")
 
             
 
