@@ -72,25 +72,65 @@ try:
 except ImportError:
     HAS_REPORTLAB = False
 
+def _apply_draft_to_session_state(data_dict):
 
-def _encrypt_draft_data(data_dict, password):
-    data_to_encrypt = dict(data_dict)
-    data_to_encrypt['_checksum'] = 'AIM_DECRYPT_VERIFIED'
-    json_bytes = json.dumps(data_to_encrypt).encode('utf-8')
-    salt = os.urandom(16)
-    key = hashlib.pbkdf2_hmac('sha256', password.encode('utf-8'), salt, 10000, 32)
-    keystream = bytearray()
-    counter = 0
-    while len(keystream) < len(json_bytes):
-        h = hashlib.sha256(key + counter.to_bytes(4, 'big')).digest()
-        keystream.extend(h)
-        counter += 1
-    encrypted_bytes = bytes([b ^ k for b, k in zip(json_bytes, keystream)])
-    return {
-        'encrypted': True,
-        'salt': base64.b64encode(salt).decode('utf-8'),
-        'ciphertext': base64.b64encode(encrypted_bytes).decode('utf-8')
-    }
+    if not isinstance(data_dict, dict):
+        return
+
+    for k, v in data_dict.items():
+
+        if _is_system_or_widget_key(k):
+            continue
+
+        # Restore Follow-Up Review dates
+        if k == "saved_followup_dates" and isinstance(v, dict):
+
+            restored_dates = {}
+
+            for idx, date_value in v.items():
+
+                try:
+                    idx = int(idx)
+                except (TypeError, ValueError):
+                    continue
+
+                if isinstance(date_value, str):
+                    try:
+                        date_value = datetime.date.fromisoformat(
+                            date_value
+                        )
+                    except ValueError:
+                        date_value = None
+
+                restored_dates[idx] = date_value
+
+            st.session_state[k] = restored_dates
+            continue
+
+        # Restore ordinary date fields
+        if isinstance(v, str) and re.match(
+            r"^\d{4}-\d{2}-\d{2}$", v
+        ):
+            try:
+                v = datetime.date.fromisoformat(v)
+            except ValueError:
+                pass
+
+        st.session_state[k] = v
+
+    # Refresh draft-dependent editors
+    st.session_state["draft_restore_version"] = (
+        st.session_state.get("draft_restore_version", 0) + 1
+    )
+
+    for ed_k in [
+        "mob_editor_labs",
+        "mob_editor_abg",
+        "df_labs_template",
+        "df_abg_template"
+    ]:
+        st.session_state.pop(ed_k, None)
+
 
 def _try_single_decrypt(payload, password):
     try:
