@@ -8004,7 +8004,10 @@ with tab8:
         if func_notes: func_gen_items.append(f"Notes: {func_notes}")
         func_gen_str = " | ".join(func_gen_items) if func_gen_items else "NIL recorded"
         summary_text += f"\nFunctional Status & Capacity:\n• {func_gen_str}\n\n"
+        pocus_summary = _get_completed_pocus_summary(
+            st.session_state)
 
+        
         # Section 3
         summary_text += (
             "[ 3. CLINICAL PROGRESS, POCUS & CEILING OF CARE ]\n"
