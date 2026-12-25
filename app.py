@@ -7156,10 +7156,6 @@ with tab7:
     # RESTORE MEDICATION VARIABLES FROM SESSION STATE
     # ==========================================
 
-    globals().update(
-        _get_export_context(st.session_state)
-    )
-
     
     st.markdown("---")
     st.subheader("📋 Live Medication Reconciliation Preview")
