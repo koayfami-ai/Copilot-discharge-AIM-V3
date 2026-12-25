@@ -8057,6 +8057,10 @@ with tab8:
         # WARD REVIEW DOCUMENT TYPE
         # ==========================================
 
+        # ==========================================
+        # WORD WARD REVIEW TYPE & DATE
+        # ==========================================
+
         is_first = "2. First Ward" in fmt_sel
         is_fu = "3. Follow-Up" in fmt_sel
         is_predis = "4. Predischarge" in fmt_sel
@@ -8067,15 +8071,19 @@ with tab8:
                 t_title = "ACUTE INTERNAL MEDICINE - FIRST WARD REVIEW NOTE"
                 rev_dt_val = str_first
 
-            selected_fu_date = st.session_state.get(
+            elif is_fu:
+                t_title = "ACUTE INTERNAL MEDICINE - FOLLOW-UP WARD REVIEW NOTE"
+
+                selected_fu_date = st.session_state.get(
                     "selected_followup_date"
                 )
 
-            rev_dt_val = (selected_fu_date.strftime("%d/%m/%Y")
+                rev_dt_val = (
+                    selected_fu_date.strftime("%d/%m/%Y")
                     if selected_fu_date
-                    else "Date not recorded")
-        
-        
+                    else "Date not recorded"
+                )
+
             else:
                 t_title = "ACUTE INTERNAL MEDICINE - PREDISCHARGE WARD REVIEW NOTE"
                 rev_dt_val = str_predis
