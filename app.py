@@ -4658,50 +4658,60 @@ with tab6:
 
         if sel_ward_review_type == "First Ward Review":
 
-            # Restore First Ward Review date from saved snapshot
-            saved_first = st.session_state.get(
-                "first_ward_review_snapshot", {}
+            # ==========================================
+            # RESTORE FIRST WARD REVIEW DATE SAFELY
+            # ==========================================
+
+            saved_first = (
+                st.session_state.get("first_ward_review_snapshot")
+                or {}
             )
 
-            saved_first_date = saved_first.get("review_date", "")
+            saved_first_date = saved_first.get("review_date")
 
-            if isinstance(saved_first_date, str) and saved_first_date:
-                try:
-                    saved_first_date = datetime.datetime.strptime(
-                        saved_first_date,
-                        "%d/%m/%Y"
-                    ).date()
-                except ValueError:
-                    saved_first_date = None
-
-            # Convert restored date to Python date object
             current_first_date = st.session_state.get("dt_wr_first")
 
-            if isinstance(current_first_date, str):
-                try:
-                    current_first_date = datetime.date.fromisoformat(
-                        current_first_date
-                    )
-                except ValueError:
-                    try:
-                        current_first_date = datetime.datetime.strptime(
-                            current_first_date,
-                            "%d/%m/%Y"
-                        ).date()
-                    except ValueError:
-                        current_first_date = None
+            def _parse_first_review_date(value):
 
-            if current_first_date is None:
-                current_first_date = saved_first_date
+                if isinstance(value, datetime.datetime):
+                    return value.date()
 
-            st.session_state["dt_wr_first"] = current_first_date
+                if isinstance(value, datetime.date):
+                    return value
+
+                if isinstance(value, str):
+
+                    value = value.strip()
+
+                    if not value:
+                        return None
+
+                    for fmt in ("%d/%m/%Y", "%Y-%m-%d"):
+
+                        try:
+                            return datetime.datetime.strptime(
+                                value, fmt
+                            ).date()
+                        except ValueError:
+                            continue
+
+                return None
+
+            # Prefer existing date, otherwise use saved snapshot
+            restored_date = (
+                _parse_first_review_date(current_first_date)
+                or _parse_first_review_date(saved_first_date)
+            )
+
+            # Ensure widget state is a date object or None
+            st.session_state["dt_wr_first"] = restored_date
 
             dt_wr_first = st.date_input(
                 "First Ward Review Date",
+                value=None,
                 format="DD/MM/YYYY",
                 key="dt_wr_first"
             )
-
 
             review_date_str = (
                 dt_wr_first.strftime("%d/%m/%Y")
@@ -4712,6 +4722,7 @@ with tab6:
                 "First Ward Review selected. "
                 "Record the initial ward assessment."
             )
+
 
         else:
 
