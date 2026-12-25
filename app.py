@@ -8824,14 +8824,31 @@ with tab8:
             story.append(Paragraph(p2_text, body_style))
             story.append(Spacer(1, 4))
 
-            story.append(Paragraph("• 3. BEDSIDE POCUS & DIAGNOSTICS", h_style))
-            p3_text = (
-                f"<b>Cardiac:</b> {st.session_state.get('txt_pocus_heart', '') or 'EF normal / Examined'} | "
-                f"<b>Lung:</b> LUS {st.session_state.get('num_lus_score', 0)} ({st.session_state.get('txt_pocus_lung', '') or 'A-lines'}) | "
-                f"<b>Vessels:</b> IVC {st.session_state.get('num_ivc_diam', 1.8)}cm ({st.session_state.get('sel_ivc_coll', 'Collapsible >50%')})<br/>"
-                f"<b>Interpretation:</b> {st.session_state.get('txt_interp_fluid_hemo_status', '') or 'Euvolemic'} | "
-                f"<b>Master Impression:</b> {st.session_state.get('txt_overall_interpretation', '') or 'NIL'}"
-            )
+            pocus_summary = _get_completed_pocus_summary(
+                st.session_state)
+
+            if pocus_summary:
+
+                story.append(
+                    Paragraph(
+                        "• 3. BEDSIDE POCUS & DIAGNOSTICS",
+                        h_style
+                    )
+                )
+
+                from xml.sax.saxutils import escape
+
+                safe_pocus = "<br/>".join(
+                    escape(line)
+                    for line in pocus_summary.splitlines())
+
+                story.append(
+                    Paragraph(
+                        safe_pocus,
+                        body_style
+                    )
+                )
+
             story.append(Paragraph(p3_text, body_style))
             story.append(Spacer(1, 4))
 
