@@ -4619,6 +4619,17 @@ with tab6:
         "E. Ward Progress & Predischarge Plan",
         "F. Medication Confirmation & Final Discharge"
     ])
+    
+    def _save_followup_date(idx):
+        ss = st.session_state
+        widget_key = f"_fu_date_widget_{idx}"
+        selected_date = ss.get(widget_key)
+
+        saved_dates = ss.setdefault("saved_followup_dates", {})
+        saved_dates[idx] = selected_date
+        
+        ss[f"dt_wr_followup_{idx}"] = selected_date
+
 
 
     with tab_w1:
@@ -4698,42 +4709,46 @@ with tab6:
             # PERMANENT FOLLOW-UP REVIEW DATE STORAGE
             # ==========================================
 
-            if "saved_followup_dates" not in st.session_state:
-                st.session_state["saved_followup_dates"] = {}
+            # ==========================================
+            # FOLLOW-UP DATE: INDEPENDENT PERSISTENT STATE
+            # ==========================================
 
-            saved_dates = st.session_state["saved_followup_dates"]
+            saved_dates = st.session_state.setdefault(
+                "saved_followup_dates", {}
+            )
 
-            # Unique temporary widget key for selected 
             widget_key = f"_fu_date_widget_{selected_fu_idx}"
 
-            # Restore date from saved record
             saved_date = saved_dates.get(selected_fu_idx)
 
-            # Initialise widget from saved date
-            if (widget_key not in st.session_state or st.session_state[widget_key] is None):
-
+            # Restore date before creating widget
+            if (
+                widget_key not in st.session_state
+                or st.session_state[widget_key] is None
+            ):
                 st.session_state[widget_key] = saved_date
 
             dt_wr_followup = st.date_input(
                 f"Follow-Up Review #{selected_fu_idx + 1} Date",
-                value=None,
                 format="DD/MM/YYYY",
-                key=widget_key
+                key=widget_key,
+                on_change=_save_followup_date,
+                args=(selected_fu_idx,)
             )
 
-            # Save independently of widget lifecycle
-            if dt_wr_followup is not None:
-                saved_dates[selected_fu_idx] = dt_wr_followup
+            # Use saved date for display and export
+            effective_date = saved_dates.get(selected_fu_idx)
 
+            if effective_date is None:
+                effective_date = dt_wr_followup
 
-            # Maintain compatibility with existing export code
             st.session_state[
                 f"dt_wr_followup_{selected_fu_idx}"
-            ] = dt_wr_followup
+            ] = effective_date
 
             review_date_str = (
-                dt_wr_followup.strftime("%d/%m/%Y")
-                if dt_wr_followup else ""
+                effective_date.strftime("%d/%m/%Y")
+                if effective_date else ""
             )
 
             st.info(
