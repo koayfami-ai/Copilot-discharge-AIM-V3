@@ -5477,57 +5477,7 @@ with tab6:
                 "Target / Aim",
                 key="txt_cvs_support_target"
             )
-            # ==========================================
-        # RESPIRATORY & OXYGENATION
-        # ==========================================
-
-        st.subheader("🫁 Respiratory & Oxygenation")
-
-        chk_prop_up_45 = st.checkbox(
-            "Prop up patient (45 degrees)",
-            value=False,
-            key="chk_resp_propup_45"
-        )
-
-        sel_oxygen_action = st.selectbox(
-            "Oxygen Support Action",
-            [
-                "None",
-                "Initiate",
-                "Maintain",
-                "Escalate",
-                "Wean",
-                "Stop"
-            ],
-            index=None,
-            placeholder="Select action",
-            key="sel_resp_oxygen_action"
-        )
-        
-        if sel_oxygen_action and sel_oxygen_action != "None":
-            c_o2a, c_o2b = st.columns(2)
-
-            with c_o2a:
-                txt_o2_previous = st.text_input(
-                    "Previous Oxygen Support / Settings",
-                    key="txt_resp_o2_previous"
-                )
-
-            with c_o2b:
-                txt_o2_new = st.text_input(
-                    "New Oxygen Support / Settings",
-                    key="txt_resp_o2_new"
-                )
-
-            txt_o2_target = st.text_input(
-                "Target SpO₂ / Oxygenation Aim",
-                key="txt_resp_o2_target"
-            )
-
-            txt_o2_remarks = st.text_area(
-                "Oxygen Escalation / Weaning Remarks",
-                key="txt_resp_o2_remarks"
-            )
+      
 
     # --- Section 8: Inotropic / Vasopressor Support & Interactive Calculator ---
         st.subheader("🚑 Section 8: Inotropic / Vasopressor Support & Interactive Calculator")
@@ -5715,35 +5665,133 @@ with tab6:
             st.markdown("---")
 
             st.markdown("### 📋 Live Active Inotropes & Vasopressors Summary")
-            
 
-            st.caption("⚡ All vasopressors selected above are automatically compiled into your live active medication list:")
-            ino_act_list = st.session_state.get("mult_inotropes_ward", [])
-            active_ino_items = [x for x in ino_act_list if x != "Nil / None"]
-            ino_rem_text = st.session_state.get("txt_inotropes_remarks", "").strip()
-            if active_ino_items:
-                summary_parts = []
-                for item_name in active_ino_items:
-                    k_s = item_name.lower().replace(' ', '_').replace('/', '_')
-                    d_v = str(st.session_state.get(f"txt_ino_dose_{k_s}", "") or "").strip()
-                    r_v = str(st.session_state.get(f"txt_ino_rate_{k_s}", "") or "").strip()
-                    item_str = item_name
-                    sub = []
-                    if d_v:
-                        if not any(u in d_v.lower() for u in ['mcg', 'mg', 'u', 'unit']):
-                            d_v += " u/min" if 'vasopressin' in item_name.lower() else " mcg/kg/min"
-                        sub.append(f"Dose: {d_v}")
-                    if r_v:
-                        if not any(u in r_v.lower() for u in ['ml', 'hr']):
-                            r_v += " mL/hr"
-                        sub.append(f"Rate: {r_v}")
-                    if sub: item_str += f" ({', '.join(sub)})"
-                    summary_parts.append(item_str)
-                full_callout_str = " | ".join(summary_parts)
-                if ino_rem_text: full_callout_str += f" [{ino_rem_text}]"
-                st.success(f"**Active Inotropes & Vasopressors (Dose & Rate):** {full_callout_str}")
-            else:
-                st.info("No active inotropes currently selected.")
+        st.caption(
+            "⚡ All vasopressors selected above are automatically "
+            "compiled into your live active medication list:"
+        )
+
+        ino_act_list = st.session_state.get("mult_inotropes_ward", [])
+        active_ino_items = [
+            x for x in ino_act_list
+            if x != "Nil / None"
+        ]
+
+        ino_rem_text = st.session_state.get(
+            "txt_inotropes_remarks", ""
+        ).strip()
+
+        if active_ino_items:
+
+            summary_parts = []
+
+            for item_name in active_ino_items:
+
+                k_s = (
+                    item_name.lower()
+                    .replace(" ", "_")
+                    .replace("/", "_")
+                )
+
+                d_v = str(
+                    st.session_state.get(
+                        f"txt_ino_dose_{k_s}", ""
+                    ) or ""
+                ).strip()
+
+                r_v = str(
+                    st.session_state.get(
+                        f"txt_ino_rate_{k_s}", ""
+                    ) or ""
+                ).strip()
+
+                item_str = item_name
+                sub = []
+
+                if d_v:
+                    if not any(
+                        u in d_v.lower()
+                        for u in ["mcg", "mg", "u", "unit"]
+                    ):
+                        d_v += (
+                            " u/min"
+                            if "vasopressin" in item_name.lower()
+                            else " mcg/kg/min"
+                        )
+
+                    sub.append(f"Dose: {d_v}")
+
+                if r_v:
+                    if not any(
+                        u in r_v.lower()
+                        for u in ["ml", "hr"]
+                    ):
+                        r_v += " mL/hr"
+
+                    sub.append(f"Rate: {r_v}")
+
+                if sub:
+                    item_str += f" ({', '.join(sub)})"
+
+                summary_parts.append(item_str)
+
+            # Outside the for loop
+            full_callout_str = " | ".join(summary_parts)
+
+            if ino_rem_text:
+                full_callout_str += f" [{ino_rem_text}]"
+
+            st.success(
+                "**Active Inotropes & Vasopressors (Dose & Rate):** "
+                f"{full_callout_str}"
+            )
+
+        else:
+            st.info("No active inotropes currently selected.")
+
+          # ==========================================
+        # RESPIRATORY & OXYGENATION
+        # ==========================================
+
+        st.subheader("🫁 Respiratory & Oxygenation")
+
+        chk_prop_up_45 = st.checkbox("Prop up patient (45 degrees)", value=False, key="chk_resp_propup_45")
+
+        sel_oxygen_action = st.selectbox(
+            "Oxygen Support Action",
+            [
+                "None",
+                "Initiate",
+                "Maintain",
+                "Escalate",
+                "Wean",
+                "Stop"
+            ],
+            index=None,
+            placeholder="Select action",
+            key="sel_resp_oxygen_action")
+        
+        if sel_oxygen_action and sel_oxygen_action != "None":
+            c_o2a, c_o2b = st.columns(2)
+
+            with c_o2a:
+                txt_o2_previous = st.text_input(
+                    "Previous Oxygen Support / Settings",
+                    key="txt_resp_o2_previous"
+                )
+
+            with c_o2b:
+                txt_o2_new = st.text_input(
+                    "New Oxygen Support / Settings",
+                    key="txt_resp_o2_new")
+
+            txt_o2_target = st.text_input(
+                "Target SpO₂ / Oxygenation Aim",
+                key="txt_resp_o2_target")
+
+            txt_o2_remarks = st.text_area(
+                "Oxygen Escalation / Weaning Remarks",
+                key="txt_resp_o2_remarks")
 
 
     with tab_w3:
