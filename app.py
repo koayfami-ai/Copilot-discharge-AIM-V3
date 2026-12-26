@@ -5641,8 +5641,8 @@ with tab6:
             st.markdown("### 🧮 Interactive Inotrope & Vasopressor Dosage Calculator")
             rad_calc_mode = st.radio("Calculator Mode", ["Desired Dose (mcg/kg/min) ➔ Required Infusion Rate (mL/hr)", "Infusion Rate (mL/hr) ➔ Delivered Dose (mcg/kg/min)"], key="rad_calc_mode")
             col_calc1, col_calc2 = st.columns(2)
-        with col_calc1:
-            sel_vp_agent = st.selectbox("Select Agent & Dilution", [
+            with col_calc1:
+                sel_vp_agent = st.selectbox("Select Agent & Dilution", [
                     "Noradrenaline Double Strength (8 mg in 50 mL NS = 160 mcg/mL)",
                     "Noradrenaline Single oStrength (4 mg in 50 mL NS = 80 mcg/mL)",
                     "Adrenaline High Conc (6 mg in 50 mL NS = 120 mcg/mL)",
@@ -5656,11 +5656,11 @@ with tab6:
                 ], key="sel_vp_agent")
             
             pt_wt_ino = st.number_input("Patient Body Weight (kg)", min_value=10.0, max_value=250.0, value=float(st.session_state.get("num_pt_weight_kg", 60.0)), step=0.5, key="num_pt_wt_ino")
-
-        with col_calc2:
-            conc_mcg_ml = 80.0 
-            is_fixed = False
-            agent_name = "Noradrenaline"
+            
+            with col_calc2:
+                conc_mcg_ml = 80.0 
+                is_fixed = False
+                agent_name = "Noradrenaline"
             
             if "Noradrenaline Double" in sel_vp_agent:
                 conc_mcg_ml = 160.0; agent_name = "Noradrenaline"
