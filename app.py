@@ -5659,7 +5659,7 @@ with tab6:
 
             st.markdown("---")
 
-            st.markdown("### 📋 Live Active Inotropes & Vasopressors Summary")
+        st.markdown("### 📋 Live Active Inotropes & Vasopressors Summary")
 
         st.caption(
             "⚡ All vasopressors selected above are automatically "
