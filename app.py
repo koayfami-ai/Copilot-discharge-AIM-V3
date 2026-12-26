@@ -5608,54 +5608,72 @@ with tab6:
             pt_wt_ino = st.number_input("Patient Body Weight (kg)", min_value=10.0, max_value=250.0, value=float(st.session_state.get("num_pt_weight_kg", 60.0)), step=0.5, key="num_pt_wt_ino")
             
             with col_calc2:
-                conc_mcg_ml = 80.0 
+                conc_mcg_ml = 80.0
+                conc_units_ml = None
                 is_fixed = False
                 agent_name = "Noradrenaline"
-            
-            if "Noradrenaline Double" in sel_vp_agent:
-                conc_mcg_ml = 160.0; agent_name = "Noradrenaline"
-            elif "Noradrenaline" in sel_vp_agent:
-                conc_mcg_ml = 80.0; agent_name = "Noradrenaline"
-            elif "Dobutamine Double" in sel_vp_agent:
-                conc_mcg_ml = 10000.0; agent_name = "Dobutamine"
-            elif "Dobutamine" in sel_vp_agent:
-                conc_mcg_ml = 5000.0; agent_name = "Dobutamine"
-            elif "Adrenaline High Conc" in sel_vp_agent:
-                conc_mcg_ml = 120.0; agent_name = "Adrenaline"
-            elif "Adrenaline" in sel_vp_agent:
-                conc_mcg_ml = 20.0; agent_name = "Adrenaline"
-            elif "Vasopressin (20" in sel_vp_agent:
-                conc_units_ml = 0.4; is_fixed = True; agent_name = "Vasopressin"
-            elif "Vasopressin" in sel_vp_agent:
-                conc_units_ml = 1.0; is_fixed = True; agent_name = "Vasopressin"
-            elif "Dopamine Double" in sel_vp_agent:
-                conc_mcg_ml = 8000.0; agent_name = "Dopamine"
-            elif "Dopamine" in sel_vp_agent:
-                conc_mcg_ml = 4000.0; agent_name = "Dopamine"
 
-            if "Desired Dose" in rad_calc_mode:
+                # Agent concentration selection
+                if "Noradrenaline Double" in sel_vp_agent:
+                    conc_mcg_ml = 160.0
+                    agent_name = "Noradrenaline"
 
-                if is_fixed:
-                    st.info(
-                        "Fixed-dose calculator pending validation."
-                    )
+                elif "Noradrenaline" in sel_vp_agent:
+                    conc_mcg_ml = 80.0
+                    agent_name = "Noradrenaline"
 
-                else:
-                    st.info(
-                        "Weight-based calculator pending validation."
-                    )
+                elif "Dobutamine Double" in sel_vp_agent:
+                    conc_mcg_ml = 10000.0
+                    agent_name = "Dobutamine"
 
-            else:
+                elif "Dobutamine" in sel_vp_agent:
+                    conc_mcg_ml = 5000.0
+                    agent_name = "Dobutamine"
 
-                if is_fixed:
-                    st.info(
-                        "Fixed-dose reverse calculator pending validation."
-                    )
+                elif "Adrenaline High Conc" in sel_vp_agent:
+                    conc_mcg_ml = 120.0
+                    agent_name = "Adrenaline"
 
-                else:
-                    st.info(
-                        "Weight-based reverse calculator pending validation."
-                    )
+                elif "Adrenaline" in sel_vp_agent:
+                    conc_mcg_ml = 20.0
+                    agent_name = "Adrenaline"
+
+                elif "Vasopressin (20" in sel_vp_agent:
+                    conc_units_ml = 0.4
+                    is_fixed = True
+                    agent_name = "Vasopressin"
+
+                elif "Vasopressin" in sel_vp_agent:
+                    conc_units_ml = 1.0
+                    is_fixed = True
+                    agent_name = "Vasopressin"
+
+                elif "Dopamine Double" in sel_vp_agent:
+                    conc_mcg_ml = 8000.0
+                    agent_name = "Dopamine"
+
+                elif "Dopamine" in sel_vp_agent:
+                    conc_mcg_ml = 4000.0
+                    agent_name = "Dopamine"
+
+                # Calculator modes
+                st.warning(
+                    "Calculator outputs are disabled pending "
+                    "independent clinical validation."
+                )
+
+                if "Desired Dose" in rad_calc_mode:
+
+                    if is_fixed:
+                        st.info(
+                            "Fixed-dose calculator pending validation."
+                        )
+
+                    else:
+                        st.info(
+                            "Weight-based calculator pending validation."
+                        )
+
 
             st.markdown("---")
 
