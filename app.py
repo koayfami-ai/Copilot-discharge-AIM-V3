@@ -5528,6 +5528,69 @@ with tab6:
                 key="txt_resp_o2_remarks"
             )
 
+    # --- Section 8: Inotropic / Vasopressor Support & Interactive Calculator ---
+        st.subheader("🚑 Section 8: Inotropic / Vasopressor Support & Interactive Calculator")
+        sel_inotropes_needed = st.selectbox("Inotropes / Vasopressors Required in Ward?", ["No", "Yes"], key="sel_inotropes_needed")
+        
+        if sel_inotropes_needed == "Yes":
+
+            mult_inotropes_ward = st.multiselect(
+                "Highest Inotropes / Vasopressors Required in Ward",
+                [
+                    "Nil / None",
+                    "IV Noradrenaline",
+                    "IV Dobutamine",
+                    "IV Vasopressin",
+                    "IV Adrenaline",
+                    "IV Dopamine",
+                    "IV Milrinone",
+                    "IV Isoprenaline"
+                ],
+                key="mult_inotropes_ward"
+            )
+
+            active_ino_selected = [
+                x for x in mult_inotropes_ward
+                if x != "Nil / None"
+            ]
+
+            if active_ino_selected:
+
+                st.markdown(
+                    "**Configure Individual Inotrope Dosage & Infusion Pump Rate (One by One):**"
+                )
+
+                for idx_ino, ino_item in enumerate(
+                    active_ino_selected, start=1
+                ):
+
+                    k_slug = (
+                        ino_item.lower()
+                        .replace(" ", "_")
+                        .replace("/", "_")
+                    )
+
+                    c_ino_d1, c_ino_d2 = st.columns(2)
+
+                    with c_ino_d1:
+                        st.text_input(
+                            f"{idx_ino}. {ino_item} Dosage (mcg/kg/min or u/min)",
+                            key=f"txt_ino_dose_{k_slug}",
+                            placeholder="e.g. 0.2 mcg/kg/min or 0.03 u/min"
+                        )
+
+                    with c_ino_d2:
+                        st.text_input(
+                            f"{idx_ino}. {ino_item} Infusion Pump Rate (mL/hr)",
+                            key=f"txt_ino_rate_{k_slug}",
+                            placeholder="e.g. 8.0 mL/hr"
+                        )
+
+            else:
+
+                st.info("No active inotropes selected.")
+
+
 
     with tab_w3:
         st.subheader("🖼️ Section 6: Radiological Investigations")
@@ -5642,68 +5705,7 @@ with tab6:
 
         st.markdown("---")
 
-    # --- Section 8: Inotropic / Vasopressor Support & Interactive Calculator ---
-        st.subheader("🚑 Section 8: Inotropic / Vasopressor Support & Interactive Calculator")
-        sel_inotropes_needed = st.selectbox("Inotropes / Vasopressors Required in Ward?", ["No", "Yes"], key="sel_inotropes_needed")
-        
-        if sel_inotropes_needed == "Yes":
-
-            mult_inotropes_ward = st.multiselect(
-                "Highest Inotropes / Vasopressors Required in Ward",
-                [
-                    "Nil / None",
-                    "IV Noradrenaline",
-                    "IV Dobutamine",
-                    "IV Vasopressin",
-                    "IV Adrenaline",
-                    "IV Dopamine",
-                    "IV Milrinone",
-                    "IV Isoprenaline"
-                ],
-                key="mult_inotropes_ward"
-            )
-
-            active_ino_selected = [
-                x for x in mult_inotropes_ward
-                if x != "Nil / None"
-            ]
-
-            if active_ino_selected:
-
-                st.markdown(
-                    "**Configure Individual Inotrope Dosage & Infusion Pump Rate (One by One):**"
-                )
-
-                for idx_ino, ino_item in enumerate(
-                    active_ino_selected, start=1
-                ):
-
-                    k_slug = (
-                        ino_item.lower()
-                        .replace(" ", "_")
-                        .replace("/", "_")
-                    )
-
-                    c_ino_d1, c_ino_d2 = st.columns(2)
-
-                    with c_ino_d1:
-                        st.text_input(
-                            f"{idx_ino}. {ino_item} Dosage (mcg/kg/min or u/min)",
-                            key=f"txt_ino_dose_{k_slug}",
-                            placeholder="e.g. 0.2 mcg/kg/min or 0.03 u/min"
-                        )
-
-                    with c_ino_d2:
-                        st.text_input(
-                            f"{idx_ino}. {ino_item} Infusion Pump Rate (mL/hr)",
-                            key=f"txt_ino_rate_{k_slug}",
-                            placeholder="e.g. 8.0 mL/hr"
-                        )
-
-            else:
-
-                st.info("No active inotropes selected.")
-
+    
             # ===== INOTROPE DATES & REMARKS =====
 
             col_ino1, col_ino2 = st.columns(2)
@@ -5781,7 +5783,7 @@ with tab6:
                 conc_mcg_ml = 10000.0; agent_name = "Dobutamine"
             elif "Dobutamine" in sel_vp_agent:
                 conc_mcg_ml = 5000.0; agent_name = "Dobutamine"
-            elif "Adrenaline (6 mg" in sel_vp_agent:
+            elif "Adrenaline High Conc" in sel_vp_agent:
                 conc_mcg_ml = 120.0; agent_name = "Adrenaline"
             elif "Adrenaline" in sel_vp_agent:
                 conc_mcg_ml = 20.0; agent_name = "Adrenaline"
