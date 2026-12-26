@@ -5453,6 +5453,24 @@ with tab6:
                     "Post-adjustment Dose / Support",
                     key="txt_cvs_support_post"
                 )
+                st.markdown("#### Pre- and Post-Inotrope Vital Signs")
+
+            c_pre, c_post = st.columns(2)
+
+            with c_pre:
+                txt_cvs_pre_vs = st.text_area(
+                    "Pre-adjustment Vital Signs",
+                    placeholder="BP, MAP, HR, SpO2, perfusion",
+                    key="txt_cvs_pre_vitals"
+                )
+
+            with c_post:
+                txt_cvs_post_vs = st.text_area(
+                    "Post-adjustment Vital Signs",
+                    placeholder="BP, MAP, HR, SpO2, perfusion",
+                    key="txt_cvs_post_vitals"
+                )
+
 
             txt_cvs_target = st.text_area(
                 "Target / Aim",
@@ -5473,10 +5491,10 @@ with tab6:
         sel_oxygen_action = st.selectbox(
             "Oxygen Support Action",
             [
+                "None",
                 "Initiate",
                 "Maintain",
                 "Escalate",
-                "De-escalate",
                 "Wean",
                 "Stop"
             ],
@@ -5484,9 +5502,8 @@ with tab6:
             placeholder="Select action",
             key="sel_resp_oxygen_action"
         )
-
-        if sel_oxygen_action:
-
+        
+        if sel_oxygen_action and sel_oxygen_action != "None":
             c_o2a, c_o2b = st.columns(2)
 
             with c_o2a:
