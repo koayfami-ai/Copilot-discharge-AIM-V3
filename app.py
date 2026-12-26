@@ -5453,7 +5453,8 @@ with tab6:
                     "Post-adjustment Dose / Support",
                     key="txt_cvs_support_post"
                 )
-                st.markdown("#### Pre- and Post-Inotrope Vital Signs")
+
+            st.markdown("#### Pre- and Post-Inotrope Vital Signs")
 
             c_pre, c_post = st.columns(2)
 
@@ -5706,12 +5707,13 @@ with tab6:
         st.markdown("---")
 
     
-            # ===== INOTROPE DATES & REMARKS =====
+            # ==========================================
+            # INOTROPE DATES & REMARKS
+            # ==========================================
 
-        
-    col_ino1, col_ino2 = st.columns(2)
+            col_ino1, col_ino2 = st.columns(2)
 
-        with col_ino1:
+            with col_ino1:
                 txt_inotropes_s_dt = st.date_input(
                     "Inotropes Start Date",
                     value=None,
@@ -5719,7 +5721,7 @@ with tab6:
                     key="txt_inotropes_s_dt"
                 )
 
-        with col_ino2:
+            with col_ino2:
                 txt_inotropes_off_dt = st.date_input(
                     "Inotropes Off Date",
                     value=None,
