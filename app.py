@@ -5711,7 +5711,7 @@ with tab6:
         
     col_ino1, col_ino2 = st.columns(2)
 
-            with col_ino1:
+        with col_ino1:
                 txt_inotropes_s_dt = st.date_input(
                     "Inotropes Start Date",
                     value=None,
@@ -5719,7 +5719,7 @@ with tab6:
                     key="txt_inotropes_s_dt"
                 )
 
-            with col_ino2:
+        with col_ino2:
                 txt_inotropes_off_dt = st.date_input(
                     "Inotropes Off Date",
                     value=None,
