@@ -5708,7 +5708,8 @@ with tab6:
     
             # ===== INOTROPE DATES & REMARKS =====
 
-            col_ino1, col_ino2 = st.columns(2)
+        
+    col_ino1, col_ino2 = st.columns(2)
 
             with col_ino1:
                 txt_inotropes_s_dt = st.date_input(
